@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赛道决策工作表 · 你自己加权</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzFFNEZBOCIvPjxyZWN0IHg9IjciIHk9IjE4IiB3aWR0aD0iNSIgaGVpZ2h0PSI3IiByeD0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iMTMuNSIgeT0iMTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEyIiByeD0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc4Ii8+PHJlY3QgeD0iMjAiIHk9IjciIHdpZHRoPSI1IiBoZWlnaHQ9IjE4IiByeD0iMSIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==">
+<meta name="theme-color" content="#1E4FA8">
+<meta name="color-scheme" content="light">
+<meta name="description" content="18 项赛事的四项维度（专业对口度 / 认定层级 / 官方目录 / 选拔便利度），由你拖动权重实时排序。这是你的加权，不是本站评级。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="竞赛认定口径对照">
+<meta property="og:title" content="赛道决策工作表 · 你自己加权">
+<meta property="og:description" content="18 项赛事的四项维度（专业对口度 / 认定层级 / 官方目录 / 选拔便利度），由你拖动权重实时排序。这是你的加权，不是本站评级。">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"赛道决策工作表 · 你自己加权","description":"18 项赛事的四项维度（专业对口度 / 认定层级 / 官方目录 / 选拔便利度），由你拖动权重实时排序。这是你的加权，不是本站评级。","about":{"@type":"Dataset","name":"高校竞赛认定口径对照数据集","description":"多所高校将同一批竞赛认定为不同档位的口径对照，覆盖原始认定文件的逐条抽取与相对位置映射。","variableMeasured":["认定档位","专业对口度","最高档占比","通道记录"]}}</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .disc{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:13px 16px;margin:16px 0;font-size:13px;line-height:1.75;color:var(--ink2);}
+  .disc b{color:var(--ink);}
+  .sliders{display:grid;gap:14px;margin:18px 0 6px;}
+  .sl{display:grid;grid-template-columns:150px 1fr 52px;align-items:center;gap:12px;}
+  .sl .slt{font-size:13.5px;color:var(--ink);font-weight:600;}
+  .sl .sln{font-size:11.5px;color:var(--ink3);line-height:1.5;grid-column:1/2;}
+  .sl input[type=range]{width:100%;accent-color:var(--accent);}
+  .sl .slv{font-variant-numeric:tabular-nums;font-size:13px;color:var(--accent);text-align:right;font-weight:600;}
+  /* 权重构成条：四根滑块的比例实时画成一条，拖任何一根都跟着变 */
+  .wbar{display:flex;height:10px;border-radius:4px;overflow:hidden;margin:16px 0 6px;background:var(--bg3);}
+  .wbar i{display:block;height:100%;transition:width .15s var(--ease);}
+  .wbar .w1,.wleg .w1{background:#1E4FA8;}
+  .wbar .w2,.wleg .w2{background:#3D7BD9;}
+  .wbar .w3,.wleg .w3{background:#7FA6DB;}
+  .wbar .w4,.wleg .w4{background:#C7DAF2;}
+  .wleg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;list-style:none;font-size:11.5px;color:var(--ink3);}
+  .wleg li{display:inline-flex;align-items:center;gap:5px;}
+  .wleg i{width:8px;height:8px;border-radius:2px;display:inline-block;}
+  .wleg b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;}
+  .excl{font-size:12px;color:var(--ink3);margin:10px 0 0;line-height:1.7;}
+  .acts{margin:14px 0 0;display:flex;gap:10px;align-items:center;}
+  .acts button{font-family:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 14px;cursor:pointer;color:var(--ink2);}
+  .acts button:hover{border-color:var(--accent-line);color:var(--accent);}
+  .res{margin:22px 0 0;}
+  .rrow{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);}
+  .rrow .rk{font-variant-numeric:tabular-nums;color:var(--ink3);font-size:14px;text-align:right;}
+  .rrow .rn{font-size:14px;color:var(--ink);text-decoration:none;}
+  .rrow .rn:hover{color:var(--accent);}
+  .rrow .rbar{height:9px;border-radius:5px;background:var(--accent);margin:5px 0 4px;transition:width .15s;}
+  .rrow .rmeta{font-size:11.5px;color:var(--ink3);}
+  .rrow .rmeta b{color:var(--ink2);font-weight:600;}
+  .exp-out{margin:12px 0 0;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.85;
+    white-space:pre-wrap;color:var(--ink2);}
+  .sl .slv.saved{color:var(--ink3);}
+  @media (max-width:560px){ .sl{grid-template-columns:96px 1fr 44px;gap:8px;} .sl .sln{grid-column:1/-1;} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="wrap"><div class="sheet">
+  <nav class="nav"><a href="index.html">首页</a><span class="sp">/</span><a href="explore.html">全部学校</a><span class="sp">/</span><a href="c/index.html">赛事索引</a><span class="sp">/</span><a href="compare.html">跨校对比</a><span class="sp">/</span><span aria-current="page">决策工作表</span><span class="sp">/</span><a href="method.html">方法</a><span class="sp">/</span><a href="quality.html">数据质量</a><span class="sp">/</span><a href="map.html">站点地图</a></nav><nav class="subnav" aria-label="证据与细节"><a href="list84.html">84 名单</a><span class="sp">·</span><a href="naming.html">命名法</a><span class="sp">·</span><a href="labels.html">标签对照</a><span class="sp">·</span><a href="pair.html">两校对照</a><span class="sp">·</span><a href="schedule.html">赛程节奏</a><span class="sp">·</span><a href="path.html">单赛道</a><span class="sp">·</span><a href="about.html">关于</a><span class="secnow" id="secnow"></span></nav>
+  <header>
+    <div class="kicker">竞赛认定口径 · 决策工具</div>
+    <h1>赛道决策工作表：你自己加权</h1>
+    <p class="sub">同一批赛事，哪几项更值得你押注，是<b>你自己的取舍</b>，不是本站的结论。下面四根权重由你拖，排序实时重算。</p>
+    <div class="meta">
+      <span class="chip">18 项赛事</span>
+      <span class="chip">4 个维度</span>
+      <span class="chip">数据截止 <b>2026-10-14 / 10-27</b></span>
+    </div>
+  </header>
+<main id="main">
+
+  <div class="disc">
+    <b>这是你自己的加权排序，不是本站的评级。</b>本站不输出综合分；下面的分数只由你拖动的权重实时算出，<b>只存在你这台机器的浏览器里</b>（localStorage，不上传、不需要登录），换设备或清缓存就没了。每条结果都回显原始维度值，方便你自己核对。
+  </div>
+
+  <h2 id="s01"><span class="n">01</span>拖动四根权重</h2>
+  <div class="sliders" id="sliders"></div>
+  <div class="wbar" id="wbar" role="img" aria-label="四维权重构成"></div>
+  <ul class="wleg" id="wleg"></ul>
+  <p class="excl">「获奖难度」「时间投入」<b>未纳入</b>：前者在原始数据里是定性文字，10/18 项待核实；后者没有可序数化的字段。非序数数据不能作为权重。</p>
+  <div class="acts">
+    <button type="button" id="reset">重置权重并清除本机记录</button>
+    <button type="button" id="exp">复制这份排序</button>
+    <span class="n" id="cnt"></span>
+  </div>
+  <pre class="exp-out" id="expout" hidden></pre>
+
+  <h2 id="s02"><span class="n">02</span>按你的权重排序</h2>
+  <p class="lede">条越长＝在你当前权重下相对得分越高。<b>这是相对排序，不是绝对分值</b>；换一组权重，顺序就会变。</p>
+  <div class="res" id="res"></div>
+
+  </main>
+  <footer>
+    18 项赛事 · 4 维度自加权 · 数据截止 2026-10-14 / 10-27（两轮采集：第一轮 37 校、第二轮 32 校）<br>
+    排序在你的浏览器里实时计算，不写死、不存档。
+  </footer>
+</div></div>
+<script>window.__TERMS={"L 档":{"d":"跨校比对用的抽象层，把「这项赛事在本校属于第几档」落到 L0—L3。判据：把该赛放在最高档的校数 ÷ 给出明确档位的校数 ≥ 50% 记 L1；T01 互联网+、T02 挑战杯预定 L0。低证据项照样标档，但打「低置信」。","s":"方法页 §03"},"落位":{"d":"某校文件里这项赛事被放在第几档。记的是相对位置，不是分数，也不是含金量。19 所学校共 82 格。","s":"方法页 §02"}};</script>
+<script src="assets/ui.js"></script>
+<script>
+window.WB=(function(){
+  var NS='wb2:';
+  function get(k,d){
+    try{ var v=localStorage.getItem(NS+k); return v==null?d:JSON.parse(v); }catch(e){ return d; }
+  }
+  function set(k,v){
+    try{ localStorage.setItem(NS+k,JSON.stringify(v)); return true; }catch(e){ return false; }
+  }
+  function del(k){ try{ localStorage.removeItem(NS+k); }catch(e){} }
+  return {get:get,set:set,del:del,NS:NS};
+})();
+</script>
+<script>
+/* A2 决策工作表：纯客户端，无网络、不上传、只在本机 localStorage 记一份。 */
+(function(){
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  var DATA=[{"id":"tiaozhanbei","name":"「挑战杯」系列（课外学术科技作品竞赛 / 创业计划竞赛）","abbr":"挑战杯","fit":1,"grade":3,"in84":1,"sel":0,"fitL":"边缘","gradeL":"顶格","in84L":"在 84 名单","selL":"是。校级初赛 5 月底前完成，由各校团委与教务、研究生院等部门组成机构组织，是三级赛制第一级"},{"id":"ict","name":"大学生新一代信息通信科技大赛","abbr":"信科赛 · 原「大唐杯」","fit":3,"grade":3,"in84":1,"sel":0,"fitL":"核心","gradeL":"顶格","in84L":"在 84 名单","selL":"是。多数院校设校赛（第十三届校赛为 2026 年 3 月 28 日），由学校教师代表统一登录官网报名"},{"id":"igem","name":"国际遗传工程机器设计大赛（iGEM）","abbr":"iGEM","fit":1,"grade":1,"in84":0,"sel":0,"fitL":"边缘","gradeL":"相关","in84L":"不在名单","selL":"否。以学校/机构为单位注册队伍，无国内选拔环节；但需要校内实验室、指导教师与经费支持"},{"id":"huawei_ict","name":"华为 ICT 大赛","abbr":"华为 ICT","fit":2,"grade":2,"in84":1,"sel":0,"fitL":"相关","gradeL":"重要","in84L":"在 84 名单","selL":"是。实践赛设校赛（可选）与省赛（必选）两级，均由各省组委会组织；校赛由本校 ICT 学院或创新创业学院承办"},{"id":"lanqiao","name":"蓝桥杯全国大学生软件和信息技术大赛","abbr":"蓝桥杯 · 原「软件和信息技术专业人才大赛」","fit":3,"grade":2,"in84":1,"sel":0,"fitL":"核心","gradeL":"重要","in84L":"在 84 名单","selL":"否。个人报名为主，院校可集体组织；部分科目为线上比赛"},{"id":"mcm_icm","name":"美国大学生数学建模竞赛（MCM/ICM）","abbr":"美赛 · MCM/ICM","fit":1,"grade":2,"in84":0,"sel":0,"fitL":"边缘","gradeL":"重要","in84L":"不在名单","selL":"否。由顾问（advisor）在线报名，不设校内选拔与省级环节；一队至多 3 人且须同校，报名数不设上限"},{"id":"nuedc","name":"全国大学生电子设计竞赛","abbr":"电赛 · NUEDC","fit":3,"grade":3,"in84":1,"sel":0,"fitL":"核心","gradeL":"顶格","in84L":"在 84 名单","selL":"是。由校内实践教学中心或对口学院组织培训与选拔，择优录取进入集训队"},{"id":"gd","name":"全国大学生光电设计竞赛","abbr":"光电赛","fit":2,"grade":2,"in84":1,"sel":0,"fitL":"相关","gradeL":"重要","in84L":"在 84 名单","selL":"是。多数院校先办校级预选，再推区赛"},{"id":"robomaster","name":"全国大学生机器人大赛（RoboMaster / RoboCon）","abbr":"RoboMaster","fit":2,"grade":2,"in84":1,"sel":0,"fitL":"相关","gradeL":"重要","in84L":"在 84 名单","selL":"是。校内报名后需经 2—3 周培训并考核，再确定正式队员与梯队队员"},{"id":"umic","name":"全国大学生机械创新设计大赛","abbr":"机械创新 · UMIC","fit":1,"grade":2,"in84":1,"sel":0,"fitL":"边缘","gradeL":"重要","in84L":"在 84 名单","selL":"是。校级选拔多在赛前一年 11 月至次年 3 月，各校不一；省级预赛 5 月前完成"},{"id":"cichip","name":"全国大学生集成电路创新创业大赛","abbr":"集创赛","fit":3,"grade":3,"in84":1,"sel":0,"fitL":"核心","gradeL":"顶格","in84L":"在 84 名单","selL":"可选。参赛队伍数超过 20 支的院校可申请举办校内选拔赛"},{"id":"socchina","name":"全国大学生嵌入式芯片与系统设计竞赛","abbr":"嵌入式大赛","fit":3,"grade":3,"in84":1,"sel":0,"fitL":"核心","gradeL":"顶格","in84L":"在 84 名单","selL":"部分。报名后由参赛学校联络人审核，无联络人的由组委会代审；FPGA 赛道部分院校设校内选拔"},{"id":"cumcm","name":"全国大学生数学建模竞赛","abbr":"国赛数模 · CUMCM","fit":2,"grade":2,"in84":1,"sel":0,"fitL":"相关","gradeL":"重要","in84L":"在 84 名单","selL":"通常无硬性选拔，但多数院校会组织校内培训与赛前集训"},{"id":"ciscn","name":"全国大学生信息安全竞赛","abbr":"信安赛 · CISCN","fit":2,"grade":2,"in84":1,"sel":0,"fitL":"相关","gradeL":"重要","in84L":"在 84 名单","selL":"部分。作品赛由学校审核推荐（部分学校统一支付报名费），创新实践能力赛经全国线上初赛与分赛区选拔后进总决赛"},{"id":"smartcar","name":"全国大学生智能汽车竞赛","abbr":"智能车","fit":3,"grade":2,"in84":1,"sel":0,"fitL":"核心","gradeL":"重要","in84L":"在 84 名单","selL":"是。多数院校由相关学院组织校内选拔后统一组队"},{"id":"4c","name":"中国大学生计算机设计大赛","abbr":"4C","fit":2,"grade":2,"in84":1,"sel":0,"fitL":"相关","gradeL":"重要","in84L":"在 84 名单","selL":"是。必须经校级赛、省级赛逐级上推"},{"id":"internetplus","name":"中国国际大学生创新大赛（原「互联网+」）","abbr":"创新大赛 · 原「互联网+」","fit":1,"grade":3,"in84":1,"sel":0,"fitL":"边缘","gradeL":"顶格","in84L":"在 84 名单","selL":"是。校级初赛由各校自行组织，是三级赛制的第一级；省级复赛按分配名额推荐项目入围总决赛"},{"id":"icpc","name":"ACM-ICPC 国际大学生程序设计竞赛","abbr":"ICPC","fit":2,"grade":1,"in84":1,"sel":0,"fitL":"相关","gradeL":"相关","in84L":"在 84 名单","selL":"部分。多数院校由 ACM 集训队或计算机学院组织校内选拔"}];
+  var DIMS=[{"k":"fit","t":"专业对口度","note":"核心 / 相关 / 边缘，按电子信息工程培养方案判。","max":3},{"k":"grade","t":"认定层级","note":"顶格 / 重要 / 相关——校级认定里把它放在哪一档。","max":3},{"k":"in84","t":"官方目录收录","note":"是否入选高教学会 84 项名单（权威目录，非加分依据）。","max":1},{"k":"sel","t":"校内选拔便利度","note":"无需校内选拔 = 高；需选拔 = 低。你越看重「容易进」，权重越高。","max":3}];
+  var sliders=document.getElementById('sliders');
+  var res=document.getElementById('res');
+  var cnt=document.getElementById('cnt');
+  var DEF={fit:35,grade:25,in84:20,sel:20};
+  var W={};
+  /* 权重存本机：刷新、关页面、第二天再打开都还在。
+     存不下（隐私模式/配额满）就退回默认值，不报错、不挡住页面。 */
+  var SAVED=(window.WB&&WB.get('weights',null))||null;
+  DIMS.forEach(function(d){ W[d.k]=(SAVED&&typeof SAVED[d.k]==='number')?SAVED[d.k]:DEF[d.k]; });
+  function row(d){
+    var v=W[d.k];
+    return '<div class="sl"><div class="slt">'+d.t+'</div>'
+      +'<input type="range" min="0" max="100" value="'+v+'" data-k="'+d.k+'" aria-label="'+d.t+'权重">'
+      +'<div class="slv" id="lv_'+d.k+'">'+v+'</div>'
+      +'<div class="sln">'+d.note+'</div></div>';
+  }
+  sliders.innerHTML=DIMS.map(function(d){
+    var v=W[d.k];
+    return '<div class="sl"><div class="slt">'+d.t+'</div>'
+      +'<input type="range" min="0" max="100" value="'+v+'" data-k="'+d.k+'" aria-label="'+d.t+'权重">'
+      +'<div class="slv" id="lv_'+d.k+'">'+v+'</div>'
+      +'<div class="sln">'+d.note+'</div></div>';
+  }).join('');
+  function maxScore(){ var m=0; DIMS.forEach(function(d){ m+=W[d.k]*d.max; }); return m||1; }
+  var wbar=document.getElementById('wbar'), wleg=document.getElementById('wleg');
+  function paintWeights(){
+    var sum=0; DIMS.forEach(function(d){ sum+=Math.max(0,W[d.k]); });
+    if(!sum) sum=1;
+    if(wbar) wbar.innerHTML=DIMS.map(function(d,i){
+      return '<i class="w'+(i+1)+'" style="width:'+(Math.max(0,W[d.k])/sum*100)+'%"></i>';
+    }).join('');
+    if(wleg) wleg.innerHTML=DIMS.map(function(d,i){
+      return '<li><i class="w'+(i+1)+'"></i>'+esc(d.t)+' <b>'+W[d.k]+'</b></li>';
+    }).join('');
+  }
+  function compute(){
+    paintWeights();
+    var mx=maxScore();
+    var arr=DATA.map(function(c){
+      var s=0; DIMS.forEach(function(d){ s+=W[d.k]*c[d.k]; });
+      return {c:c, s:s, pct:Math.round(s/mx*100)};
+    }).sort(function(a,b){ return b.s-a.s || b.c.fit-a.c.fit || b.c.grade-a.c.grade; });
+    res.innerHTML=arr.map(function(o,i){
+      var c=o.c;
+      return '<div class="rrow"><div class="rk">'+(i+1)+'</div><div>'
+        +'<a class="rn" data-id="'+c.id+'">'+esc(c.name)+'</a>'
+        +'<div class="rbar" style="width:'+o.pct+'%"></div>'
+        +'<div class="rmeta">对口·<b>'+c.fitL+'</b> · 认定 <b>'+c.gradeL+'</b> · <b>'+c.in84L+'</b> · 选拔便利 <b>'+c.selL+'</b></div>'
+        +'</div></div>';
+    }).join('');
+    /* href 在运行时按 data-id 赋：避免静态链接检查把模板串误判成断链 */
+    res.querySelectorAll('a.rn[data-id]').forEach(function(a){ a.setAttribute('href','c/'+a.getAttribute('data-id')+'.html'); });
+    if(cnt) cnt.textContent='当前最高相对得分 = 100%（'+arr[0].c.name.replace(/（.*?）/g,'')+'）';
+  }
+  sliders.addEventListener('input',function(e){
+    var t=e.target; if(t.tagName!=='INPUT') return;
+    var k=t.getAttribute('data-k'); W[k]=+t.value;
+    document.getElementById('lv_'+k).textContent=t.value;
+    if(window.WB) WB.set('weights',W);
+    compute();
+  });
+  document.getElementById('reset').addEventListener('click',function(){
+    DIMS.forEach(function(d){ W[d.k]=DEF[d.k]; var inp=sliders.querySelector('input[data-k="'+d.k+'"]'); inp.value=DEF[d.k]; document.getElementById('lv_'+d.k).textContent=DEF[d.k]; });
+    if(window.WB) WB.del('weights');
+    compute();
+  });
+  document.getElementById('exp').addEventListener('click',function(){
+    var out=document.getElementById('expout');
+    var lines=['赛道决策工作表 · 按我的权重排的序',''];
+    lines.push('权重：'+DIMS.map(function(d){ return d.t+' '+W[d.k]; }).join(' · '));
+    lines.push('数据截止：2026-10-14 / 10-27');
+    lines.push('');
+    var arr=DATA.map(function(c){
+      var s=0; DIMS.forEach(function(d){ s+=W[d.k]*c[d.k]; });
+      return {c:c,s:s};
+    }).sort(function(a,b){ return b.s-a.s || b.c.fit-a.c.fit || b.c.grade-a.c.grade; });
+    arr.forEach(function(o,i){
+      lines.push((i+1)+'. '+o.c.name+'  [对口·'+o.c.fitL+' / 认定 '+o.c.gradeL+' / '+o.c.in84L+' / 选拔 '+o.c.selL+']');
+    });
+    lines.push('');
+    lines.push('这是我自己拖动权重得到的排序，不是本站的评级；本站不输出综合分。');
+    out.textContent=lines.join('\n');
+    out.hidden=false;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(out.textContent).then(function(){ document.getElementById('cnt').textContent='已复制到剪贴板，可直接粘进文档'; },
+        function(){ document.getElementById('cnt').textContent='已生成下方文本，请手动选择复制'; });
+    }else{
+      document.getElementById('cnt').textContent='已生成下方文本，请手动选择复制';
+    }
+  });
+  compute();
+})();
+</script>
+</body>
+</html>

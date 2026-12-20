@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>竞赛决策辅助平台 · 电子信息工程</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzFFNEZBOCIvPjxyZWN0IHg9IjciIHk9IjE4IiB3aWR0aD0iNSIgaGVpZ2h0PSI3IiByeD0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iMTMuNSIgeT0iMTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEyIiByeD0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc4Ii8+PHJlY3QgeD0iMjAiIHk9IjciIHdpZHRoPSI1IiBoZWlnaHQ9IjE4IiByeD0iMSIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==">
+<meta name="theme-color" content="#1E4FA8">
+<meta name="color-scheme" content="light">
+<meta name="description" content="18 项赛事按赛程排位置、按认定广度与本站点击分两轴看热度，69 所学校的认定口径逐条可核。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="竞赛认定口径对照">
+<meta property="og:title" content="竞赛决策辅助平台 · 电子信息工程">
+<meta property="og:description" content="18 项赛事按赛程排位置、按认定广度与本站点击分两轴看热度，69 所学校的认定口径逐条可核。">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"竞赛决策辅助平台 · 电子信息工程","description":"18 项赛事按赛程排位置、按认定广度与本站点击分两轴看热度，69 所学校的认定口径逐条可核。","about":{"@type":"Dataset","name":"高校竞赛认定口径对照数据集","description":"多所高校将同一批竞赛认定为不同档位的口径对照，覆盖原始认定文件的逐条抽取与相对位置映射。","variableMeasured":["认定档位","专业对口度","最高档占比","通道记录"]}}</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* ---- 首屏：左主张 / 右数据快照 / 下方全幅赛段地形 ----
+     左栏不再拉到与右栏等高。原来用 margin-top:auto 把搜索框压到底，只为让两栏底边齐平，
+     代价是文案与搜索框之间空出 316px（900px 视口的 35%），读起来像「这里缺了一块」。
+     现在左栏按内容自然收尾；两栏底边不齐也不显眼，因为下面紧接的全幅地形带
+     会把版面重新横向拉齐。 */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:48px;align-items:start;
+    padding:2px var(--padx) 6px;}
+  .hmain{display:flex;flex-direction:column;min-width:0;}
+  .hmain .search{margin-top:18px;}
+  /* 44px 下这句 18 字标题会断成「…最热的 / 那个」，balance 让它两行均分 */
+  .hero h1{font-size:clamp(30px,4.4vw,44px);line-height:1.17;margin:10px 0 0;letter-spacing:-.028em;
+    font-weight:600;text-wrap:balance;max-width:22em;}
+  .hero .sub{margin:11px 0 0;font-size:15px;line-height:1.82;color:var(--ink2);
+    max-width:38em;text-wrap:balance;}
+  /* 「认定广度」这类四字术语不允许在中间折行（出过「…点击与认 / 定广度…」） */
+  .hero .sub b{white-space:nowrap;}
+  .hsnap{padding-top:7px;padding-left:22px;border-left:1px solid var(--line);}
+  .hsnap-t{font-size:11.5px;color:var(--ink3);letter-spacing:.04em;}
+  .hsnap-g{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:8px;}
+  .hsnap-gl{grid-column:1/-1;font-size:11px;letter-spacing:.08em;color:var(--ink3);margin-top:9px;padding-top:8px;border-top:1px solid var(--line);}
+  .hsnap-gl:first-child{margin-top:0;padding-top:0;border-top:0;}
+  /* 两列之间不留 gap，四格的 border-top 才能接成一条整线；列间距改用内边距 */
+  .hsnap-c{padding:8px 0 7px;border-top:1px solid var(--line);}
+  .hsnap-c:nth-child(odd){padding-right:14px;}
+  .hsnap-c span{display:block;font-size:11.5px;color:var(--ink3);}
+  .hsnap-c b{display:block;margin-top:3px;font-size:15px;font-weight:600;color:var(--ink);
+    font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .hsnap-c em{font-style:normal;font-size:11.5px;font-weight:400;color:var(--ink3);}
+  .hsnap-n{margin:9px 0 0;font-size:11.5px;line-height:1.65;color:var(--ink3);}
+  /* ---- 全幅：全年赛段地形 ----
+     替掉原来右栏那 12 根月度柱。柱子只给「每个月几项」，地形给的是一行一项的形状，
+     能直接看出「哪几项撞在同一个月」——那才是首屏标题那句话的证据。 */
+  .band{margin:0 var(--padx) 2px;padding:20px 0 16px;border-top:1px solid var(--line);}
+  .band-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:15px;}
+  .band-t{font-size:15px;font-weight:600;color:var(--ink);}
+  .band-t em{font-style:normal;font-weight:400;font-size:11.5px;color:var(--ink3);margin-left:8px;}
+  .band-lg{display:flex;gap:14px;align-items:center;font-size:11.5px;color:var(--ink3);}
+  .band-lg i{display:inline-block;width:14px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px;}
+  .terr-ax{display:grid;grid-template-columns:34px 1fr;gap:10px;margin-bottom:7px;}
+  .terr-ax>div{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;}
+  .terr-ax span{font-size:11.5px;color:var(--ink3);text-align:center;font-variant-numeric:tabular-nums;}
+  .tr{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;height:17px;margin-bottom:3px;}
+  .tid{font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:.04em;}
+  .tc{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;height:11px;}
+  .tc i{display:block;border-radius:2px;background:var(--t3);transition:filter .12s ease,transform .12s ease;}
+  .tc i.s{background:var(--t2);}
+  .tc i.b{background:var(--t1);}
+  /* 悬停整行：调暗一档而不是换色，避免 18 行里任何一个色块被误读成别的阶段 */
+  .tr:hover .tc i{filter:brightness(.9);}
+  .tr:hover .tid{color:var(--ink);font-weight:600;}
+  @keyframes trIn{from{opacity:0;transform:translateX(-7px);}to{opacity:1;transform:none;}}
+  @media (prefers-reduced-motion:no-preference){
+    .tr{animation:trIn 420ms cubic-bezier(.2,.7,.3,1) both;animation-delay:var(--d,0ms);}
+  }
+  .band-n{margin:11px 0 0;font-size:11.5px;line-height:1.7;color:var(--ink3);}
+  /* 日期里的连字符是合法断点，窄栏会把「10-27」劈成「10-」+「27」。锁住。 */
+  .hsnap-n .nw{white-space:nowrap;}
+  /* 右列改成数据快照后，页头右上角的阶梯纹样（header::before）会压在快照上；
+     页头底部那条 60px 蓝色短横（header::after）也会被读成「今天」的下划线。
+     两处都是全站装饰，只在首页关掉。 */
+  header.hero::before,header.hero::after{display:none;}
+  .hdate{display:inline-flex;align-items:baseline;gap:7px;font-variant-numeric:tabular-nums;}
+  .hdate b{font-size:15px;font-weight:600;color:var(--ink);}
+  .search{width:100%;margin:16px 0 0;padding:12px 15px 12px 41px;font-size:15px;font-family:inherit;color:var(--ink);
+    background-color:#fff;border:1px solid var(--line);border-radius:9px;outline:none;
+    transition:border-color var(--t) var(--ease),box-shadow var(--t) var(--ease);}
+  .search:focus{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-bg);}
+  .hint{font-size:13px;color:var(--ink3);margin:8px 0 0;line-height:1.7;}
+  /* 结果区限定高度：搜索放进 hero 左栏后，命中 69 所学校时整块会把 header 撑到几屏高。
+     用 overflow-y:auto 而不是 hidden——hidden 会被 audit_layout 判为「内容被截断」。 */
+  .res{margin:10px 0 0;border:1px solid var(--line);border-radius:9px;max-height:420px;
+    overflow-y:auto;overflow-x:hidden;background:#fff;}
+  .res a{display:flex;align-items:baseline;gap:10px;padding:9px 14px;font-size:15px;color:var(--ink);
+    text-decoration:none;border-bottom:1px solid var(--line);border-top:0;}
+  .res a:last-child{border-bottom:0;}
+  .res a:hover{background:var(--accent-bg);}
+  .res .rk{font-size:11.5px;letter-spacing:.1em;color:var(--ink3);flex:none;width:34px;}
+  .res .rn{flex:1;}
+  .res .rh{font-size:11.5px;color:var(--ink3);flex:none;}
+  .res .rempty{padding:11px 14px;font-size:13px;color:var(--ink3);}
+
+  /* ---- 赛程卡 ---- */
+  .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:10px;margin:14px 0 0;}
+  /* 只有 1—2 张卡的组：铺满整行，不留空位。auto-fill 会把第 3 格空着，
+     看着像漏了一张卡（2026-10-29 修）。 */
+  .sgrid.two{grid-template-columns:repeat(2,minmax(0,1fr));}
+  /* 选择器带 .wrap a 前缀不是为了好看：共享层 .wrap a{padding:2px 0} 的特异性是
+     (0,1,1)，比单类 .ecard (0,1,0) 高，会把这里的 13px 15px 静默压成 0——
+     卡片里的文字就贴着边框（2026-10-31 用户直接看出来的就是这个）。
+     同一条规则还会让 hover 出现整卡下划线、字色变纯黑，一并在这里压住。
+     数值只写在下面这一处，别到共享层再抄一份。 */
+  .wrap a.ecard{display:flex;flex-direction:column;gap:6px;padding:13px 15px;background:#fff;
+    border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit;
+    transition:transform var(--t) var(--ease),border-color var(--t) var(--ease),box-shadow var(--t) var(--ease);}
+  .wrap a.ecard:hover{transform:translateY(-2px);border-color:var(--accent-line);box-shadow:var(--sh-2);
+    text-decoration:none;color:inherit;}
+  .wrap a.ecard:active{transform:translateY(0) scale(.995);}
+  .wrap a.ecard:visited{color:inherit;}
+  .erow{display:flex;align-items:center;gap:7px;}
+  .eid{font-size:11.5px;letter-spacing:.06em;color:var(--ink3);background:var(--bg3);
+    border-radius:4px;padding:1px 5px;font-variant-numeric:tabular-nums;}
+  /* text-wrap:balance：长名字按语义平衡断行，避免「（原「大唐 / 杯」）」
+     这种把括号里的名词劈开。只做断行优化，不加 min-height——留空行反而
+     让卡片看起来缺了一块（2026-10-29 试过，已撤）。 */
+  .ename{font-size:15px;font-weight:600;line-height:1.45;color:var(--ink);text-wrap:balance;}
+  .ewhen{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  .ewhen b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;}
+  .ewhen i{font-style:normal;font-size:11.5px;color:var(--ink3);}
+  .ewhen.ok b{color:var(--accent);}
+  .ewhen.soon b{color:var(--mid);}
+  .ewhen.past b{color:var(--ink3);}
+  .ewhen.unk b{color:var(--ink2);font-size:15px;font-weight:600;}
+  .emeta{font-size:11.5px;line-height:1.65;color:var(--ink3);}
+  /* 阶段条：一行一条，名称在左、月份在右，读起来像时刻表而不是一段话 */
+  .estg{display:flex;flex-direction:column;gap:2px;margin-top:2px;padding-top:8px;
+    border-top:1px dashed var(--line);}
+  .estg-i{display:flex;align-items:baseline;gap:6px;font-size:11.5px;line-height:1.55;color:var(--ink3);}
+  .estg-i b{font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums;}
+  .estg-i::before{content:"";width:4px;height:4px;border-radius:50%;background:#cfcfca;flex:0 0 4px;
+    transform:translateY(-2px);}
+  .estg-i.g b{color:var(--ink3);font-weight:500;}
+  .estg-i.g::before{background:transparent;border:1px solid #d8d8d3;}
+  /* ---- 年历密度图：整张图由 lib/cal.js 从 schedule.json 生成，这里只管外框 ---- */
+  .calbox{margin:20px 0 6px;padding:18px 22px 15px;background:#fff;border:1px solid var(--line);
+    border-radius:10px;}
+  .calbox .calin{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .calbox svg{display:block;width:100%;height:auto;}
+  /* 窄屏下等比缩放会把 11.5px 的月份压到 5px，改成保底宽度 + 横向滚动 */
+  @media (max-width:760px){.calbox{padding:14px 12px 12px;}.calbox .calin svg{min-width:520px;}}
+  .calbox figcaption{margin:12px 0 0;padding-top:12px;border-top:1px dashed var(--line);
+    font-size:13px;line-height:1.85;color:var(--ink2);}
+  .calbox figcaption b{color:var(--ink);font-weight:600;}
+  .ghd{display:flex;align-items:baseline;gap:9px;margin:22px 0 0;font-size:13px;color:var(--ink3);}
+  .ghd::after{content:"";flex:1;height:1px;background:var(--line);}
+  .ghd b{color:var(--ink2);font-weight:600;}
+  .ghd em{font-style:normal;color:var(--ink3);margin-left:5px;}
+  @media (max-width:620px){ .ghd{flex-wrap:wrap;} .ghd em{flex:1 0 100%;margin-left:0;} .ghd::after{display:none;} }
+
+  /* ---- 双轴热度表 ---- */
+  /* min-width:0 是必须的：lib/css.js 在 ≤760px 下有一条全局 table{min-width:660px}
+     （给学校页那些可以横向滚动的宽表用的）。这张表不带 .tbl-wrap，不加这一句会被
+     那条规则撑到 660px，把整页顶出屏幕——实测 390px 视口溢出到 691px。 */
+  .ht{width:100%;min-width:0;border-collapse:collapse;margin:14px 0 0;font-size:15px;}
+  .ht th{font-size:11.5px;font-weight:400;letter-spacing:.06em;color:var(--ink3);text-align:left;
+    padding:0 0 7px;border-bottom:1px solid var(--line);}
+  .ht th:nth-child(2){width:150px;padding-left:10px;}
+  .ht th:nth-child(3){width:190px;padding-left:10px;}
+  .ht td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:middle;}
+  .ht tr{cursor:pointer;transition:background var(--t-fast) var(--ease);}
+  .ht tbody tr:hover{background:#f7f6f2;}
+  .ht tr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
+  .hname a{color:var(--link-ink);text-decoration:none;font-weight:600;}
+  .ht tr:hover .hname a{color:#000;}
+  /* 类名不能叫 .hl：lib/css.js 里 .hl 是深链高亮的标记，带 !important，
+     会把这一行染成整块浅蓝并框起来（第 8 期踩过一次）。 */
+  .hsub{display:block;font-size:11.5px;color:var(--ink3);margin-top:1px;}
+  /* 不要在 <td> 上写 display:flex：那会让这个单元格不再是 table-cell，
+     同一行剩下两个单元格会被拆成匿名块上下堆叠（实测整行裂成三行）。
+     所以轴条用 inline-block + vertical-align 排，不用 flex。 */
+  .hbar{padding-left:10px;white-space:nowrap;vertical-align:middle;}
+  .hbar .tk{display:inline-block;vertical-align:middle;width:calc(100% - 50px);height:6px;
+    background:var(--bg3);border-radius:3px;overflow:hidden;}
+  .hbar .tk i{display:block;height:100%;border-radius:3px;background:#8aa9d8;
+    transition:width 420ms var(--ease);}
+  .hbar.hit .tk i{background:#c2a15a;}
+  /* 一次点击都没有时，别把 18 条空轨道摆出来：那读起来像"图表坏了"。
+     改成藏掉轨道、数字写成破折号，只留一句说明——空态要说明"还没有样本"，不是"值是 0"。 */
+  .ht.ht-empty .hbar.hit .tk{visibility:hidden;}
+  .ht.ht-empty .hbar.hit b{color:var(--ink3);font-weight:400;}
+  #hitempty{display:none;}
+  .hbar b{display:inline-block;vertical-align:middle;margin-left:8px;
+    font-size:11.5px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums;}
+  .hact{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 0;}
+  .hact button{font-family:inherit;font-size:13px;color:var(--ink2);background:#fff;
+    border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:4px 11px;cursor:pointer;
+    transition:all var(--t-fast) var(--ease);}
+  .hact button:hover{color:var(--accent);border-color:var(--accent-line);background:var(--accent-bg);}
+  .hact button:active{transform:translateY(1px);border-bottom-width:1px;}
+  .hact button.arm{color:var(--bad);border-color:var(--bad-line);background:var(--bad-bg);}
+  .hact .n{font-size:11.5px;color:var(--ink3);margin-left:auto;font-variant-numeric:tabular-nums;}
+
+  /* ---- 档案卡 ---- */
+  .flt{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:14px 0 0;}
+  .flt .fl{font-size:11.5px;color:var(--ink3);letter-spacing:.06em;margin-right:2px;}
+  .flt button{font-family:inherit;font-size:13px;color:var(--ink2);background:#fff;cursor:pointer;
+    border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+    transition:all var(--t-fast) var(--ease);}
+  .flt button:hover{border-color:var(--accent-line);color:var(--accent);}
+  .flt button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .flt .sep{width:1px;height:16px;background:var(--line);margin:0 3px;}
+  .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin:14px 0 0;}
+  .acard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px 17px;
+    display:flex;flex-direction:column;
+    transition:transform var(--t) var(--ease),border-color var(--t) var(--ease),box-shadow var(--t) var(--ease);}
+  /* 强调卡：左侧 3px 色带承担身份（对口度），边框退到最浅，不靠边框喊 */
+  .acard{border-left:3px solid var(--line);}
+  .acard[data-fit="核心"]{border-left-color:var(--accent);}
+  .acard[data-fit="相关"]{border-left-color:#7ea3dc;}
+  .acard[data-fit="边缘"]{border-left-color:#c6d0dd;}
+  .acard[data-org="未建档"]{border-left-style:dashed;}
+  .acard:hover{transform:translateY(-2px);border-color:var(--accent-line);box-shadow:var(--sh-2);}
+  .ahd{display:flex;align-items:baseline;gap:8px;}
+  .aid{font-size:11.5px;letter-spacing:.06em;color:var(--ink3);background:var(--bg3);
+    border-radius:4px;padding:1px 5px;flex:none;font-variant-numeric:tabular-nums;}
+  .ahd h3{margin:0;font-size:15px;font-weight:600;line-height:1.45;}
+  .abbr{margin:3px 0 0;font-size:11.5px;color:var(--ink3);letter-spacing:.02em;}
+  .acard dl{display:grid;grid-template-columns:46px 1fr;gap:5px 9px;margin:11px 0 0;font-size:13px;line-height:1.65;}
+  .acard dt{color:var(--ink3);}
+  .acard dd{margin:0;color:var(--ink2);}
+  .afoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 0;padding-top:10px;
+    border-top:1px dashed var(--line);font-size:11.5px;}
+  .afoot a{color:var(--link-ink);text-decoration:none;font-weight:600;}
+  .afoot .abr{color:var(--ink3);font-variant-numeric:tabular-nums;}
+  .afoot .dis{color:var(--ink3);}
+  .acard.miss{background:var(--bg2);}
+  .anoarch{margin:9px 0 0;font-size:13px;line-height:1.7;color:var(--ink3);}
+  .anoarch a{color:var(--link-ink);text-decoration:none;font-weight:600;}
+
+  /* ---- 芯片 ---- */
+  .fit{font-size:11.5px;padding:1px 6px;border-radius:4px;white-space:nowrap;}
+  .fit.core{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-line);}
+  .fit.rel{background:var(--accent-bg);color:var(--accent);border:1px solid var(--accent-line);}
+  .fit.edge{background:var(--bg3);color:var(--ink3);border:1px solid var(--line);}
+  .lv{font-size:11.5px;padding:1px 6px;border-radius:4px;font-variant-numeric:tabular-nums;
+    background:var(--bg3);color:var(--ink2);border:1px solid var(--line);}
+  .lv.l0{background:#f3f1fb;color:#4a3d8f;border-color:#ddd7f2;}
+  .lv.l1{background:var(--accent-bg);color:var(--accent);border-color:var(--accent-line);}
+  .lv.l2{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-line);}
+  .lv.l3{background:var(--mid-bg);color:var(--mid);border-color:var(--mid-line);}
+  .lv.lx{background:var(--bad-bg);color:var(--bad);border-color:var(--bad-line);}
+
+  /* ---- 入口条 ---- */
+  .lnk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0;}
+  /* 入口卡从 10 张加到 11 张，原来「4 列 + 末两张各占 2 列」的凑法算不齐了：
+     11 张在 4 列里怎么排都会留一个空格。改成固定 3 列（936px 宽下每张约 300px，
+     中文标题反而更好读），11 张里只让「数据质量」占 2 列 → 12 格正好 4 行。 */
+  .lnk a.wide{grid-column:span 2;}
+  .lnk a{display:block;padding:10px 13px;background:#fff;border:1px solid var(--line);border-radius:8px;
+    text-decoration:none;color:inherit;border-bottom:1px solid var(--line);
+    transition:all var(--t) var(--ease);}
+  .lnk a:hover{border-color:var(--accent-line);background:var(--accent-bg);transform:translateY(-1px);}
+  .lnk b{display:block;font-size:13px;color:var(--accent);font-weight:600;margin-bottom:2px;}
+  .lnk span{font-size:11.5px;color:var(--ink3);}
+
+  /* 880 是 10 张入口卡从 4 列掉到 3 列的分水岭。3 列除不尽 10，最后一行必留空，
+     与其留空不如整块改成 2 列（10 = 5×2，每一行都满）。 */
+  @media (max-width:880px){
+    .lnk{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .lnk a.wide{grid-column:auto;}
+  }
+  /* 900 是右列放不下的分水岭：再窄两列各剩不到 300px，标题和快照都排不开 */
+  @media (max-width:900px){
+    .hero{grid-template-columns:minmax(0,1fr);gap:18px;}
+    .hero .sub{max-width:none;}
+    .hsnap{padding:14px 0 0;border-left:0;border-top:1px solid var(--line);}
+    .hsnap-g,.hsnap-n{max-width:340px;}
+  }
+  @media (max-width:760px){
+    .hero h1{font-size:28px;}
+    .hero .sub{font-size:15px;}
+    .sgrid{grid-template-columns:1fr 1fr;}
+    .agrid{grid-template-columns:1fr;}
+    /* 双轴表在窄屏：不拆成块，改成 table-layout:fixed 按百分比分列。
+       踩过的坑：把 tr/td 改成 display:block 之后，Chromium 对 <table> 元素仍按
+       表格的最小内容宽度排版，实测整表 660px 把整页顶出屏幕；max-width 也不管用。 */
+    .ht{table-layout:fixed;}
+    .ht th:nth-child(2){width:31%;}
+    .ht th:nth-child(3){width:35%;}
+    .ht th:nth-child(2),.ht th:nth-child(3){padding-left:6px;}
+    .ht .hbar{padding-left:6px;}
+    .ht .hbar b{margin-left:5px;font-size:11.5px;}
+    .ht .hbar .tk{width:calc(100% - 40px);}
+    .ht .hsub{display:none;}
+    .ht .hname a{word-break:break-word;}
+    .ht td{padding:7px 0;}
+  }
+  @media (max-width:460px){
+    .sgrid{grid-template-columns:1fr;}
+    /* .sgrid.two 的优先级比 .sgrid 高，窄屏要单独压回去，否则两张卡挤成 150px */
+    .sgrid.two{grid-template-columns:1fr;}
+    .lnk{grid-template-columns:1fr;}
+  }
+  /* ---- 近期动态（§05，网络来源，试点 3 项）---- */
+  .ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin:14px 0 0;}
+  .ncard{border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:#fff;}
+  .nhd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  .nhd h3{font-size:15px;margin:0;font-weight:600;}
+  .nhd h3 a{color:var(--ink);text-decoration:none;}
+  .nhd h3 a:hover{color:var(--link-ink);}
+  .nid{font-size:11.5px;color:var(--ink3);letter-spacing:.06em;}
+  .nlist{list-style:none;margin:10px 0 0;padding:0;}
+  .nlist li{display:grid;grid-template-columns:72px 1fr;gap:3px 11px;padding:9px 0;border-top:1px solid var(--line);}
+  .nlist li:first-child{border-top:0;}
+  .nd{grid-row:1 / span 2;align-self:start;font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:1px;}
+  .nt{grid-column:2;font-size:13px;line-height:1.62;color:var(--ink);}
+  .nlist a{grid-column:2;justify-self:start;font-size:11.5px;color:var(--link-ink);font-weight:600;text-decoration:none;}
+  .nlist a:hover{text-decoration:underline;text-underline-offset:3px;}
+  .ntag{font-size:11px;padding:1px 8px;border-radius:20px;letter-spacing:.02em;align-self:center;}
+  .ntag.web{color:var(--link-ink);border:1px solid var(--link-ink);}
+  .ntag.base{color:var(--ink3);background:#f1f0ea;border:1px solid var(--line);}
+  .nlist.base li{grid-template-columns:1fr;gap:0;padding:8px 0;}
+  .nlist.base .nt{font-size:12.5px;line-height:1.6;color:var(--ink);}
+  @media print{ .nlist a::after{content:" <" attr(href) ">";color:var(--ink3);font-weight:400;font-size:10px;word-break:break-all;} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="wrap"><div class="sheet">
+  <nav class="nav"><span aria-current="page">首页</span><span class="sp">/</span><a href="explore.html">全部学校</a><span class="sp">/</span><a href="c/index.html">赛事索引</a><span class="sp">/</span><a href="compare.html">跨校对比</a><span class="sp">/</span><a href="decide.html">决策工作表</a><span class="sp">/</span><a href="method.html">方法</a><span class="sp">/</span><a href="quality.html">数据质量</a><span class="sp">/</span><a href="map.html">站点地图</a></nav><nav class="subnav" aria-label="证据与细节"><a href="list84.html">84 名单</a><span class="sp">·</span><a href="naming.html">命名法</a><span class="sp">·</span><a href="labels.html">标签对照</a><span class="sp">·</span><a href="pair.html">两校对照</a><span class="sp">·</span><a href="schedule.html">赛程节奏</a><span class="sp">·</span><a href="path.html">单赛道</a><span class="sp">·</span><a href="about.html">关于</a><span class="secnow" id="secnow"></span></nav>
+
+  <header class="hero">
+    <div class="hmain">
+      <div class="kicker">竞赛决策辅助平台 · 电子信息工程</div>
+      <h1>找到该报的那一项，而不是最热的那个</h1>
+      <p class="sub">18 项赛事按<b>全国比赛时间</b>排位置，不按各校报名截止；热度分<b>本站点击</b>与<b>认定广度</b>两轴看，不合成一个分数。两轴不一致之处，是各校认定与真实热度的分歧点。</p>
+      <input id="q" class="search" type="search" placeholder="搜赛事或学校：电赛 / T05 / 蓝桥 / 电子科技（按 / 或 Ctrl+K 直接跳到搜索框）" autocomplete="off">
+      <p class="hint" id="hint">输入即筛选：赛事名、<b>简称与旧名</b>（电赛、数模、蓝桥、大唐杯）、T 编号、校名、校 ID 都可以。赛事简称只收文件里成规模出现的写法，学校昵称（「成电」这类）不收——没有可核对的来源，不猜。</p>
+      <div class="res" id="res" style="display:none;"></div>
+    </div>
+    <aside class="hsnap" aria-label="数据快照">
+      <div class="hsnap-t">数据快照</div>
+      <div class="hsnap-g">
+        <div class="hsnap-gl">规模</div>
+        <div class="hsnap-c"><span>建档</span><b>18<em> / 18 项</em></b></div>
+        <div class="hsnap-c"><span>认定样本</span><b>19<em> 校</em></b></div>
+        <div class="hsnap-c"><span>高校</span><b>69<em> 所</em></b></div>
+        <div class="hsnap-gl">时间</div>
+        <div class="hsnap-c"><span>今天</span><b id="h-today">2026-12-17</b></div>
+        <div class="hsnap-c"><span>认定截止</span><b>2026-10-27<em> 两轮</em></b></div>
+        <div class="hsnap-c"><span>赛程截止</span><b>2026-10-31</b></div>
+      </div>
+      <div class="hsnap-n">「今天」读本机时钟。认定样本＝给出明确档位的学校数。<br>认定数据分两轮采集（第一轮 <span class="nw">10-14</span>、第二轮 <span class="nw">10-27</span>），认定截止取较晚一轮。</div>
+    </aside>
+  </header>
+<main id="main">
+
+  <div class="band">
+    <div class="band-h">
+      <div class="band-t">全年赛段地形<em>18 行 × 12 个月，一行一项</em></div>
+      <div class="band-lg"><span><i style="background:var(--t1)"></i>报名</span><span><i style="background:var(--t2)"></i>省赛·分区</span><span><i style="background:var(--t3)"></i>全国决赛</span></div>
+    </div>
+    <div class="terr" role="img" aria-label="十八项赛事的赛段在十二个月里的分布，行按首次出现月份排序">
+      <div class="terr-ax"><span></span><div><span>9</span><span>10</span><span>11</span><span>12</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div></div>
+      <div class="tr" style="--d:0ms" title="华为 ICT 大赛"><span class="tid">T16</span><div class="tc"><i class="b" style="grid-column:1 / span 2"></i><i class="s" style="grid-column:3 / span 2"></i><i style="grid-column:7 / span 2"></i><i style="grid-column:10 / span 1"></i></div></div><div class="tr" style="--d:22ms" title="全国大学生数学建模竞赛"><span class="tid">T03</span><div class="tc"><i style="grid-column:1 / span 1"></i><i class="b" style="grid-column:9 / span 4"></i></div></div><div class="tr" style="--d:44ms" title="中国国际大学生创新大赛（原「互联网+」）"><span class="tid">T01</span><div class="tc"><i class="s" style="grid-column:1 / span 2"></i><i style="grid-column:3 / span 1"></i><i class="s" style="grid-column:12 / span 1"></i></div></div><div class="tr" style="--d:66ms" title="ACM-ICPC 国际大学生程序设计竞赛"><span class="tid">T07</span><div class="tc"><i class="s" style="grid-column:1 / span 4"></i></div></div><div class="tr" style="--d:88ms" title="蓝桥杯全国大学生软件和信息技术大赛"><span class="tid">T08</span><div class="tc"><i class="b" style="grid-column:2 / span 3"></i><i class="s" style="grid-column:8 / span 1"></i><i style="grid-column:9 / span 2"></i><i class="s" style="grid-column:11 / span 1"></i></div></div><div class="tr" style="--d:110ms" title="全国大学生机器人大赛（RoboMaster / RoboCon）"><span class="tid">T18</span><div class="tc"><i class="b" style="grid-column:2 / span 2"></i><i class="s" style="grid-column:9 / span 3"></i><i style="grid-column:12 / span 1"></i></div></div><div class="tr" style="--d:132ms" title="「挑战杯」系列（课外学术科技作品竞赛 / 创业计划竞赛）"><span class="tid">T02</span><div class="tc"><i style="grid-column:2 / span 2"></i><i class="s" style="grid-column:9 / span 2"></i></div></div><div class="tr" style="--d:154ms" title="国际遗传工程机器设计大赛（iGEM）"><span class="tid">T12</span><div class="tc"><i style="grid-column:3 / span 1"></i><i class="b" style="grid-column:5 / span 6"></i></div></div><div class="tr" style="--d:176ms" title="大学生新一代信息通信科技大赛"><span class="tid">T15</span><div class="tc"><i class="b" style="grid-column:4 / span 3"></i><i class="s" style="grid-column:7 / span 3"></i><i style="grid-column:11 / span 1"></i></div></div><div class="tr" style="--d:198ms" title="全国大学生集成电路创新创业大赛"><span class="tid">T09</span><div class="tc"><i class="b" style="grid-column:5 / span 3"></i><i class="s" style="grid-column:9 / span 3"></i><i style="grid-column:12 / span 1"></i></div></div><div class="tr" style="--d:220ms" title="美国大学生数学建模竞赛（MCM/ICM）"><span class="tid">T04</span><div class="tc"><i class="s" style="grid-column:5 / span 2"></i></div></div><div class="tr" style="--d:242ms" title="全国大学生嵌入式芯片与系统设计竞赛"><span class="tid">T14</span><div class="tc"><i class="b" style="grid-column:6 / span 3"></i><i class="s" style="grid-column:11 / span 1"></i><i style="grid-column:12 / span 1"></i></div></div><div class="tr" style="--d:264ms" title="中国大学生计算机设计大赛"><span class="tid">T13</span><div class="tc"><i class="s" style="grid-column:7 / span 3"></i><i style="grid-column:11 / span 2"></i></div></div><div class="tr" style="--d:286ms" title="全国大学生光电设计竞赛"><span class="tid">T10</span><div class="tc"><i class="s" style="grid-column:7 / span 3"></i><i style="grid-column:10 / span 1"></i></div></div><div class="tr" style="--d:308ms" title="全国大学生智能汽车竞赛"><span class="tid">T06</span><div class="tc"><i class="s" style="grid-column:8 / span 4"></i><i style="grid-column:12 / span 1"></i></div></div><div class="tr" style="--d:330ms" title="全国大学生信息安全竞赛"><span class="tid">T11</span><div class="tc"><i class="b" style="grid-column:9 / span 2"></i><i class="s" style="grid-column:11 / span 1"></i><i style="grid-column:12 / span 1"></i></div></div><div class="tr" style="--d:352ms" title="全国大学生机械创新设计大赛"><span class="tid">T17</span><div class="tc"><i class="s" style="grid-column:9 / span 1"></i><i style="grid-column:11 / span 1"></i></div></div><div class="tr" style="--d:374ms" title="全国大学生电子设计竞赛"><span class="tid">T05</span><div class="tc"><i style="grid-column:11 / span 2"></i></div></div>
+    </div>
+    <p class="band-n">色块位置＝该月有赛段在推进；同月有多个赛段时按<b>最靠后</b>的那一段取色，不叠加。与第 01 节年历图不是同一口径：那里把 18 项按阶段汇总成三行（5 月省赛 10 格），这里保留逐行的形状。逐月交叉的完整矩阵在<a href="schedule.html">赛程节奏页</a>。</p>
+  </div>
+
+
+  <div class="toc"><span class="toclb">章节</span><a href="#s01">01 赛程位置</a><a href="#s02">02 热度：两个轴，不是一个榜</a><a href="#s03">03 赛事档案</a><a href="#s04">04 从哪一页进</a><a href="#s05">05 近期动态（网络来源）</a></div>
+  <h2 id="s01"><span class="n">01</span>赛程位置</h2>
+  <p class="lede">按<b>全国赛程</b>排，不按校内报名截止——同是 2027 年电赛，五所学校给出的报名窗口差 8.4 个月，见<a href="path.html">单赛道页</a>。下面 18 张卡的月份分两种来源，<b>不混着算</b>：3 张是 2027 年官方日程里写明的；另 15 张 2027 年日程尚未发布，月份按 2026 年届次推算，卡上标「按 2026 年届次推算」——它是推算，不是确定，官方日程一发布就要重采。阶段条里<b>实心点</b>是 2027 年原文、<b>空心点</b>是推算。</p>
+  <figure class="calbox"><div class="calin"><svg viewBox="0 0 680 214" width="100%" role="img" class="cal" xmlns="http://www.w3.org/2000/svg">
+<title>18 项赛事在一年里的位置</title>
+<desc>以九月至次年八月为横轴，三行分别是报名、省赛分区赛与全国决赛；格子颜色深浅表示该月并行事项的多少，全图基于 18 项已建档赛事的赛程数据。</desc>
+<text x="40" y="22" font-size="15" font-weight="600" fill="#2c2c2a">18 项赛事在一年里的位置</text>
+<text x="40" y="50" font-size="11.5" fill="#888780">月份</text>
+<text x="131" y="50" font-size="11.5" fill="#888780" text-anchor="middle">9</text><text x="175" y="50" font-size="11.5" fill="#888780" text-anchor="middle">10</text><text x="219" y="50" font-size="11.5" fill="#888780" text-anchor="middle">11</text><text x="263" y="50" font-size="11.5" fill="#888780" text-anchor="middle">12</text><text x="307" y="50" font-size="11.5" fill="#888780" text-anchor="middle">1</text><text x="351" y="50" font-size="11.5" fill="#888780" text-anchor="middle">2</text><text x="395" y="50" font-size="11.5" fill="#888780" text-anchor="middle">3</text><text x="439" y="50" font-size="11.5" fill="#888780" text-anchor="middle">4</text><text x="483" y="50" font-size="11.5" fill="#888780" text-anchor="middle">5</text><text x="527" y="50" font-size="11.5" fill="#888780" text-anchor="middle">6</text><text x="571" y="50" font-size="11.5" fill="#888780" text-anchor="middle">7</text><text x="615" y="50" font-size="11.5" fill="#888780" text-anchor="middle">8</text>
+<text x="40" y="80" font-size="13" fill="#5f5e5a">报名</text><rect class="cc" data-col="0" x="110" y="64" width="42" height="24" rx="3" fill="#85B7EB"><title>9 月 · 报名 · 2 项</title></rect><rect class="cc" data-col="1" x="154" y="64" width="42" height="24" rx="3" fill="#85B7EB"><title>10 月 · 报名 · 3 项</title></rect><rect class="cc" data-col="2" x="198" y="64" width="42" height="24" rx="3" fill="#85B7EB"><title>11 月 · 报名 · 3 项</title></rect><rect class="cc" data-col="3" x="242" y="64" width="42" height="24" rx="3" fill="#85B7EB"><title>12 月 · 报名 · 2 项</title></rect><rect class="cc" data-col="4" x="286" y="64" width="42" height="24" rx="3" fill="#185FA5"><title>1 月 · 报名 · 4 项</title></rect><text class="cc" data-col="4" x="307" y="80" font-size="11.5" font-weight="600" fill="#fff" text-anchor="middle">4</text><rect class="cc" data-col="5" x="330" y="64" width="42" height="24" rx="3" fill="#185FA5"><title>2 月 · 报名 · 4 项</title></rect><text class="cc" data-col="5" x="351" y="80" font-size="11.5" font-weight="600" fill="#fff" text-anchor="middle">4</text><rect class="cc" data-col="6" x="374" y="64" width="42" height="24" rx="3" fill="#185FA5"><title>3 月 · 报名 · 4 项</title></rect><text class="cc" data-col="6" x="395" y="80" font-size="11.5" font-weight="600" fill="#fff" text-anchor="middle">4</text><rect class="cc" data-col="7" x="418" y="64" width="42" height="24" rx="3" fill="#85B7EB"><title>4 月 · 报名 · 2 项</title></rect><rect class="cc" data-col="8" x="462" y="64" width="42" height="24" rx="3" fill="#85B7EB"><title>5 月 · 报名 · 3 项</title></rect><rect class="cc" data-col="9" x="506" y="64" width="42" height="24" rx="3" fill="#85B7EB"><title>6 月 · 报名 · 3 项</title></rect><rect class="cc" data-col="10" x="550" y="64" width="42" height="24" rx="3" fill="#85B7EB"><title>7 月 · 报名 · 2 项</title></rect><rect class="cc" data-col="11" x="594" y="64" width="42" height="24" rx="3" fill="#85B7EB"><title>8 月 · 报名 · 2 项</title></rect><text x="40" y="116" font-size="13" fill="#5f5e5a">省赛 · 分区</text><rect class="cc" data-col="0" x="110" y="100" width="42" height="24" rx="3" fill="#85B7EB"><title>9 月 · 省赛 · 分区 · 2 项</title></rect><rect class="cc" data-col="1" x="154" y="100" width="42" height="24" rx="3" fill="#85B7EB"><title>10 月 · 省赛 · 分区 · 2 项</title></rect><rect class="cc" data-col="2" x="198" y="100" width="42" height="24" rx="3" fill="#85B7EB"><title>11 月 · 省赛 · 分区 · 2 项</title></rect><rect class="cc" data-col="3" x="242" y="100" width="42" height="24" rx="3" fill="#85B7EB"><title>12 月 · 省赛 · 分区 · 2 项</title></rect><rect class="cc" data-col="4" x="286" y="100" width="42" height="24" rx="3" fill="#B5D4F4"><title>1 月 · 省赛 · 分区 · 1 项</title></rect><rect class="cc" data-col="5" x="330" y="100" width="42" height="24" rx="3" fill="#B5D4F4"><title>2 月 · 省赛 · 分区 · 1 项</title></rect><rect class="cc" data-col="6" x="374" y="100" width="42" height="24" rx="3" fill="#85B7EB"><title>3 月 · 省赛 · 分区 · 3 项</title></rect><rect class="cc" data-col="7" x="418" y="100" width="42" height="24" rx="3" fill="#185FA5"><title>4 月 · 省赛 · 分区 · 5 项</title></rect><text class="cc" data-col="7" x="439" y="116" font-size="11.5" font-weight="600" fill="#fff" text-anchor="middle">5</text><rect class="cc" data-col="8" x="462" y="100" width="42" height="24" rx="3" fill="#185FA5"><title>5 月 · 省赛 · 分区 · 10 项</title></rect><text class="cc" data-col="8" x="483" y="116" font-size="11.5" font-weight="600" fill="#fff" text-anchor="middle">10</text><rect class="cc" data-col="9" x="506" y="100" width="42" height="24" rx="3" fill="#185FA5"><title>6 月 · 省赛 · 分区 · 5 项</title></rect><text class="cc" data-col="9" x="527" y="116" font-size="11.5" font-weight="600" fill="#fff" text-anchor="middle">5</text><rect class="cc" data-col="10" x="550" y="100" width="42" height="24" rx="3" fill="#185FA5"><title>7 月 · 省赛 · 分区 · 7 项</title></rect><text class="cc" data-col="10" x="571" y="116" font-size="11.5" font-weight="600" fill="#fff" text-anchor="middle">7</text><rect class="cc" data-col="11" x="594" y="100" width="42" height="24" rx="3" fill="#85B7EB"><title>8 月 · 省赛 · 分区 · 3 项</title></rect><text x="40" y="152" font-size="13" fill="#5f5e5a">全国决赛</text><rect class="cc" data-col="0" x="110" y="136" width="42" height="24" rx="3" fill="#B5D4F4"><title>9 月 · 全国决赛 · 1 项</title></rect><rect class="cc" data-col="1" x="154" y="136" width="42" height="24" rx="3" fill="#B5D4F4"><title>10 月 · 全国决赛 · 1 项</title></rect><rect class="cc" data-col="2" x="198" y="136" width="42" height="24" rx="3" fill="#85B7EB"><title>11 月 · 全国决赛 · 3 项</title></rect><rect class="cc" data-col="3" x="242" y="136" width="42" height="24" rx="3" fill="#F1EFE8"><title>12 月 · 全国决赛 · 0 项</title></rect><rect class="cc" data-col="4" x="286" y="136" width="42" height="24" rx="3" fill="#F1EFE8"><title>1 月 · 全国决赛 · 0 项</title></rect><rect class="cc" data-col="5" x="330" y="136" width="42" height="24" rx="3" fill="#F1EFE8"><title>2 月 · 全国决赛 · 0 项</title></rect><rect class="cc" data-col="6" x="374" y="136" width="42" height="24" rx="3" fill="#B5D4F4"><title>3 月 · 全国决赛 · 1 项</title></rect><rect class="cc" data-col="7" x="418" y="136" width="42" height="24" rx="3" fill="#B5D4F4"><title>4 月 · 全国决赛 · 1 项</title></rect><rect class="cc" data-col="8" x="462" y="136" width="42" height="24" rx="3" fill="#B5D4F4"><title>5 月 · 全国决赛 · 1 项</title></rect><rect class="cc" data-col="9" x="506" y="136" width="42" height="24" rx="3" fill="#85B7EB"><title>6 月 · 全国决赛 · 3 项</title></rect><rect class="cc" data-col="10" x="550" y="136" width="42" height="24" rx="3" fill="#185FA5"><title>7 月 · 全国决赛 · 4 项</title></rect><text class="cc" data-col="10" x="571" y="152" font-size="11.5" font-weight="600" fill="#fff" text-anchor="middle">4</text><rect class="cc" data-col="11" x="594" y="136" width="42" height="24" rx="3" fill="#185FA5"><title>8 月 · 全国决赛 · 7 项</title></rect><text class="cc" data-col="11" x="615" y="152" font-size="11.5" font-weight="600" fill="#fff" text-anchor="middle">7</text>
+<rect x="40" y="173" width="11" height="11" rx="2" fill="#F1EFE8" stroke="#e3e3e0" stroke-width="0.5"/><text x="57" y="182" font-size="11.5" fill="#888780">0 项</text><rect x="112" y="173" width="11" height="11" rx="2" fill="#B5D4F4"/><text x="129" y="182" font-size="11.5" fill="#888780">1 项</text><rect x="184" y="173" width="11" height="11" rx="2" fill="#85B7EB"/><text x="201" y="182" font-size="11.5" fill="#888780">2—3 项</text><rect x="256" y="173" width="11" height="11" rx="2" fill="#185FA5"/><text x="273" y="182" font-size="11.5" fill="#888780">4 项以上</text>
+<text x="40" y="202" font-size="11.5" fill="#888780">学年轴：9 月—次年 8 月。颜色越深＝该月并行的事项越多。</text>
+</svg></div>
+    <figcaption>读法：<b>5 月有 10 项同时在打省赛 / 分区赛</b>，<b>8 月有 7 项同时在打全国决赛</b>。两个数都从下面这 18 项的赛程算出。一年里可报的窗口相互重叠，同一段时间只能押一两项。<br>这张图是<b>推算的分布</b>：3 项是 2027 年官方日程原文、15 项按 2026 年届次推算，官方日程一发布就要重算。<br>未画：T05 校内选拔 → 集训队、T07 东亚区决赛、T12 项目执行与 Wiki 提交、T17 校级选拔——都不是能按月定位的全国赛段，原因见 <a href="schedule.html">赛程节奏页</a>。</figcaption>
+  </figure>
+  <p class="hint" style="margin:14px 0 4px;">这张图把 18 项压成了三条曲线，看不出「哪一项和哪一项撞」。逐月交叉的完整矩阵、以及每个月到底有哪几件事，在 <a href="schedule.html">赛程节奏页</a>——一列一个月，一行一项赛事。</p>
+  <div class="ghd"><span><b>原文确定 · 3 项</b> <em>2027 年日程已写明月份</em></span></div>
+  <div class="sgrid"><a class="ecard" href="c/T04.html" data-t="T04" data-date="2027-1" data-basis="原文">
+    <span class="erow"><span class="eid">T04</span><span class="fit edge" title="专业对口度：边缘">对口·边缘</span></span>
+    <span class="ename">美国大学生数学建模竞赛（MCM/ICM）</span>
+    <span class="ewhen soon"><b>还剩 14 天</b><i>原文给出月份</i></span>
+    <span class="estg"><span class="estg-i">报名（顾问注册）<b>至 2027 年 1 月 28 日 15:00（美东）</b></span><span class="estg-i">正式赛（四天窗口）<b>2027 年 1 月 28 日 17:00 起，至 2 月 1 日 20:00 止（美东）</b></span></span>
+    <span class="emeta">美国数学及其应用联合会（COMAP, Consortium for Mathematics and Its Applications）<br>认定 2/19 校 · L1</span>
+  </a><a class="ecard" href="c/T05.html" data-t="T05" data-date="2027-7" data-basis="原文">
+    <span class="erow"><span class="eid">T05</span><span class="fit core" title="专业对口度：核心">对口·核心</span></span>
+    <span class="ename">全国大学生电子设计竞赛（NUEDC）</span>
+    <span class="ewhen ok"><b>约 6 个月后</b><i>原文写「预计」</i></span>
+    <span class="estg"><span class="estg-i g">校内选拔 → 集训队<b>各校不一，多在赛前 3—9 个月</b></span><span class="estg-i">赛区测评 / 全国赛<b>7 月下旬—8 月</b></span></span>
+    <span class="emeta">教育部高等教育司、工业和信息化部人事教育司<br>认定 7/19 校 · L1</span>
+  </a><a class="ecard" href="c/T03.html" data-t="T03" data-date="2027-9" data-basis="原文">
+    <span class="erow"><span class="eid">T03</span><span class="fit rel" title="专业对口度：相关">对口·相关</span></span>
+    <span class="ename">全国大学生数学建模竞赛</span>
+    <span class="ewhen ok"><b>约 8 个月后</b><i>原文给出月份</i></span>
+    <span class="estg"><span class="estg-i g">报名（各校统一组织）<b>5—8 月</b></span><span class="estg-i">竞赛<b>9 月中下旬，连续 3 天</b></span></span>
+    <span class="emeta">中国工业与应用数学学会（CSIAM）<br>认定 8/19 校 · L1</span>
+  </a></div>
+  <div class="ghd"><span><b>按 2026 年届次推算 · 15 项</b> <em>2027 年官方日程尚未发布，按月份先后排</em></span></div>
+  <div class="sgrid"><a class="ecard" href="c/T08.html" data-t="T08" data-date="2027-6" data-basis="惯例">
+    <span class="erow"><span class="eid">T08</span><span class="fit core" title="专业对口度：核心">对口·核心</span></span>
+    <span class="ename">蓝桥杯全国大学生软件和信息技术大赛</span>
+    <span class="ewhen ok"><b>约 5 个月后</b><i>按 2026 年届次推算</i></span>
+    <span class="estg"><span class="estg-i g">报名<b>10 月下旬—12 月中旬</b></span><span class="estg-i g">省赛<b>4 月中下旬（软件赛 4/11—12，电子赛 4/12 与 4/25）</b></span><span class="estg-i g">全国总决赛<b>5 月底—6 月上旬（5/30 与 6/6 两批）</b></span><span class="estg-i g">颁奖典礼<b>7 月中旬</b></span></span>
+    <span class="emeta">指导单位：中国软件行业协会；主办单位：蓝桥杯全国大学生软件和信息技术大赛组委会；承办单位：国信蓝桥教育科技股份有限公司<br>认定 6/19 校 · L2</span>
+  </a><a class="ecard" href="c/T10.html" data-t="T10" data-date="2027-6" data-basis="惯例">
+    <span class="erow"><span class="eid">T10</span><span class="fit rel" title="专业对口度：相关">对口·相关</span></span>
+    <span class="ename">全国大学生光电设计竞赛</span>
+    <span class="ewhen ok"><b>约 5 个月后</b><i>按 2026 年届次推算</i></span>
+    <span class="estg"><span class="estg-i g">校内选拔<b>3—5 月</b></span><span class="estg-i g">分区赛（七大区）<b>5 月底—6 月初</b></span><span class="estg-i g">全国总决赛<b>6 月中下旬（2 天）</b></span></span>
+    <span class="emeta">中国光学学会（光学教育专业委员会代表主办机构，全国大学生光电设计竞赛委员会具体负责）<br>认定 5/19 校 · L2</span>
+  </a><a class="ecard" href="c/T16.html" data-t="T16" data-date="2027-6" data-basis="惯例">
+    <span class="erow"><span class="eid">T16</span><span class="fit rel" title="专业对口度：相关">对口·相关</span></span>
+    <span class="ename">华为 ICT 大赛</span>
+    <span class="ewhen ok"><b>约 5 个月后</b><i>按 2026 年届次推算</i></span>
+    <span class="estg"><span class="estg-i g">报名<b>9—11 月（2026 届：实践赛、挑战赛 10 月 31 日截止，创新/编程/教学赛 11 月 30 日）</b></span><span class="estg-i g">校赛 / 省赛<b>11—12 月</b></span><span class="estg-i g">中国总决赛<b>次年 3—4 月</b></span><span class="estg-i g">全球总决赛<b>次年 6 月（2026 年 6 月 2—5 日，深圳）</b></span></span>
+    <span class="emeta">华为技术有限公司（企业主办，非政府或学会赛事）<br>认定 1/19 校 · L3</span>
+  </a><a class="ecard" href="c/T13.html" data-t="T13" data-date="2027-7" data-basis="惯例">
+    <span class="erow"><span class="eid">T13</span><span class="fit rel" title="专业对口度：相关">对口·相关</span></span>
+    <span class="ename">中国大学生计算机设计大赛（4C）</span>
+    <span class="ewhen ok"><b>约 6 个月后</b><i>按 2026 年届次推算</i></span>
+    <span class="estg"><span class="estg-i g">校级赛 / 省级赛<b>3—5 月（上推国赛截止 5 月底）</b></span><span class="estg-i g">国赛决赛（六赛区）<b>7 月中旬—8 月中旬</b></span></span>
+    <span class="emeta">2008 年由教育部计算机相关教学指导委员会创办；现由中国大学生计算机设计大赛组织委员会主办<br>认定 3/19 校 · 拒绝定档</span>
+  </a><a class="ecard" href="c/T15.html" data-t="T15" data-date="2027-7" data-basis="惯例">
+    <span class="erow"><span class="eid">T15</span><span class="fit core" title="专业对口度：核心">对口·核心</span></span>
+    <span class="ename">大学生新一代信息通信科技大赛（原「大唐杯」）</span>
+    <span class="ewhen ok"><b>约 6 个月后</b><i>按 2026 年届次推算</i></span>
+    <span class="estg"><span class="estg-i g">报名<b>12 月下旬—3 月上旬（3 月 10 日截止）</b></span><span class="estg-i g">校赛<b>3 月下旬</b></span><span class="estg-i g">省赛（选拔赛）<b>4—5 月</b></span><span class="estg-i g">全国总决赛<b>7 月中旬（5 天）</b></span></span>
+    <span class="emeta">工业和信息化部人才交流中心、中国通信企业协会、中信科移动通信技术股份有限公司<br>认定 3/19 校 · L3</span>
+  </a><a class="ecard" href="c/T17.html" data-t="T17" data-date="2028-7" data-basis="惯例">
+    <span class="erow"><span class="eid">T17</span><span class="fit edge" title="专业对口度：边缘">对口·边缘</span></span>
+    <span class="ename">全国大学生机械创新设计大赛</span>
+    <span class="ewhen ok"><b>约 18 个月后</b><i>按 2026 年届次推算</i></span>
+    <span class="estg"><span class="estg-i g">校级选拔<b>各校不一，多在赛前一年 11 月—次年 3 月</b></span><span class="estg-i g">省级预赛<b>5 月前（2026 年各赛区预赛预计 5 月前完成）</b></span><span class="estg-i g">全国决赛<b>7 月（2026 年决赛 7 月）</b></span></span>
+    <span class="emeta">全国大学生机械创新设计大赛组委会（经教育部高等教育司批准，由教育部高等学校机械学科教学指导委员会主办，机械基础课程教学指导分委员会、全国机械原理教学研究会、全国机械设计教学研究会联合高校承办）<br>认定 3/19 校 · L1</span>
+  </a><a class="ecard" href="c/T09.html" data-t="T09" data-date="2027-8" data-basis="惯例">
+    <span class="erow"><span class="eid">T09</span><span class="fit core" title="专业对口度：核心">对口·核心</span></span>
+    <span class="ename">全国大学生集成电路创新创业大赛</span>
+    <span class="ewhen ok"><b>约 7 个月后</b><i>按 2026 年届次推算</i></span>
+    <span class="estg"><span class="estg-i g">报名<b>1—3 月（3 月 31 日截止）</b></span><span class="estg-i g">校内选拔（可选）<b>5 月上旬前</b></span><span class="estg-i g">初赛作品提交 / 评审<b>5 月上旬提交（5/7），5 月评审</b></span><span class="estg-i g">分赛区决赛<b>6—7 月</b></span><span class="estg-i g">全国总决赛<b>8 月下旬</b></span></span>
+    <span class="emeta">工业和信息化部人才交流中心<br>认定 6/19 校 · L2</span>
+  </a><a class="ecard" href="c/T06.html" data-t="T06" data-date="2027-8" data-basis="惯例">
+    <span class="erow"><span class="eid">T06</span><span class="fit core" title="专业对口度：核心">对口·核心</span></span>
+    <span class="ename">全国大学生智能汽车竞赛</span>
+    <span class="ewhen ok"><b>约 7 个月后</b><i>按 2026 年届次推算</i></span>
+    <span class="estg"><span class="estg-i g">校内赛 / 省赛<b>4—6 月</b></span><span class="estg-i g">分区赛<b>7 月中下旬（各赛区 7/15—8/2）</b></span><span class="estg-i g">全国总决赛<b>8 月下旬（3 天）</b></span></span>
+    <span class="emeta">中国自动化学会（原受教育部高等教育司委托、由自动化类专业教学指导委员会主办，2020 年起转由中国自动化学会主办）<br>认定 4/19 校 · L2</span>
+  </a><a class="ecard" href="c/T14.html" data-t="T14" data-date="2027-8" data-basis="惯例">
+    <span class="erow"><span class="eid">T14</span><span class="fit core" title="专业对口度：核心">对口·核心</span></span>
+    <span class="ename">全国大学生嵌入式芯片与系统设计竞赛</span>
+    <span class="ewhen ok"><b>约 7 个月后</b><i>按 2026 年届次推算</i></span>
+    <span class="estg"><span class="estg-i g">发布通知 / 报名<b>2 月上旬发布，报名截止 4 月下旬</b></span><span class="estg-i g">作品提交<b>7 月上旬</b></span><span class="estg-i g">分赛区初赛与复赛<b>7 月</b></span><span class="estg-i g">全国总决赛<b>8 月中旬（4 天）</b></span></span>
+    <span class="emeta">中国电子教育学会（指导单位：中国电子学会）；承办单位：东南大学、南京江北新区管理委员会<br>认定 4/19 校 · L2</span>
+  </a><a class="ecard" href="c/T11.html" data-t="T11" data-date="2027-8" data-basis="惯例">
+    <span class="erow"><span class="eid">T11</span><span class="fit rel" title="专业对口度：相关">对口·相关</span></span>
+    <span class="ename">全国大学生信息安全竞赛</span>
+    <span class="ewhen ok"><b>约 7 个月后</b><i>按 2026 年届次推算</i></span>
+    <span class="estg"><span class="estg-i g">报名<b>5 月底—7 月初（2026 年作品赛 5 月 29 日—7 月 5 日）</b></span><span class="estg-i g">线上初赛 / 分赛区半决赛<b>7—8 月上旬（作品赛线上初评 7 月 11—25 日）</b></span><span class="estg-i g">全国总决赛<b>8 月中下旬（2026 年作品赛 8 月中旬、创新实践能力赛 8 月 29—30 日）</b></span></span>
+    <span class="emeta">作品赛由中国信息安全测评中心、教育部高等学校网络空间安全专业教学指导委员会主办；创新实践能力赛由教育部高等学校网络空间安全专业教学指导委员会主办、承办高校承办<br>认定 3/19 校 · L1</span>
+  </a><a class="ecard" href="c/T18.html" data-t="T18" data-date="2027-8" data-basis="惯例">
+    <span class="erow"><span class="eid">T18</span><span class="fit rel" title="专业对口度：相关">对口·相关</span></span>
+    <span class="ename">全国大学生机器人大赛（RoboMaster / RoboCon）</span>
+    <span class="ewhen ok"><b>约 7 个月后</b><i>按 2026 年届次推算</i></span>
+    <span class="estg"><span class="estg-i g">报名<b>10 月底—11 月上旬（约 1 周）</b></span><span class="estg-i g">区域赛<b>5—6 月</b></span><span class="estg-i g">复活赛<b>7—8 月</b></span><span class="estg-i g">全国赛<b>8 月上旬（约 6 天）</b></span></span>
+    <span class="emeta">指导单位：中国高等教育学会、中国工程院战略咨询中心、中国光华科技基金会；主办单位：全国大学生机器人大赛组织委员会；承办单位：深圳市大疆创新科技有限公司<br>认定 3/19 校 · L1</span>
+  </a><a class="ecard" href="c/T07.html" data-t="T07" data-date="2027-10" data-basis="惯例">
+    <span class="erow"><span class="eid">T07</span><span class="fit rel" title="专业对口度：相关">对口·相关</span></span>
+    <span class="ename">ACM-ICPC / CCPC 系列程序设计竞赛</span>
+    <span class="ewhen ok"><b>约 9 个月后</b><i>按 2026 年届次推算</i></span>
+    <span class="estg"><span class="estg-i g">网络预选赛<b>9 月上旬与中旬（两场）</b></span><span class="estg-i g">亚洲区域赛<b>10 月中旬—12 月中旬（八站）</b></span><span class="estg-i g">东亚区决赛<b>次年 1 月下旬</b></span></span>
+    <span class="emeta">ICPC Foundation（国际组织）<br>认定 3/19 校 · L1</span>
+  </a><a class="ecard" href="c/T02.html" data-t="T02" data-date="2027-11" data-basis="惯例">
+    <span class="erow"><span class="eid">T02</span><span class="fit edge" title="专业对口度：边缘">对口·边缘</span></span>
+    <span class="ename">「挑战杯」系列（课外学术科技作品竞赛 / 创业计划竞赛）</span>
+    <span class="ewhen ok"><b>约 10 个月后</b><i>按 2026 年届次推算</i></span>
+    <span class="estg"><span class="estg-i g">校级初赛<b>5 月底前</b></span><span class="estg-i g">省级复赛<b>6 月底前</b></span><span class="estg-i g">全国终审决赛<b>10 月底—11 月初（2026 年为 10 月 30 日—11 月 2 日）</b></span></span>
+    <span class="emeta">共青团中央、教育部、人力资源社会保障部、中国科协、中国科学院、中国社会科学院、中国工程院、全国学联与举办地省级人民政府共同主办；2026 年创业计划竞赛由大连理工大学、共青团辽宁省委、大连市人民政府承办<br>认定 12/19 校 · L0</span>
+  </a><a class="ecard" href="c/T01.html" data-t="T01" data-date="2027-11" data-basis="惯例">
+    <span class="erow"><span class="eid">T01</span><span class="fit edge" title="专业对口度：边缘">对口·边缘</span></span>
+    <span class="ename">中国国际大学生创新大赛（原「互联网+」）</span>
+    <span class="ewhen ok"><b>约 10 个月后</b><i>按 2026 年届次推算</i></span>
+    <span class="estg"><span class="estg-i g">报名<b>8 月中旬—9 月下旬（2026 年系统 8 月 10 日开放、9 月 25 日 12 时截止）</b></span><span class="estg-i g">校级初赛 / 省级复赛<b>8—10 月（省复赛 10 月 25 日前完成）</b></span><span class="estg-i g">全国总决赛<b>11 月</b></span></span>
+    <span class="emeta">教育部、中央统战部、中央网信办、国家发展改革委、工业和信息化部、人力资源社会保障部、农业农村部、中国科学院、中国工程院、国家知识产权局、共青团中央与江苏省人民政府联合主办（2026 年）；总决赛由南京大学与南京市人民政府承办<br>认定 8/19 校 · L0</span>
+  </a><a class="ecard" href="c/T12.html" data-t="T12" data-date="2027-11" data-basis="惯例">
+    <span class="erow"><span class="eid">T12</span><span class="fit edge" title="专业对口度：边缘">对口·边缘</span></span>
+    <span class="ename">国际遗传工程机器设计大赛（iGEM）</span>
+    <span class="ewhen ok"><b>约 10 个月后</b><i>按 2026 年届次推算</i></span>
+    <span class="estg"><span class="estg-i g">队伍注册<b>1—6 月（2026 年晚注册截止 6 月 4 日）</b></span><span class="estg-i g">项目执行与 Wiki 提交<b>5—10 月</b></span><span class="estg-i g">Grand Jamboree（现场决赛）<b>11 月（2026 年为 11 月 13—16 日，巴黎）</b></span></span>
+    <span class="emeta">iGEM Foundation（美国非营利机构，2003 年创办）<br>认定 1/19 校 · L1</span>
+  </a></div>
+  
+  
+
+  <h2 id="s02"><span class="n">02</span>热度：两个轴，不是一个榜</h2>
+  <p class="lede">点任意一行进入该页，并给「本站点击」加一。两种不一致本身就是结论：<b>点击高、认定低</b>是热而学校不认；<b>认定高、点击低</b>是冷门但有用。两类都已出现，因此不合成「综合热度分」。</p>
+  <table class="ht">
+    <thead><tr><th>赛事</th><th>本站点击（本机）</th><th>认定广度（19 校）</th></tr></thead>
+    <tbody><tr data-t="T02" tabindex="0" role="link" aria-label="「挑战杯」系列（课外学术科技作品竞赛 / 创业计划竞赛），点击查看并计入本站点击">
+    <td class="hname"><a href="c/T02.html">「挑战杯」系列（课外学术科技作品竞赛 / 创业计划竞赛）</a><span class="hsub">L0 · 对口·边缘</span></td>
+    <td class="hbar hit"><span class="tk"><i style="width:0"></i></span><b>0</b></td>
+    <td class="hbar brd"><span class="tk"><i style="width:100%"></i></span><b>12/19</b></td>
+  </tr><tr data-t="T01" tabindex="0" role="link" aria-label="中国国际大学生创新大赛（原「互联网+」），点击查看并计入本站点击">
+    <td class="hname"><a href="c/T01.html">中国国际大学生创新大赛（原「互联网+」）</a><span class="hsub">L0 · 对口·边缘</span></td>
+    <td class="hbar hit"><span class="tk"><i style="width:0"></i></span><b>0</b></td>
+    <td class="hbar brd"><span class="tk"><i style="width:67%"></i></span><b>8/19</b></td>
+  </tr><tr data-t="T03" tabindex="0" role="link" aria-label="全国大学生数学建模竞赛，点击查看并计入本站点击">
+    <td class="hname"><a href="c/T03.html">全国大学生数学建模竞赛</a><span class="hsub">L1 · 对口·相关</span></td>
+    <td class="hbar hit"><span class="tk"><i style="width:0"></i></span><b>0</b></td>
+    <td class="hbar brd"><span class="tk"><i style="width:67%"></i></span><b>8/19</b></td>
+  </tr><tr data-t="T05" tabindex="0" role="link" aria-label="全国大学生电子设计竞赛（NUEDC），点击查看并计入本站点击">
+    <td class="hname"><a href="c/T05.html">全国大学生电子设计竞赛（NUEDC）</a><span class="hsub">L1 · 对口·核心</span></td>
+    <td class="hbar hit"><span class="tk"><i style="width:0"></i></span><b>0</b></td>
+    <td class="hbar brd"><span class="tk"><i style="width:58%"></i></span><b>7/19</b></td>
+  </tr><tr data-t="T08" tabindex="0" role="link" aria-label="蓝桥杯全国大学生软件和信息技术大赛，点击查看并计入本站点击">
+    <td class="hname"><a href="c/T08.html">蓝桥杯全国大学生软件和信息技术大赛</a><span class="hsub">L2 · 对口·核心</span></td>
+    <td class="hbar hit"><span class="tk"><i style="width:0"></i></span><b>0</b></td>
+    <td class="hbar brd"><span class="tk"><i style="width:50%"></i></span><b>6/19</b></td>
+  </tr><tr data-t="T09" tabindex="0" role="link" aria-label="全国大学生集成电路创新创业大赛，点击查看并计入本站点击">
+    <td class="hname"><a href="c/T09.html">全国大学生集成电路创新创业大赛</a><span class="hsub">L2 · 对口·核心</span></td>
+    <td class="hbar hit"><span class="tk"><i style="width:0"></i></span><b>0</b></td>
+    <td class="hbar brd"><span class="tk"><i style="width:50%"></i></span><b>6/19</b></td>
+  </tr><tr data-t="T10" tabindex="0" role="link" aria-label="全国大学生光电设计竞赛，点击查看并计入本站点击">
+    <td class="hname"><a href="c/T10.html">全国大学生光电设计竞赛</a><span class="hsub">L2 · 对口·相关</span></td>
+    <td class="hbar hit"><span class="tk"><i style="width:0"></i></span><b>0</b></td>
+    <td class="hbar brd"><span class="tk"><i style="width:42%"></i></span><b>5/19</b></td>
+  </tr><tr data-t="T06" tabindex="0" role="link" aria-label="全国大学生智能汽车竞赛，点击查看并计入本站点击">
+    <td class="hname"><a href="c/T06.html">全国大学生智能汽车竞赛</a><span class="hsub">L2 · 对口·核心</span></td>
+    <td class="hbar hit"><span class="tk"><i style="width:0"></i></span><b>0</b></td>
+    <td class="hbar brd"><span class="tk"><i style="width:33%"></i></span><b>4/19</b></td>
+  </tr><tr data-t="T14" tabindex="0" role="link" aria-label="全国大学生嵌入式芯片与系统设计竞赛，点击查看并计入本站点击">
+    <td class="hname"><a href="c/T14.html">全国大学生嵌入式芯片与系统设计竞赛</a><span class="hsub">L2 · 对口·核心</span></td>
+    <td class="hbar hit"><span class="tk"><i style="width:0"></i></span><b>0</b></td>
+    <td class="hbar brd"><span class="tk"><i style="width:33%"></i></span><b>4/19</b></td>
+  </tr><tr data-t="T07" tabindex="0" role="link" aria-label="ACM-ICPC / CCPC 系列程序设计竞赛，点击查看并计入本站点击">
+    <td class="hname"><a href="c/T07.html">ACM-ICPC / CCPC 系列程序设计竞赛</a><span class="hsub">L1 · 对口·相关</span></td>
+    <td class="hbar hit"><span class="tk"><i style="width:0"></i></span><b>0</b></td>
+    <td class="hbar brd"><span class="tk"><i style="width:25%"></i></span><b>3/19</b></td>
+  </tr><tr data-t="T11" tabindex="0" role="link" aria-label="全国大学生信息安全竞赛，点击查看并计入本站点击">
+    <td class="hname"><a href="c/T11.html">全国大学生信息安全竞赛</a><span class="hsub">L1 · 对口·相关</span></td>
+    <td class="hbar hit"><span class="tk"><i style="width:0"></i></span><b>0</b></td>
+    <td class="hbar brd"><span class="tk"><i style="width:25%"></i></span><b>3/19</b></td>
+  </tr><tr data-t="T13" tabindex="0" role="link" aria-label="中国大学生计算机设计大赛（4C），点击查看并计入本站点击">
+    <td class="hname"><a href="c/T13.html">中国大学生计算机设计大赛（4C）</a><span class="hsub">拒绝定档 · 对口·相关</span></td>
+    <td class="hbar hit"><span class="tk"><i style="width:0"></i></span><b>0</b></td>
+    <td class="hbar brd"><span class="tk"><i style="width:25%"></i></span><b>3/19</b></td>
+  </tr><tr data-t="T15" tabindex="0" role="link" aria-label="大学生新一代信息通信科技大赛（原「大唐杯」），点击查看并计入本站点击">
+    <td class="hname"><a href="c/T15.html">大学生新一代信息通信科技大赛（原「大唐杯」）</a><span class="hsub">L3 · 对口·核心</span></td>
+    <td class="hbar hit"><span class="tk"><i style="width:0"></i></span><b>0</b></td>
+    <td class="hbar brd"><span class="tk"><i style="width:25%"></i></span><b>3/19</b></td>
+  </tr><tr data-t="T17" tabindex="0" role="link" aria-label="全国大学生机械创新设计大赛，点击查看并计入本站点击">
+    <td class="hname"><a href="c/T17.html">全国大学生机械创新设计大赛</a><span class="hsub">L1 · 对口·边缘</span></td>
+    <td class="hbar hit"><span class="tk"><i style="width:0"></i></span><b>0</b></td>
+    <td class="hbar brd"><span class="tk"><i style="width:25%"></i></span><b>3/19</b></td>
+  </tr><tr data-t="T18" tabindex="0" role="link" aria-label="全国大学生机器人大赛（RoboMaster / RoboCon），点击查看并计入本站点击">
+    <td class="hname"><a href="c/T18.html">全国大学生机器人大赛（RoboMaster / RoboCon）</a><span class="hsub">L1 · 对口·相关</span></td>
+    <td class="hbar hit"><span class="tk"><i style="width:0"></i></span><b>0</b></td>
+    <td class="hbar brd"><span class="tk"><i style="width:25%"></i></span><b>3/19</b></td>
+  </tr><tr data-t="T04" tabindex="0" role="link" aria-label="美国大学生数学建模竞赛（MCM/ICM），点击查看并计入本站点击">
+    <td class="hname"><a href="c/T04.html">美国大学生数学建模竞赛（MCM/ICM）</a><span class="hsub">L1 · 对口·边缘</span></td>
+    <td class="hbar hit"><span class="tk"><i style="width:0"></i></span><b>0</b></td>
+    <td class="hbar brd"><span class="tk"><i style="width:17%"></i></span><b>2/19</b></td>
+  </tr><tr data-t="T12" tabindex="0" role="link" aria-label="国际遗传工程机器设计大赛（iGEM），点击查看并计入本站点击">
+    <td class="hname"><a href="c/T12.html">国际遗传工程机器设计大赛（iGEM）</a><span class="hsub">L1 · 对口·边缘</span></td>
+    <td class="hbar hit"><span class="tk"><i style="width:0"></i></span><b>0</b></td>
+    <td class="hbar brd"><span class="tk"><i style="width:8%"></i></span><b>1/19</b></td>
+  </tr><tr data-t="T16" tabindex="0" role="link" aria-label="华为 ICT 大赛，点击查看并计入本站点击">
+    <td class="hname"><a href="c/T16.html">华为 ICT 大赛</a><span class="hsub">L3 · 对口·相关</span></td>
+    <td class="hbar hit"><span class="tk"><i style="width:0"></i></span><b>0</b></td>
+    <td class="hbar brd"><span class="tk"><i style="width:8%"></i></span><b>1/19</b></td>
+  </tr></tbody>
+  </table>
+  <p class="hint" id="hitempty">「本站点击」暂时为空：本机尚无点击记录，属无样本而非零点击。点任一行开始计数，重开本页仍保留。</p>
+  <div class="hact">
+    <button type="button" id="exp">导出点击记录</button>
+    <button type="button" id="imp">导入并合并</button>
+    <button type="button" id="clr">清零</button>
+    <span class="n" id="hitnote">本机记录 <b id="hitn">0</b> 次点击<span id="hmsg"></span></span>
+  </div>
+  <p class="hint" style="margin-top:9px;">这个数字只统计<b>本机浏览器</b>里的点击，不联网、不上传，也不代表他人。首次打开全为 0。多人样本可用「导出」收集 json，再用「导入并合并」累加，页面显示合并后的 n。</p>
+  <input type="file" id="fin" accept="application/json,.json" style="display:none;">
+
+  <h2 id="s03"><span class="n">03</span>赛事档案</h2>
+  <p class="lede">18 项有档案：主办、周期、下一届、规模实数、是否在 84 项名单。对口·核心 6/6、对口·相关 7/7、对口·边缘 5/5。其中 <b>6 项（T01、T02、T04、T11、T12、T17）于 2026-10-31 补采赛事本体</b>，主办、周期、规模与官网均附来源。</p>
+  <div class="flt" id="flt">
+    <span class="fl">对口度</span>
+    <button type="button" data-g="fit" data-v="" aria-pressed="true">全部</button>
+    <button type="button" data-g="fit" data-v="核心" aria-pressed="false">核心 · 6</button>
+    <button type="button" data-g="fit" data-v="相关" aria-pressed="false">相关 · 7</button>
+    <button type="button" data-g="fit" data-v="边缘" aria-pressed="false">边缘 · 5</button>
+    <span class="sep"></span>
+    <span class="fl">在 84 项名单</span>
+    <button type="button" data-g="list" data-v="" aria-pressed="true">全部</button>
+    <button type="button" data-g="list" data-v="1" aria-pressed="false">在名单</button>
+    <button type="button" data-g="list" data-v="0" aria-pressed="false">不在名单</button>
+  </div>
+  <div class="agrid" id="agrid"><article class="acard" data-fit="核心" data-org="顶格" data-list="1">
+    <div class="ahd"><span class="aid">T05</span><h3>全国大学生电子设计竞赛</h3></div>
+    <p class="abbr">电赛 · NUEDC</p>
+    <dl>
+      <dt>主办</dt><dd>教育部高等教育司、工业和信息化部人事教育司</dd>
+      <dt>周期</dt><dd>两年一届。奇数年为国赛年（省赛 + 全国综合测评），偶数年为省赛年（省赛 + TI 杯专题赛）</dd>
+      <dt>下一届</dt><dd>2027 年（国赛年），预计 7 月下旬至 8 月举行</dd>
+      <dt>规模</dt><dd>2025 年国赛：1161 所高校、22586 支队伍、67758 名学生报名；全国一等奖 404 项、二等奖 1150 项</dd>
+      <dt>名单</dt><dd>是（84 项目录第 6 位）</dd>
+    </dl>
+    <div class="afoot"><span class="fit core" title="专业对口度：核心">对口·核心</span><span class="lv l1">L1</span><span class="abr">认定 7/19 校</span>
+      <a class="aout" href="https://www.nuedc-training.com.cn/" target="_blank" rel="noopener">官网</a>
+      <a href="c/T05.html">各校口径</a></div>
+  </article><article class="acard" data-fit="核心" data-org="重要" data-list="1">
+    <div class="ahd"><span class="aid">T08</span><h3>蓝桥杯全国大学生软件和信息技术大赛</h3></div>
+    <p class="abbr">蓝桥杯 · 原「软件和信息技术专业人才大赛」</p>
+    <dl>
+      <dt>主办</dt><dd>指导单位：中国软件行业协会；主办单位：蓝桥杯全国大学生软件和信息技术大赛组委会；承办单位：国信蓝桥教育科技股份有限公司</dd>
+      <dt>周期</dt><dd>每年一届。省赛／选拔赛 → 全国总决赛</dd>
+      <dt>下一届</dt><dd>2027 年（第十八届）</dd>
+      <dt>规模</dt><dd>第十七届（2026）：全国总决赛 5 月 30 日，颁奖典礼 7 月 12 日于北京。自 2010 年创办，覆盖逾 2100 所高校</dd>
+      <dt>名单</dt><dd>是（84 项目录第 27 位；在部分高校的 AB 类名单中被拆为「硬件赛道」与「其他赛道」两条）</dd>
+    </dl>
+    <div class="afoot"><span class="fit core" title="专业对口度：核心">对口·核心</span><span class="lv l2">L2</span><span class="abr">认定 6/19 校</span>
+      <a class="aout" href="https://dasai.lanqiao.cn/" target="_blank" rel="noopener">官网</a>
+      <a href="c/T08.html">各校口径</a></div>
+  </article><article class="acard" data-fit="核心" data-org="顶格" data-list="1">
+    <div class="ahd"><span class="aid">T09</span><h3>全国大学生集成电路创新创业大赛</h3></div>
+    <p class="abbr">集创赛</p>
+    <dl>
+      <dt>主办</dt><dd>工业和信息化部人才交流中心</dd>
+      <dt>周期</dt><dd>每年一届。校内选拔（可选）→ 初赛 → 分赛区决赛 → 全国总决赛</dd>
+      <dt>下一届</dt><dd>2027 年（第十一届）</dd>
+      <dt>规模</dt><dd>第十届（2026）：报名 1—3 月，3 月 31 日截止；初赛作品 5 月 7 日截止；7 月分赛区决赛；8 月下旬全国总决赛</dd>
+      <dt>名单</dt><dd>是（84 项目录第 31 位）</dd>
+    </dl>
+    <div class="afoot"><span class="fit core" title="专业对口度：核心">对口·核心</span><span class="lv l2">L2</span><span class="abr">认定 6/19 校</span>
+      <a class="aout" href="https://univ.ciciec.com/" target="_blank" rel="noopener">官网</a>
+      <a href="c/T09.html">各校口径</a></div>
+  </article><article class="acard" data-fit="核心" data-org="重要" data-list="1">
+    <div class="ahd"><span class="aid">T06</span><h3>全国大学生智能汽车竞赛</h3></div>
+    <p class="abbr">智能车</p>
+    <dl>
+      <dt>主办</dt><dd>中国自动化学会（原受教育部高等教育司委托、由自动化类专业教学指导委员会主办，2020 年起转由中国自动化学会主办）</dd>
+      <dt>周期</dt><dd>每年一届。分区赛／省赛 → 全国总决赛</dd>
+      <dt>下一届</dt><dd>2027 年（第二十二届）</dd>
+      <dt>规模</dt><dd>2026 年第二十一届：642 所高校、3620 支队伍参赛，200 余所高校的 599 支队伍晋级全国总决赛</dd>
+      <dt>名单</dt><dd>是（84 项目录第 11 位）</dd>
+    </dl>
+    <div class="afoot"><span class="fit core" title="专业对口度：核心">对口·核心</span><span class="lv l2">L2</span><span class="abr">认定 4/19 校</span>
+      <a class="aout" href="http://www.smartcarrace.com/" target="_blank" rel="noopener">官网</a>
+      <a href="c/T06.html">各校口径</a></div>
+  </article><article class="acard" data-fit="核心" data-org="顶格" data-list="1">
+    <div class="ahd"><span class="aid">T14</span><h3>全国大学生嵌入式芯片与系统设计竞赛</h3></div>
+    <p class="abbr">嵌入式大赛</p>
+    <dl>
+      <dt>主办</dt><dd>中国电子教育学会（指导单位：中国电子学会）；承办单位：东南大学、南京江北新区管理委员会</dd>
+      <dt>周期</dt><dd>每年一届。设芯片应用、芯片设计、FPGA 创新设计三个相互独立的赛道</dd>
+      <dt>下一届</dt><dd>2027 年（第十届）</dd>
+      <dt>规模</dt><dd>上届：43385 人参赛、15844 支团队、792 所参赛学校、19 个赛题方向</dd>
+      <dt>名单</dt><dd>是（84 项目录第 43 位）</dd>
+    </dl>
+    <div class="afoot"><span class="fit core" title="专业对口度：核心">对口·核心</span><span class="lv l2">L2</span><span class="abr">认定 4/19 校</span>
+      <a class="aout" href="https://www.socchina.net/" target="_blank" rel="noopener">官网</a>
+      <a href="c/T14.html">各校口径</a></div>
+  </article><article class="acard" data-fit="核心" data-org="顶格" data-list="1">
+    <div class="ahd"><span class="aid">T15</span><h3>大学生新一代信息通信科技大赛</h3></div>
+    <p class="abbr">信科赛 · 原「大唐杯」</p>
+    <dl>
+      <dt>主办</dt><dd>工业和信息化部人才交流中心、中国通信企业协会、中信科移动通信技术股份有限公司</dd>
+      <dt>周期</dt><dd>每年一届。校赛 → 省赛（选拔赛）→ 全国总决赛；设工程实践赛、产教融合 5G+ 创新应用赛、ICT 基础通识赛三个赛道，可同时报名多个赛道</dd>
+      <dt>下一届</dt><dd>2027 年（第十四届）</dd>
+      <dt>规模</dt><dd>第十三届（2026）：报名 2025 年 12 月 25 日—2026 年 3 月 10 日；校赛 3 月 28 日；省赛 4 月；全国总决赛 7 月。费用：校赛免费、省赛 120 元/人、总决赛免费</dd>
+      <dt>名单</dt><dd>是（84 项目录第 41 位）</dd>
+    </dl>
+    <div class="afoot"><span class="fit core" title="专业对口度：核心">对口·核心</span><span class="lv l3">L3</span><span class="abr">认定 3/19 校</span>
+      <a class="aout" href="https://dtcup.dtxiaotangren.com/" target="_blank" rel="noopener">官网</a>
+      <a href="c/T15.html">各校口径</a></div>
+  </article><article class="acard" data-fit="相关" data-org="重要" data-list="1">
+    <div class="ahd"><span class="aid">T03</span><h3>全国大学生数学建模竞赛</h3></div>
+    <p class="abbr">国赛数模 · CUMCM</p>
+    <dl>
+      <dt>主办</dt><dd>中国工业与应用数学学会（CSIAM）</dd>
+      <dt>周期</dt><dd>每年一届，固定在每年 9 月举行，赛期约 3 天</dd>
+      <dt>下一届</dt><dd>2027 年 9 月</dd>
+      <dt>规模</dt><dd>2026 年赛题于 9 月 10 日 18:00 发布、9 月 13 日 20:00 结束；2025 年 1837 所院校／校区、68311 队、20 多万人报名</dd>
+      <dt>名单</dt><dd>是（84 项目录第 5 位）</dd>
+    </dl>
+    <div class="afoot"><span class="fit rel" title="专业对口度：相关">对口·相关</span><span class="lv l1">L1</span><span class="abr">认定 8/19 校</span>
+      <a class="aout" href="http://www.mcm.edu.cn/" target="_blank" rel="noopener">官网</a>
+      <a href="c/T03.html">各校口径</a></div>
+  </article><article class="acard" data-fit="相关" data-org="重要" data-list="1">
+    <div class="ahd"><span class="aid">T10</span><h3>全国大学生光电设计竞赛</h3></div>
+    <p class="abbr">光电赛</p>
+    <dl>
+      <dt>主办</dt><dd>中国光学学会（光学教育专业委员会代表主办机构，全国大学生光电设计竞赛委员会具体负责）</dd>
+      <dt>周期</dt><dd>每年一届。创意赛道采用「区赛晋级国赛制」，光学设计赛道采用全国统一初赛、决赛两级赛制</dd>
+      <dt>下一届</dt><dd>2027 年（第十五届）</dd>
+      <dt>规模</dt><dd>第十四届（2026）：6 月下旬在长春举行，长春理工大学承办；分区为华北、东北、西北、西南、中部、东南、东部七区</dd>
+      <dt>名单</dt><dd>是（84 项目录第 30 位）</dd>
+    </dl>
+    <div class="afoot"><span class="fit rel" title="专业对口度：相关">对口·相关</span><span class="lv l2">L2</span><span class="abr">认定 5/19 校</span>
+      <a class="aout" href="http://gd.moocollege.com/" target="_blank" rel="noopener">官网</a>
+      <a href="c/T10.html">各校口径</a></div>
+  </article><article class="acard" data-fit="相关" data-org="相关" data-list="1">
+    <div class="ahd"><span class="aid">T07</span><h3>ACM-ICPC 国际大学生程序设计竞赛</h3></div>
+    <p class="abbr">ICPC</p>
+    <dl>
+      <dt>主办</dt><dd>ICPC Foundation（国际组织）</dd>
+      <dt>周期</dt><dd>每年一届。网络预选赛 → 区域赛 → 全球总决赛</dd>
+      <dt>下一届</dt><dd>2027 年（赛季制，报名通常在前一年秋季启动）</dd>
+      <dt>规模</dt><dd>2025 年第 49 届：93 个国家 3307 所高校 63294 名学生参赛，经各区域赛选拔后 140 支队伍进入全球总决赛（8 月 31 日—9 月 5 日，巴库）</dd>
+      <dt>名单</dt><dd>是（84 项目录第 4 位）</dd>
+    </dl>
+    <div class="afoot"><span class="fit rel" title="专业对口度：相关">对口·相关</span><span class="lv l1">L1</span><span class="abr">认定 3/19 校</span>
+      <a class="aout" href="https://icpc.global/" target="_blank" rel="noopener">官网</a>
+      <a href="c/T07.html">各校口径</a></div>
+  </article><article class="acard" data-fit="相关" data-org="重要" data-list="1">
+    <div class="ahd"><span class="aid">T11</span><h3>全国大学生信息安全竞赛</h3></div>
+    <p class="abbr">信安赛 · CISCN</p>
+    <dl>
+      <dt>主办</dt><dd>作品赛由中国信息安全测评中心、教育部高等学校网络空间安全专业教学指导委员会主办；创新实践能力赛由教育部高等学校网络空间安全专业教学指导委员会主办、承办高校承办</dd>
+      <dt>周期</dt><dd>每年一届，同一赛事名下两条赛道：作品赛 5—8 月（报名 5 月底—7 月初、线上初评、线下决赛会评），创新实践能力赛为线上初赛 → 五大赛区半决赛 → 全国总决赛</dd>
+      <dt>下一届</dt><dd>2027 年（第二十届；两条赛道日程均未公布）</dd>
+      <dt>规模</dt><dd>2026 年创新实践能力赛：804 所高校、4150 支队伍、逾万名学生参赛，五大赛区选拔后 80 支队伍进全国总决赛（8 月 29—30 日，齐鲁工业大学）；作品赛 8 月中下旬于哈尔滨工业大学会评</dd>
+      <dt>名单</dt><dd>是（84 项目录第 33 位）</dd>
+    </dl>
+    <div class="afoot"><span class="fit rel" title="专业对口度：相关">对口·相关</span><span class="lv l1">L1</span><span class="abr">认定 3/19 校</span>
+      <a class="aout" href="http://www.ciscn.cn/" target="_blank" rel="noopener">官网</a>
+      <a href="c/T11.html">各校口径</a></div>
+  </article><article class="acard" data-fit="相关" data-org="重要" data-list="1">
+    <div class="ahd"><span class="aid">T13</span><h3>中国大学生计算机设计大赛</h3></div>
+    <p class="abbr">4C</p>
+    <dl>
+      <dt>主办</dt><dd>2008 年由教育部计算机相关教学指导委员会创办；现由中国大学生计算机设计大赛组织委员会主办</dd>
+      <dt>周期</dt><dd>每年一届。校级赛 → 省级赛 → 国家级赛三级制，国赛不接受跨级报送</dd>
+      <dt>下一届</dt><dd>2027 年（第二十届）</dd>
+      <dt>规模</dt><dd>第 19 届（2026）：设 11 个大类，国赛决赛 7—8 月分设 6 个赛区；已举办 19 届共计 97 场，年参赛师生超 10 万</dd>
+      <dt>名单</dt><dd>是（84 项目录第 25 位）</dd>
+    </dl>
+    <div class="afoot"><span class="fit rel" title="专业对口度：相关">对口·相关</span><span class="lv lx">拒绝定档</span><span class="abr">认定 3/19 校</span>
+      <a class="aout" href="https://jsjds.blcu.edu.cn/" target="_blank" rel="noopener">官网</a>
+      <a href="c/T13.html">各校口径</a></div>
+  </article><article class="acard" data-fit="相关" data-org="重要" data-list="1">
+    <div class="ahd"><span class="aid">T18</span><h3>全国大学生机器人大赛（RoboMaster / RoboCon）</h3></div>
+    <p class="abbr">RoboMaster</p>
+    <dl>
+      <dt>主办</dt><dd>指导单位：中国高等教育学会、中国工程院战略咨询中心、中国光华科技基金会；主办单位：全国大学生机器人大赛组织委员会；承办单位：深圳市大疆创新科技有限公司</dd>
+      <dt>周期</dt><dd>每年一届。区域赛 → 复活赛 → 全国总决赛</dd>
+      <dt>下一届</dt><dd>2027 年（第二十六届）</dd>
+      <dt>规模</dt><dd>2026 年第二十五届；联赛累计每年吸引全球 400 余所高校参赛。截至 2025 赛季，大疆以教育折扣与物资赠送累计为战队节省参赛成本 4923 万元以上</dd>
+      <dt>名单</dt><dd>是（84 项目录第 19 位，条目全称为「全国大学生机器人大赛 RoboMaster、RoboCon」）</dd>
+    </dl>
+    <div class="afoot"><span class="fit rel" title="专业对口度：相关">对口·相关</span><span class="lv l1">L1</span><span class="abr">认定 3/19 校</span>
+      <a class="aout" href="https://www.robomaster.com/zh-CN" target="_blank" rel="noopener">官网</a>
+      <a href="c/T18.html">各校口径</a></div>
+  </article><article class="acard" data-fit="相关" data-org="重要" data-list="1">
+    <div class="ahd"><span class="aid">T16</span><h3>华为 ICT 大赛</h3></div>
+    <p class="abbr">华为 ICT</p>
+    <dl>
+      <dt>主办</dt><dd>华为技术有限公司（企业主办，非政府或学会赛事）</dd>
+      <dt>周期</dt><dd>每年一届、跨公历年：报名 9—11 月 → 校赛 / 省赛 11—12 月 → 中国总决赛次年 3—4 月 → 全球总决赛次年 6 月；设实践、创新、编程、挑战、教学、精英六条赛道</dd>
+      <dt>下一届</dt><dd>2027 年（第十一届；官方日程尚未发布）</dd>
+      <dt>规模</dt><dd>2025—2026 赛季（第十届）：100 多个国家和地区、2000 多所院校、22 万余名学生报名；177 支队伍（49 个国家和地区）进全球总决赛，18 支队伍获特等奖；全球总决赛 2026 年 6 月 2—5 日于深圳</dd>
+      <dt>名单</dt><dd>是（84 项目录第 42 位）</dd>
+    </dl>
+    <div class="afoot"><span class="fit rel" title="专业对口度：相关">对口·相关</span><span class="lv l3">L3</span><span class="abr">认定 1/19 校</span>
+      <a class="aout" href="https://e.huawei.com/cn/talent/ict-academy/#/ict-contest" target="_blank" rel="noopener">官网</a>
+      <a href="c/T16.html">各校口径</a></div>
+  </article><article class="acard" data-fit="边缘" data-org="顶格" data-list="1">
+    <div class="ahd"><span class="aid">T02</span><h3>「挑战杯」系列（课外学术科技作品竞赛 / 创业计划竞赛）</h3></div>
+    <p class="abbr">挑战杯</p>
+    <dl>
+      <dt>主办</dt><dd>共青团中央、教育部、人力资源社会保障部、中国科协、中国科学院、中国社会科学院、中国工程院、全国学联与举办地省级人民政府共同主办；2026 年创业计划竞赛由大连理工大学、共青团辽宁省委、大连市人民政府承办</dd>
+      <dt>周期</dt><dd>两个并列项目交叉轮流，各两年一届：奇数年办课外学术科技作品竞赛，偶数年办创业计划竞赛。均为校级初赛 → 省级复赛 → 全国决赛三级赛制</dd>
+      <dt>下一届</dt><dd>2027 年（课外学术科技作品竞赛届次年；官方日程尚未发布）</dd>
+      <dt>规模</dt><dd>2026 年第十五届创业计划竞赛：校赛 5 月底前、省赛 6 月底前、全国终审决赛 10 月 30 日—11 月 2 日于大连理工大学，约 1900 个项目进入全国决赛</dd>
+      <dt>名单</dt><dd>是（84 项目录第 2、3 位，两个项目各占一位）</dd>
+    </dl>
+    <div class="afoot"><span class="fit edge" title="专业对口度：边缘">对口·边缘</span><span class="lv l0">L0</span><span class="abr">认定 12/19 校</span>
+      <a class="aout" href="https://www.tiaozhanbei.net/" target="_blank" rel="noopener">官网</a>
+      <a href="c/T02.html">各校口径</a></div>
+  </article><article class="acard" data-fit="边缘" data-org="顶格" data-list="1">
+    <div class="ahd"><span class="aid">T01</span><h3>中国国际大学生创新大赛（原「互联网+」）</h3></div>
+    <p class="abbr">创新大赛 · 原「互联网+」</p>
+    <dl>
+      <dt>主办</dt><dd>教育部、中央统战部、中央网信办、国家发展改革委、工业和信息化部、人力资源社会保障部、农业农村部、中国科学院、中国工程院、国家知识产权局、共青团中央与江苏省人民政府联合主办（2026 年）；总决赛由南京大学与南京市人民政府承办</dd>
+      <dt>周期</dt><dd>每年一届。校级初赛 → 省级复赛 → 全国总决赛三级赛制（萌芽赛道与国际参赛项目除外），赛期 7—11 月</dd>
+      <dt>下一届</dt><dd>2027 年（每年一届；2027 年官方通知尚未发布）</dd>
+      <dt>规模</dt><dd>2026 年共 5000 个项目入围总决赛；高教主赛道设金奖 240 个、银奖 480 个、铜奖 1440 个，另有「青年红色筑梦之旅」、职教、产业、萌芽四条赛道</dd>
+      <dt>名单</dt><dd>是（84 项目录第 1 位）</dd>
+    </dl>
+    <div class="afoot"><span class="fit edge" title="专业对口度：边缘">对口·边缘</span><span class="lv l0">L0</span><span class="abr">认定 8/19 校</span>
+      <a class="aout" href="https://cy.ncss.cn/" target="_blank" rel="noopener">官网</a>
+      <a href="c/T01.html">各校口径</a></div>
+  </article><article class="acard" data-fit="边缘" data-org="重要" data-list="1">
+    <div class="ahd"><span class="aid">T17</span><h3>全国大学生机械创新设计大赛</h3></div>
+    <p class="abbr">机械创新 · UMIC</p>
+    <dl>
+      <dt>主办</dt><dd>全国大学生机械创新设计大赛组委会（经教育部高等教育司批准，由教育部高等学校机械学科教学指导委员会主办，机械基础课程教学指导分委员会、全国机械原理教学研究会、全国机械设计教学研究会联合高校承办）</dd>
+      <dt>周期</dt><dd>两年一届：奇数年 3 月发布主题与命题，偶数年 7 月全国决赛会评；校级选拔 → 省级预赛 → 全国决赛三级赛制</dd>
+      <dt>下一届</dt><dd>2028 年（第十三届；2027 年为主题发布年，不设全国决赛）</dd>
+      <dt>规模</dt><dd>第十一届（2024）：32 个省市区 730 所高校 6386 个项目参加省级预赛，128 所高校 197 项作品进入全国决赛，一等奖约为切题作品总数的 3%</dd>
+      <dt>名单</dt><dd>是（84 项目录第 8 位）</dd>
+    </dl>
+    <div class="afoot"><span class="fit edge" title="专业对口度：边缘">对口·边缘</span><span class="lv l1">L1</span><span class="abr">认定 3/19 校</span>
+      <a class="aout" href="http://11umic.hust.edu.cn/" target="_blank" rel="noopener">官网</a>
+      <a href="c/T17.html">各校口径</a></div>
+  </article><article class="acard" data-fit="边缘" data-org="重要" data-list="0">
+    <div class="ahd"><span class="aid">T04</span><h3>美国大学生数学建模竞赛（MCM/ICM）</h3></div>
+    <p class="abbr">美赛 · MCM/ICM</p>
+    <dl>
+      <dt>主办</dt><dd>美国数学及其应用联合会（COMAP, Consortium for Mathematics and Its Applications）</dd>
+      <dt>周期</dt><dd>每年一届，固定在 1 月底至 2 月初的四天窗口内完成；2027 年为 1 月 28 日—2 月 1 日</dd>
+      <dt>下一届</dt><dd>2027 年 1 月 28 日—2 月 1 日（COMAP 官网已公布）</dd>
+      <dt>规模</dt><dd>2025 年 MCM 21092 支队伍、ICM 6364 支队伍参赛（COMAP 官方说明材料）；2026 年赛果 5 月 8 日公布</dd>
+      <dt>名单</dt><dd>不在 84 项名单（国际赛事，未纳入该目录）</dd>
+    </dl>
+    <div class="afoot"><span class="fit edge" title="专业对口度：边缘">对口·边缘</span><span class="lv l1">L1</span><span class="abr">认定 2/19 校</span>
+      <a class="aout" href="https://www.comap.com/contests/mcm-icm" target="_blank" rel="noopener">官网</a>
+      <a href="c/T04.html">各校口径</a></div>
+  </article><article class="acard" data-fit="边缘" data-org="相关" data-list="0">
+    <div class="ahd"><span class="aid">T12</span><h3>国际遗传工程机器设计大赛（iGEM）</h3></div>
+    <p class="abbr">iGEM</p>
+    <dl>
+      <dt>主办</dt><dd>iGEM Foundation（美国非营利机构，2003 年创办）</dd>
+      <dt>周期</dt><dd>每年一届，跨全年：1—6 月队伍注册，5—10 月项目执行与 Wiki 提交，11 月 Grand Jamboree 现场答辩与评奖</dd>
+      <dt>下一届</dt><dd>2027 年（Grand Jamboree 届次日期尚未公布）</dd>
+      <dt>规模</dt><dd>2026 年 400 余支队伍、5000 余名参会者、66 个国家和地区；Grand Jamboree 2026 年 11 月 13—16 日于巴黎会议中心</dd>
+      <dt>名单</dt><dd>不在 84 项名单（国际赛事，未纳入该目录）</dd>
+    </dl>
+    <div class="afoot"><span class="fit edge" title="专业对口度：边缘">对口·边缘</span><span class="lv l1">L1</span><span class="abr">认定 1/19 校</span>
+      <a class="aout" href="https://igem.org/" target="_blank" rel="noopener">官网</a>
+      <a href="c/T12.html">各校口径</a></div>
+  </article></div>
+  <p class="hint" id="acount" style="margin-top:11px;"></p>
+
+  <h2 id="s04"><span class="n">04</span>从哪一页进</h2>
+  <div class="lnk">
+    <a class="lnk-start" href="explore.html"><b>开始探索</b><svg class="ico i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><span>先看你们学校把比赛算第几档，再横着比各赛事、两校对照、走一条赛道</span></a>
+    <a href="explore.html"><b>全部学校 · 69 所</b><span>校名索引 + 搜索，按落位深度分三组</span><svg class="ico i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    <a href="c/index.html"><b>赛事索引 · 18 项</b><span>同一项赛事在各校被放在第几档</span><svg class="ico i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    <a href="compare.html"><b>跨校矩阵 · 82 格</b><span>19 行 × 18 列，格子可点开原文，可导 CSV</span><svg class="ico i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    <a href="pair.html"><b>两校对照</b><span>逐项并排，共同覆盖不足 4 项时不下判断</span><svg class="ico i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    <a href="path.html"><b>单赛道 · T05 电赛</b><span>17 个节点，五校报名窗口差 8.4 个月</span><svg class="ico i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    <a href="naming.html"><b>命名法总表 · 33 种</b><span>每种写法逐条列出，归入 5 个结构族</span><svg class="ico i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    <a href="labels.html"><b>标签对照</b><span>同一标签在别校装了哪几项，273 格逐格可核</span><svg class="ico i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    <a href="method.html"><b>方法</b><span>为什么不按标签映射、L 档怎么定</span><svg class="ico i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    <a href="list84.html"><b>84 名单对照</b><span>84 项逐条列出，标出本站占了哪 17 行、落在前 43 位</span><svg class="ico i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    <a class="wide" href="quality.html"><b>数据质量</b><span>核验状态、未核实项、敏感性检验</span><svg class="ico i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    <a href="map.html"><b>站点地图</b><span>全部页面按用途分组</span><svg class="ico i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+  </div>
+
+  <h2 id="s05"><span class="n">05</span>近期动态（网络来源）</h2>
+  <p class="lede">以下覆盖站内全部 18 项赛事：其中 18 项附联网核验的动态（日期 + 权威来源），其余 0 项以站内已核实的「核查要点」为底（无外部来源，属站内既有结论）。<b>资讯截止 2026-10-31</b>，非实时更新；下一届赛程仍按原口径在第 01 节与赛事页呈现。</p>
+  <div class="ngrid"><article class="ncard">
+      <div class="nhd"><span class="nid">T02</span><h3><a href="c/T02.html">「挑战杯」系列（课外学术科技作品竞赛 / 创业计划竞赛）</a></h3><span class="fit edge" title="专业对口度：边缘">对口·边缘</span><span class="lv l0">L0</span><span class="ntag web">网络动态</span></div>
+      <ul class="nlist"><li><span class="nd">2025-11-03</span><span class="nt">第十九届「挑战杯」全国大学生课外学术科技作品竞赛决赛在南京大学收官：全国 2700+ 高校、40 余万件作品参赛，首次设立「人工智能+」专项赛（982 件获奖作品）</span><a class="aout" href="https://www.nju.edu.cn//info/1056/446141.htm" target="_blank" rel="noopener">南京大学新闻网</a></li><li><span class="nd">2025-11-03</span><span class="nt">清华大学获「挑战杯」，56 所高校获「优胜杯」；团中央向第二十届承办高校授旗（下一届启动）</span><a class="aout" href="https://cn.chinadaily.com.cn/a/202511/04/WS69098f15a310c4deea5eff0f.html" target="_blank" rel="noopener">中国日报网</a></li></ul>
+    </article><article class="ncard">
+      <div class="nhd"><span class="nid">T01</span><h3><a href="c/T01.html">中国国际大学生创新大赛（原「互联网+」）</a></h3><span class="fit edge" title="专业对口度：边缘">对口·边缘</span><span class="lv l0">L0</span><span class="ntag web">网络动态</span></div>
+      <ul class="nlist"><li><span class="nd">2026-02-11</span><span class="nt">教育部公布获奖名单：高教主赛道金奖317、银奖620、铜奖1763；「青年红色筑梦之旅」赛道金奖73；职教赛道金奖74；产业赛道金奖74</span><a class="aout" href="https://www.moe.gov.cn/srcsite/A08/s7056/202602/t20260227_1429516.html" target="_blank" rel="noopener">中华人民共和国教育部</a></li><li><span class="nd">2025-10-15</span><span class="nt">中国国际大学生创新大赛(2025)总决赛在郑州举办：教育部等11部门会同河南省人民政府主办，5673所学校的619万个项目、2443万人次报名；清华大学「类脑架构通用模型」夺冠</span><a class="aout" href="https://www.news.cn/liangzi/20251016/362238c12b6848bf9158f44613086c52/c.html" target="_blank" rel="noopener">新华网</a></li></ul>
+    </article><article class="ncard">
+      <div class="nhd"><span class="nid">T03</span><h3><a href="c/T03.html">全国大学生数学建模竞赛</a></h3><span class="fit rel" title="专业对口度：相关">对口·相关</span><span class="lv l1">L1</span><span class="ntag web">网络动态</span></div>
+      <ul class="nlist"><li><span class="nd">2025-12</span><span class="nt">颁奖典礼在清华大学举行，全国奖1916队，本科组一等奖294队(0.48%)、二等奖1204队(1.96%)，总获奖比例约2.80%</span><a class="aout" href="https://www.csiam.org.cn/1003/202512/2597.html" target="_blank" rel="noopener">中国工业与应用数学学会</a></li><li><span class="nd">2025-09-07</span><span class="nt">2025高教社杯全国大学生数学建模竞赛于9月4—7日举行：1837所院校/校区、68311队（本科组61463队）、20余万名大学生报名，刷新规模纪录</span><a class="aout" href="https://www.csiam.org.cn/1003/202512/2597.html" target="_blank" rel="noopener">中国工业与应用数学学会</a></li></ul>
+    </article><article class="ncard">
+      <div class="nhd"><span class="nid">T05</span><h3><a href="c/T05.html">全国大学生电子设计竞赛（NUEDC）</a></h3><span class="fit core" title="专业对口度：核心">对口·核心</span><span class="lv l1">L1</span><span class="ntag web">网络动态</span></div>
+      <ul class="nlist"><li><span class="nd">2026</span><span class="nt">偶数年专题赛年：2026 年全国大学生电子设计竞赛模拟电子系统设计专题赛（TI 杯）通知已发，赛事进行中</span><a class="aout" href="https://www.nuedc-training.com.cn/" target="_blank" rel="noopener">全国大学生电子设计竞赛培训网</a></li><li><span class="nd">2025-08-22</span><span class="nt">2025 国赛获奖名单（初评）公布：全国一等奖 404 队、二等奖 1150 队；异议期 8.22–8.28 后转正式名单</span><a class="aout" href="https://www.nuedc-training.com.cn/index/news/details/new_id/339" target="_blank" rel="noopener">全国大学生电子设计竞赛培训网</a></li></ul>
+    </article><article class="ncard">
+      <div class="nhd"><span class="nid">T08</span><h3><a href="c/T08.html">蓝桥杯全国大学生软件和信息技术大赛</a></h3><span class="fit core" title="专业对口度：核心">对口·核心</span><span class="lv l2">L2</span><span class="ntag web">网络动态</span></div>
+      <ul class="nlist"><li><span class="nd">2025-06-23</span><span class="nt">第十六届蓝桥杯成绩公布：参赛总人数突破120万，涵盖北京大学、清华大学等1900余所高校</span><a class="aout" href="http://epaper.hbjjrb.com/Pad/jjrb/202507/02/con175345.html" target="_blank" rel="noopener">河北经济日报</a></li><li><span class="nd">2025-06-15</span><span class="nt">第十六届蓝桥杯全国总决赛圆满落幕，由工业和信息化部人才交流中心主办，吸引全国2000余所高校参赛</span><a class="aout" href="https://xxgc.hgu.edu.cn/info/1073/4589.htm" target="_blank" rel="noopener">河北地质大学</a></li></ul>
+    </article><article class="ncard">
+      <div class="nhd"><span class="nid">T09</span><h3><a href="c/T09.html">全国大学生集成电路创新创业大赛</a></h3><span class="fit core" title="专业对口度：核心">对口·核心</span><span class="lv l2">L2</span><span class="ntag web">网络动态</span></div>
+      <ul class="nlist"><li><span class="nd">2025-08-24</span><span class="nt">第九届集创赛全国总决赛颁奖典礼在上海临港举行：报名超7400支队伍、师生逾2万人、500余所高校，161所高校662队晋级总决赛，一等奖134、二等奖200、三等奖313</span><a class="aout" href="https://univ.ciciec.com/nd.jsp?id=973" target="_blank" rel="noopener">全国大学生集成电路创新创业大赛官网</a></li><li><span class="nd">2025-01</span><span class="nt">第九届集创赛于2025年1月启动，设4大赛道、11个技术方向、25个企业杯赛，覆盖集成电路全产业链</span><a class="aout" href="https://univ.ciciec.com/nd.jsp?id=973" target="_blank" rel="noopener">全国大学生集成电路创新创业大赛官网</a></li></ul>
+    </article><article class="ncard">
+      <div class="nhd"><span class="nid">T10</span><h3><a href="c/T10.html">全国大学生光电设计竞赛</a></h3><span class="fit rel" title="专业对口度：相关">对口·相关</span><span class="lv l2">L2</span><span class="ntag web">网络动态</span></div>
+      <ul class="nlist"><li><span class="nd">2025-08-26</span><span class="nt">第十三届竞赛获奖名单公布：实物赛道308所高校、2684支参赛队、10414名学生报名，经七大赛区选拔82所高校168支队伍进总决赛现场赛</span><a class="aout" href="http://gd.p.moocollege.com/" target="_blank" rel="noopener">全国大学生光电设计竞赛官网</a></li><li><span class="nd">2025-08-21</span><span class="nt">第十三届(2025)全国大学生光电设计竞赛实物赛道总决赛在浙江大学（紫金港）举行，主题「光启智创，逐梦未来」，赛题「智能车的激光对抗」</span><a class="aout" href="https://see.bupt.edu.cn/info/1046/3166.htm" target="_blank" rel="noopener">北京邮电大学</a></li></ul>
+    </article><article class="ncard">
+      <div class="nhd"><span class="nid">T06</span><h3><a href="c/T06.html">全国大学生智能汽车竞赛</a></h3><span class="fit core" title="专业对口度：核心">对口·核心</span><span class="lv l2">L2</span><span class="ntag web">网络动态</span></div>
+      <ul class="nlist"><li><span class="nd">2024-08-22</span><span class="nt">第十九届全国大学生智能汽车竞赛总决赛在哈尔滨工程大学落幕：全国615所高校、3165支队伍报名，236所高校550支队伍、2200余名师生进决赛，产生国家一等奖183项</span><a class="aout" href="https://cxcy.tyut.edu.cn/info/1037/3163.htm" target="_blank" rel="noopener">太原理工大学</a></li><li><span class="nd">2024-08</span><span class="nt">本届大赛设电磁、气垫、镜头、摩托、视觉、模型、越野、独轮等12个组别，涵盖控制、模式识别、传感、计算机、机械、通信等多学科</span><a class="aout" href="https://seie.xhu.edu.cn/3b/99/c8248a211865/page.htm" target="_blank" rel="noopener">西华大学</a></li></ul>
+    </article><article class="ncard">
+      <div class="nhd"><span class="nid">T14</span><h3><a href="c/T14.html">全国大学生嵌入式芯片与系统设计竞赛</a></h3><span class="fit core" title="专业对口度：核心">对口·核心</span><span class="lv l2">L2</span><span class="ntag web">网络动态</span></div>
+      <ul class="nlist"><li><span class="nd">2025-08-20</span><span class="nt">第八届(2025)全国大学生嵌入式芯片与系统设计竞赛应用赛道全国总决赛获奖名单公布；本届吸引792所高校1.58万支队伍、超4.3万人报名</span><a class="aout" href="https://www.socchina.net/details?id=c8be9ddee4504d4596bbacfd320877cb" target="_blank" rel="noopener">全国大学生嵌入式芯片与系统设计竞赛官网</a></li><li><span class="nd">2025-08</span><span class="nt">天津工业大学学子在第八届总决赛中获全国一等奖2项等佳绩，大赛聚焦AI与嵌入式融合，参赛作品中融合人工智能达98%</span><a class="aout" href="https://xxxy.tiangong.edu.cn/2025/1203/c1706a110903/page.htm" target="_blank" rel="noopener">天津工业大学</a></li></ul>
+    </article><article class="ncard">
+      <div class="nhd"><span class="nid">T07</span><h3><a href="c/T07.html">ACM-ICPC / CCPC 系列程序设计竞赛</a></h3><span class="fit rel" title="专业对口度：相关">对口·相关</span><span class="lv l1">L1</span><span class="ntag web">网络动态</span></div>
+      <ul class="nlist"><li><span class="nd">2025-09-04</span><span class="nt">第49届ICPC世界总决赛在阿塞拜疆巴库落幕：全球103个国家、3424所高校的73083名学生参与，50个国家140所顶尖高校晋级总决赛</span><a class="aout" href="https://www.shu.edu.cn/zhxw/3126.htm" target="_blank" rel="noopener">上海大学</a></li><li><span class="nd">2025-09-04</span><span class="nt">北京交通大学获金牌(第3)、清华大学第4、北京大学银牌；上海大学排第28名获High Honors，创校史最佳</span><a class="aout" href="https://icpc.global/worldfinals/results-2025" target="_blank" rel="noopener">ICPC全球官网</a></li></ul>
+    </article><article class="ncard">
+      <div class="nhd"><span class="nid">T11</span><h3><a href="c/T11.html">全国大学生信息安全竞赛</a></h3><span class="fit rel" title="专业对口度：相关">对口·相关</span><span class="lv l1">L1</span><span class="ntag web">网络动态</span></div>
+      <ul class="nlist"><li><span class="nd">2025-08-16</span><span class="nt">第十八届作品赛决赛结果公布（西安交通大学承办）：229 所高校、894 支队伍参赛，评出一等奖 44 项</span><a class="aout" href="https://ccs.scu.edu.cn/info/1012/1802.htm" target="_blank" rel="noopener">四川大学网络空间安全学院</a></li><li><span class="nd">2025-07-20</span><span class="nt">第十八届全国大学生信息安全竞赛·创新实践能力赛总决赛在郑州举办（郑州大学承办）：865 所高校、4240 支战队、14145 人参赛，规模历届新高</span><a class="aout" href="https://cse.jlu.edu.cn/info/1002/1480.htm" target="_blank" rel="noopener">吉林大学计算机科学与技术学院</a></li></ul>
+    </article><article class="ncard">
+      <div class="nhd"><span class="nid">T13</span><h3><a href="c/T13.html">中国大学生计算机设计大赛（4C）</a></h3><span class="fit rel" title="专业对口度：相关">对口·相关</span><span class="lv lx">拒绝定档</span><span class="ntag web">网络动态</span></div>
+      <ul class="nlist"><li><span class="nd">2024-08</span><span class="nt">第17届(2024)中国大学生计算机设计大赛国赛分6个决赛区举办，推报作品达3784件；沈阳决赛区吸引490所高校885件作品参赛</span><a class="aout" href="https://jsjds.blcu.edu.cn/info/1043/2364.htm" target="_blank" rel="noopener">中国大学生计算机设计大赛官网（北京语言大学）</a></li><li><span class="nd">2024-08</span><span class="nt">大赛始于2008年，是我国最早面向高校本科生的赛事之一，由教育部计算机相关教指委发起，属全国普通高校大学生竞赛排行榜榜单赛事</span><a class="aout" href="https://jcut.edu.cn/info/1053/12272.htm" target="_blank" rel="noopener">荆楚理工学院</a></li></ul>
+    </article><article class="ncard">
+      <div class="nhd"><span class="nid">T15</span><h3><a href="c/T15.html">大学生新一代信息通信科技大赛（原「大唐杯」）</a></h3><span class="fit core" title="专业对口度：核心">对口·核心</span><span class="lv l3">L3</span><span class="ntag web">网络动态</span></div>
+      <ul class="nlist"><li><span class="nd">2025-07</span><span class="nt">第十二届「大唐杯」全国大学生新一代信息通信技术大赛全国总决赛在武汉落幕：参赛学校超710所、近6万名学生，设信息通信工程实践赛、产教融合5G+创新应用设计赛、ICT基础通识赛三赛道</span><a class="aout" href="https://www.bupt.edu.cn/info/1091/89705.htm" target="_blank" rel="noopener">北京邮电大学</a></li><li><span class="nd">2025</span><span class="nt">赛事由「大唐杯」正式更名为「全国大学生新一代信息通信技术大赛」，连续入选中国高等教育学会竞赛目录（84项名单第43位）</span><a class="aout" href="https://www.ncjti.edu.cn/info/1059/10461.htm" target="_blank" rel="noopener">南昌交通学院</a></li></ul>
+    </article><article class="ncard">
+      <div class="nhd"><span class="nid">T17</span><h3><a href="c/T17.html">全国大学生机械创新设计大赛</a></h3><span class="fit edge" title="专业对口度：边缘">对口·边缘</span><span class="lv l1">L1</span><span class="ntag web">网络动态</span></div>
+      <ul class="nlist"><li><span class="nd">2024</span><span class="nt">2024年全国大学生机械创新设计大赛主题「机械创新推进农业现代化、自然和谐迈向仿生新高度」，设兴农机械、仿生青蛙、仿生蝴蝶三类</span><a class="aout" href="https://jwc.xtu.edu.cn/info/1281/4317.htm" target="_blank" rel="noopener">湘潭大学教务处</a></li><li><span class="nd">2024</span><span class="nt">大赛每两年举办一届（双数年份），旨在引导高校注重创新设计能力与工程实践训练；西安交大、华中科大、哈工大等校在本届获一等奖居前</span><a class="aout" href="https://jwc.xtu.edu.cn/info/1281/4317.htm" target="_blank" rel="noopener">湘潭大学教务处</a></li></ul>
+    </article><article class="ncard">
+      <div class="nhd"><span class="nid">T18</span><h3><a href="c/T18.html">全国大学生机器人大赛（RoboMaster / RoboCon）</a></h3><span class="fit rel" title="专业对口度：相关">对口·相关</span><span class="lv l1">L1</span><span class="ntag web">网络动态</span></div>
+      <ul class="nlist"><li><span class="nd">2025-08-03</span><span class="nt">RoboMaster 2025机甲大师超级对抗赛·全国赛在深圳收官：上海交通大学交龙战队夺总冠军，中国科大RoboWalker亚军、华南理工华南虎季军、东北大学TDT殿军</span><a class="aout" href="https://m.chinanews.com/wap/detail/cht/zw/10458610.shtml" target="_blank" rel="noopener">中国新闻网</a></li><li><span class="nd">2025-08-03</span><span class="nt">本届赛事由第二十四届全国大学生机器人大赛组委会主办，融合机器视觉、嵌入式系统、自主导航等前沿技术，增设二级台阶与狭窄隧道升级赛场地形</span><a class="aout" href="https://m.chinanews.com/wap/detail/cht/zw/10458610.shtml" target="_blank" rel="noopener">中国新闻网</a></li></ul>
+    </article><article class="ncard">
+      <div class="nhd"><span class="nid">T04</span><h3><a href="c/T04.html">美国大学生数学建模竞赛（MCM/ICM）</a></h3><span class="fit edge" title="专业对口度：边缘">对口·边缘</span><span class="lv l1">L1</span><span class="ntag web">网络动态</span></div>
+      <ul class="nlist"><li><span class="nd">2025-05-02</span><span class="nt">2025 ICM 公布结果：6364支队伍参赛，15支获Outstanding或冠名奖；中国高校（北师大、中农、电子科大、武大等）斩获多项冠名奖</span><a class="aout" href="https://mcmicm.org.cn/wp-content/uploads/2025/02/1746582312-2025_ICM_Problem_E_Results.pdf" target="_blank" rel="noopener">COMAP ICM</a></li><li><span class="nd">2025-01-27</span><span class="nt">2025 MCM/ICM 于1月23—27日举行：全球27000+支队伍、超80000名学生参加；43支队伍获特等奖(Outstanding Winner)，获奖率约0.16%</span><a class="aout" href="https://www.comap.com/blog/item/2025-mcm-icm-results" target="_blank" rel="noopener">COMAP</a></li></ul>
+    </article><article class="ncard">
+      <div class="nhd"><span class="nid">T12</span><h3><a href="c/T12.html">国际遗传工程机器设计大赛（iGEM）</a></h3><span class="fit edge" title="专业对口度：边缘">对口·边缘</span><span class="lv l1">L1</span><span class="ntag web">网络动态</span></div>
+      <ul class="nlist"><li><span class="nd">2025-10-31</span><span class="nt">2025 iGEM 闭幕典礼在法国巴黎举行：全球50+国家/地区400+支队伍、5000+参赛者；国科大UCAS-China凭「PROTATO」项目夺全球金奖</span><a class="aout" href="https://m.thepaper.cn/baijiahao_31889656" target="_blank" rel="noopener">澎湃新闻</a></li><li><span class="nd">2025-10-31</span><span class="nt">上海科技大学ShanghaiTech-China凭「DOCTOR」项目获全球金奖及三项单项提名；本届共有421支队伍参赛</span><a class="aout" href="https://shanghaitech.edu.cn/eng/2025/1111/c1260a1116769/page.htm" target="_blank" rel="noopener">上海科技大学</a></li></ul>
+    </article><article class="ncard">
+      <div class="nhd"><span class="nid">T16</span><h3><a href="c/T16.html">华为 ICT 大赛</a></h3><span class="fit rel" title="专业对口度：相关">对口·相关</span><span class="lv l3">L3</span><span class="ntag web">网络动态</span></div>
+      <ul class="nlist"><li><span class="nd">2025-05-24</span><span class="nt">第九届华为ICT大赛2024-2025全球总决赛在深圳闭幕：全球100+国家/地区、2000+院校、21万余名师生报名，48个国家和地区179支队伍晋级全球总决赛</span><a class="aout" href="https://gx.people.com.cn/n2/2025/0527/c179462-41241430.html" target="_blank" rel="noopener">人民网</a></li><li><span class="nd">2025-05-24</span><span class="nt">本届为华为第九届赛事，在实践赛、创新赛基础上新增编程赛、中国区专属挑战赛及面向高校教师的教学赛；桂林电子科技大学获基础软件赛道特等奖</span><a class="aout" href="https://www.huawei.com/minisite/ict-competition-2024-2025-global/en/" target="_blank" rel="noopener">华为官网</a></li></ul>
+    </article></div>
+  <p class="hint">来源为赛事官网、承办高校新闻网或主办单位发布；点来源名跳转原页。本栏是「赛事最近发生了什么」的参考，不构成报名或加分依据。</p>
+
+  </main>
+  <footer>
+    18 项赛事 · 69 所高校 · 191 份原文 · 数据截止 2026-10-14 / 10-27（两轮采集：第一轮 37 校、第二轮 32 校） · 赛程与官网补录 2026-10-31<br>
+    首页的「本站点击」只存在本机浏览器里，不是全网统计。赛程月份分两类：3 项为 2027 年官方日程原文，15 项按 2026 年届次推算并已标注——推算不是确定，官方日程发布后须重采。<br>
+    本页是口径对照工具，不构成推免或评奖依据，以本校教务处文件为准。
+  </footer>
+</div></div>
+<script>
+(function(){
+  /* ---------- 今天：读本机时钟 ---------- */
+  var now=new Date();
+  var pad=function(n){return n<10?'0'+n:''+n;};
+  var todayEl=document.getElementById('h-today');
+  if(todayEl) todayEl.textContent=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+
+  /* ---------- 赛程倒计时：静态兜底是构建那天算的，这里用本机时钟重算 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.ecard'),function(card){
+    var raw=card.getAttribute('data-date')||'';
+    var p=raw.split('-'), y=Number(p[0]), m=Number(p[1]||0);
+    var box=card.querySelector('.ewhen'), b=card.querySelector('.ewhen b');
+    if(!box||!b) return;
+    if(!y){ box.className='ewhen unk'; b.textContent='年份待核实'; return; }
+    box.className='ewhen '; /* 先清掉构建时的状态类，再按今天重算 */
+    if(!m){ box.className+='unk'; b.textContent=y+' 年 · 月份待补'; return; }
+    var t=new Date(y,m-1,1), d=Math.round((t-now)/86400000);
+    if(d<0){ box.className+='past'; b.textContent='本期已过'; }
+    else if(d<=75){ box.className+='soon'; b.textContent='还剩 '+d+' 天'; }
+    else { box.className+='ok'; b.textContent='约 '+Math.round(d/30.4)+' 个月后'; }
+  });
+
+  /* ---------- 年历横向联动：悬停某月，三行同列一起亮 ----------
+     这张图原本只能靠图注说「5 月最挤」。现在把鼠标放上去，同一列三格同时点亮，
+     其余退到 28%——「同一个月里报名、省赛、决赛同时在推进」这件事，
+     看图就成立，不用读句子。触屏上等效于轻触。 */
+  var calEl=document.querySelector('svg.cal');
+  if(calEl){
+    var ccs=[].slice.call(calEl.querySelectorAll('.cc'));
+    var lightCol=function(col,on){
+      calEl.classList.toggle('hovering',on);
+      for(var i=0;i<ccs.length;i++){
+        ccs[i].classList.toggle('on',on && ccs[i].getAttribute('data-col')===col);
+      }
+    };
+    for(var ci=0;ci<ccs.length;ci++){
+      (function(el){
+        el.addEventListener('mouseenter',function(){ lightCol(el.getAttribute('data-col'),true); });
+        el.addEventListener('mouseleave',function(){ lightCol(null,false); });
+        el.addEventListener('touchstart',function(){ lightCol(el.getAttribute('data-col'),true); },{passive:true});
+      })(ccs[ci]);
+    }
+    calEl.addEventListener('mouseleave',function(){ lightCol(null,false); });
+  }
+
+  /* ---------- 搜索 ---------- */
+  var IDX=[{"k":"t","n":"「挑战杯」系列（课外学术科技作品竞赛 / 创业计划竞赛）","s":"T02 挑战杯 挑战杯 大挑 创青春","h":"c/T02.html"},{"k":"t","n":"中国国际大学生创新大赛（原「互联网+」）","s":"T01 创新大赛 · 原「互联网+」 互联网+ 互联网＋ 国创赛 创新大赛","h":"c/T01.html"},{"k":"t","n":"全国大学生数学建模竞赛","s":"T03 国赛数模 · CUMCM 数模 数学建模 国赛数模 CUMCM","h":"c/T03.html"},{"k":"t","n":"全国大学生电子设计竞赛（NUEDC）","s":"T05 电赛 · NUEDC 电赛 电子设计 NUEDC","h":"c/T05.html"},{"k":"t","n":"蓝桥杯全国大学生软件和信息技术大赛","s":"T08 蓝桥杯 · 原「软件和信息技术专业人才大赛」 蓝桥杯 蓝桥","h":"c/T08.html"},{"k":"t","n":"全国大学生集成电路创新创业大赛","s":"T09 集创赛 集创赛 集成电路","h":"c/T09.html"},{"k":"t","n":"全国大学生光电设计竞赛","s":"T10 光电赛 光电 光电设计","h":"c/T10.html"},{"k":"t","n":"全国大学生智能汽车竞赛","s":"T06 智能车 智能车 飞思卡尔 恩智浦","h":"c/T06.html"},{"k":"t","n":"全国大学生嵌入式芯片与系统设计竞赛","s":"T14 嵌入式大赛 嵌入式 SoC 芯片与系统","h":"c/T14.html"},{"k":"t","n":"ACM-ICPC / CCPC 系列程序设计竞赛","s":"T07 ICPC ICPC ACM 程序设计竞赛","h":"c/T07.html"},{"k":"t","n":"全国大学生信息安全竞赛","s":"T11 信安赛 · CISCN 信安赛 信息安全竞赛 CISCN","h":"c/T11.html"},{"k":"t","n":"中国大学生计算机设计大赛（4C）","s":"T13 4C 计算机设计 4C","h":"c/T13.html"},{"k":"t","n":"大学生新一代信息通信科技大赛（原「大唐杯」）","s":"T15 信科赛 · 原「大唐杯」 大唐杯 信科赛 信息通信 DT杯","h":"c/T15.html"},{"k":"t","n":"全国大学生机械创新设计大赛","s":"T17 机械创新 · UMIC 机械创新 机械创新设计 UMIC","h":"c/T17.html"},{"k":"t","n":"全国大学生机器人大赛（RoboMaster / RoboCon）","s":"T18 RoboMaster RoboMaster RMUC 机甲大师 大疆","h":"c/T18.html"},{"k":"t","n":"美国大学生数学建模竞赛（MCM/ICM）","s":"T04 美赛 · MCM/ICM 美赛 数模美赛 MCM ICM","h":"c/T04.html"},{"k":"t","n":"国际遗传工程机器设计大赛（iGEM）","s":"T12 iGEM iGEM 合成生物学","h":"c/T12.html"},{"k":"t","n":"华为 ICT 大赛","s":"T16 华为 ICT 华为ICT ICT大赛","h":"c/T16.html"},{"k":"s","n":"杭州电子科技大学","s":"hdu ","h":"s/hdu.html"},{"k":"s","n":"电子科技大学","s":"uestc ","h":"s/uestc.html"},{"k":"s","n":"成都信息工程大学","s":"cuit ","h":"s/cuit.html"},{"k":"s","n":"西安电子科技大学","s":"xidian ","h":"s/xidian.html"},{"k":"s","n":"北京邮电大学","s":"bupt ","h":"s/bupt.html"},{"k":"s","n":"南京邮电大学","s":"njupt ","h":"s/njupt.html"},{"k":"s","n":"重庆邮电大学","s":"cqupt ","h":"s/cqupt.html"},{"k":"s","n":"西安邮电大学","s":"xupt ","h":"s/xupt.html"},{"k":"s","n":"桂林电子科技大学","s":"guet ","h":"s/guet.html"},{"k":"s","n":"东南大学","s":"seu ","h":"s/seu.html"},{"k":"s","n":"华中科技大学","s":"hust ","h":"s/hust.html"},{"k":"s","n":"北京理工大学","s":"bit ","h":"s/bit.html"},{"k":"s","n":"中北大学","s":"nuc ","h":"s/nuc.html"},{"k":"s","n":"长春理工大学","s":"cust ","h":"s/cust.html"},{"k":"s","n":"哈尔滨理工大学","s":"hrbust ","h":"s/hrbust.html"},{"k":"s","n":"燕山大学","s":"ysu ","h":"s/ysu.html"},{"k":"s","n":"沈阳航空航天大学","s":"sau ","h":"s/sau.html"},{"k":"s","n":"山东科技大学","s":"sdust ","h":"s/sdust.html"},{"k":"s","n":"浙江理工大学","s":"zstu ","h":"s/zstu.html"},{"k":"s","n":"江苏科技大学","s":"just ","h":"s/just.html"},{"k":"s","n":"南昌航空大学","s":"nchu ","h":"s/nchu.html"},{"k":"s","n":"天津理工大学","s":"tjut ","h":"s/tjut.html"},{"k":"s","n":"上海理工大学","s":"usst ","h":"s/usst.html"},{"k":"s","n":"昆明理工大学","s":"kust ","h":"s/kust.html"},{"k":"s","n":"兰州交通大学","s":"lzjtu ","h":"s/lzjtu.html"},{"k":"s","n":"西安理工大学","s":"xaut ","h":"s/xaut.html"},{"k":"s","n":"湖北工业大学","s":"hbut ","h":"s/hbut.html"},{"k":"s","n":"南京航空航天大学","s":"nuaa ","h":"s/nuaa.html"},{"k":"s","n":"南京理工大学","s":"njust ","h":"s/njust.html"},{"k":"s","n":"北京交通大学","s":"bjtu ","h":"s/bjtu.html"},{"k":"s","n":"哈尔滨工程大学","s":"hrbeu ","h":"s/hrbeu.html"},{"k":"s","n":"西南交通大学","s":"swjtu ","h":"s/swjtu.html"},{"k":"s","n":"北京工业大学","s":"bjut ","h":"s/bjut.html"},{"k":"s","n":"上海大学","s":"shu ","h":"s/shu.html"},{"k":"s","n":"郑州大学","s":"zzu ","h":"s/zzu.html"},{"k":"s","n":"合肥工业大学","s":"hfut ","h":"s/hfut.html"},{"k":"s","n":"北京建筑大学","s":"bucea ","h":"s/bucea.html"},{"k":"s","n":"中国科学技术大学","s":"ustc T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/ustc.html"},{"k":"s","n":"东北大学","s":"neu T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/neu.html"},{"k":"s","n":"中国矿业大学","s":"cumt T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/cumt.html"},{"k":"s","n":"浙江工业大学","s":"zjut T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/zjut.html"},{"k":"s","n":"中国石油大学（华东）","s":"upc T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/upc.html"},{"k":"s","n":"成都理工大学","s":"cdut T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/cdut.html"},{"k":"s","n":"江西师范大学","s":"jxnu T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/jxnu.html"},{"k":"s","n":"太原科技大学","s":"tyust T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/tyust.html"},{"k":"s","n":"常州大学","s":"cczu T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/cczu.html"},{"k":"s","n":"信阳师范大学","s":"xynu T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/xynu.html"},{"k":"s","n":"青岛农业大学","s":"qau T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/qau.html"},{"k":"s","n":"长江大学","s":"yangtzeu T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/yangtzeu.html"},{"k":"s","n":"西北工业大学","s":"nwpu T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/nwpu.html"},{"k":"s","n":"四川大学","s":"scu T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/scu.html"},{"k":"s","n":"苏州大学","s":"suda T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/suda.html"},{"k":"s","n":"同济大学","s":"tongji T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/tongji.html"},{"k":"s","n":"长安大学","s":"chd T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/chd.html"},{"k":"s","n":"天津工业大学","s":"tiangong T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/tiangong.html"},{"k":"s","n":"中国石油大学（北京）","s":"cup T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/cup.html"},{"k":"s","n":"汕头大学","s":"stu T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/stu.html"},{"k":"s","n":"华南师范大学","s":"scnu T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/scnu.html"},{"k":"s","n":"华北理工大学","s":"ncst T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/ncst.html"},{"k":"s","n":"东莞理工学院","s":"dgut T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/dgut.html"},{"k":"s","n":"延安大学","s":"yau T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/yau.html"},{"k":"s","n":"安徽工业大学","s":"ahut T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/ahut.html"},{"k":"s","n":"广西民族大学","s":"gxmzu T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/gxmzu.html"},{"k":"s","n":"湖南工商大学","s":"hutb T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/hutb.html"},{"k":"s","n":"梧州学院","s":"gxuwz T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/gxuwz.html"},{"k":"s","n":"成都大学","s":"cdu T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/cdu.html"},{"k":"s","n":"山东工商学院","s":"sdtbu T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/sdtbu.html"},{"k":"s","n":"苏州工学院","s":"szut T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/szut.html"},{"k":"s","n":"金陵科技学院","s":"jit T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15 T16 T17 T18","h":"s/jit.html"}];
+  var OLD={"大唐杯":{"tid":"T15","now":"信科赛（T15）"}};
+  var q=document.getElementById('q'), res=document.getElementById('res'), hint=document.getElementById('hint');
+  var EMPTY='输入即筛选：赛事名、T 编号、校名、校 ID 都可以。暂不支持「成电」这类昵称简称——它没有可核对的来源，不猜。';
+  function render(s){
+    var k=s.toLowerCase(), hits=[];
+    for(var i=0;i<IDX.length&&hits.length<9;i++){
+      var it=IDX[i];
+      if((it.n+' '+it.s).toLowerCase().indexOf(k)>-1) hits.push(it);
+    }
+    if(!k){ res.style.display='none'; res.innerHTML=''; hint.textContent=EMPTY; return; }
+    if(!hits.length){ res.style.display='block'; res.innerHTML='<div class="rempty">没有匹配。赛事只有 '+18+' 项、学校 '+69+' 所，可以换个短词试试。</div>';
+      hint.textContent='没有匹配「'+s+'」'; return; }
+    /* 用 DOM 拼、不用字符串拼链接属性：verify_site 会扫源码里所有 href 属性，
+       在脚本里拼一个 href 加引号的字面量会被当成断链（第 8 期踩过一次）。 */
+    var frag=document.createDocumentFragment();
+    for(var j=0;j<hits.length;j++){
+      var a=document.createElement('a');
+      a.setAttribute('href',hits[j].h);
+      var rk=document.createElement('span'); rk.className='rk'; rk.textContent=(hits[j].k==='t'?'赛事':'学校');
+      var rn=document.createElement('span'); rn.className='rn'; rn.textContent=hits[j].n;
+      var rh=document.createElement('span'); rh.className='rh'; rh.textContent=hits[j].h;
+      a.appendChild(rk); a.appendChild(rn); a.appendChild(rh);
+      frag.appendChild(a);
+    }
+    res.innerHTML=''; res.style.display='block'; res.appendChild(frag);
+    /* 旧名提示：搜「大唐杯」也能进对页，但要顺带说明现名——
+       改名未同步是这个项目里最常踩的坑，搜索层顺手把它讲清楚。 */
+    var oldHit=null;
+    for(var ok in OLD){ if(OLD.hasOwnProperty(ok) && k.indexOf(ok.toLowerCase())>-1) oldHit=OLD[ok]; }
+    hint.textContent='匹配 '+hits.length+' 条'+(oldHit?'（「'+k+'」现名：'+oldHit.now+'）':'');
+  }
+  if(q){
+    q.addEventListener('input',function(){ render(q.value.trim()); });
+    document.addEventListener('keydown',function(e){
+      var tag=(document.activeElement&&document.activeElement.tagName)||'';
+      if((e.key==='/'&&tag!=='INPUT'&&tag!=='TEXTAREA')||((e.key==='k'||e.key==='K')&&(e.metaKey||e.ctrlKey))){
+        e.preventDefault(); q.focus(); q.select(); return;
+      }
+      if(e.key==='Escape'&&document.activeElement===q){
+        q.value=''; render(''); q.blur();
+      }
+    });
+  }
+
+  /* ---------- 本站点击：只 localStorage ---------- */
+  var KEY='wb_hits_v1';
+  function read(){ try{ var o=JSON.parse(localStorage.getItem(KEY)||'{}'); return (o&&typeof o==='object')?o:{}; }catch(e){ return {}; } }
+  function write(o){ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
+  function bump(){
+    var hits=read(), rows=document.querySelectorAll('.ht tbody tr');
+    var max=0, sum=0, i, j;
+    for(i=0;i<rows.length;i++){
+      var t=rows[i].getAttribute('data-t'), n=hits[t]||0;
+      if(n>max) max=n;
+      sum+=n;
+    }
+    var empty=(sum===0);
+    var tbl=document.querySelector('.ht');
+    if(tbl) tbl.classList.toggle('ht-empty',empty);
+    for(j=0;j<rows.length;j++){
+      var id=rows[j].getAttribute('data-t'), v=hits[id]||0;
+      var cell=rows[j].querySelector('.hbar.hit');
+      if(cell){
+        cell.querySelector('b').textContent=empty?'—':v;
+        cell.querySelector('i').style.width=(max?Math.round(v/max*100):0)+'%';
+      }
+    }
+    var nEl=document.getElementById('hitn');
+    if(nEl) nEl.textContent=sum;
+    var eEl=document.getElementById('hitempty');
+    if(eEl) eEl.style.display=empty?'block':'none';
+  }
+  function inc(t){
+    if(!t) return;
+    var h=read(); h[t]=(h[t]||0)+1; write(h); bump();
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target, guard=0;
+    while(t&&t!==document.body&&guard++<6){
+      if(t.getAttribute&&t.getAttribute('data-t')){ inc(t.getAttribute('data-t')); return; }
+      t=t.parentNode;
+    }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.ht tbody tr'),function(tr){
+    tr.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); window.location.href='c/'+tr.getAttribute('data-t')+'.html'; }
+    });
+  });
+  bump();
+
+  /* 导出 */
+  var exp=document.getElementById('exp');
+  if(exp) exp.addEventListener('click',function(){
+    var payload={v:1,at:new Date().toISOString(),note:'站内点击记录的合并用文件，导入时会按赛事相加',hits:read()};
+    var blob=new Blob([JSON.stringify(payload,null,1)],{type:'application/json'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='click-counts.json';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },600);
+  });
+
+  /* 导入并合并（相加，不是覆盖） */
+  var imp=document.getElementById('imp'), fin=document.getElementById('fin');
+  var msg=document.getElementById('hmsg');
+  if(imp&&fin){
+    imp.addEventListener('click',function(){ fin.value=''; fin.click(); });
+    fin.addEventListener('change',function(){
+      var f=fin.files&&fin.files[0]; if(!f) return;
+      var fr=new FileReader();
+      fr.onload=function(){
+        var added=0, bad=false;
+        try{
+          var o=JSON.parse(String(fr.result));
+          var src=o&&o.hits?o.hits:o;
+          if(!src||typeof src!=='object') throw new Error('格式不对');
+          var h=read();
+          for(var k in src){
+            if(!Object.prototype.hasOwnProperty.call(src,k)) continue;
+            if(!/^T\d{2}$/.test(k)) continue;
+            var v=Number(src[k]);
+            if(!isFinite(v)||v<=0) continue;
+            h[k]=(h[k]||0)+Math.round(v); added+=Math.round(v);
+          }
+          write(h); bump();
+        }catch(err){ bad=true; }
+        if(msg) msg.textContent = bad ? '　·　这份文件读不出来（要本站导出的 json）' : '　·　已合并 '+added+' 次';
+      };
+      fr.readAsText(f);
+    });
+  }
+
+  /* 清零：两段式，不用 confirm（弹窗在自动化里会被静默拦掉） */
+  var clr=document.getElementById('clr'), armed=0, timer=null;
+  if(clr) clr.addEventListener('click',function(){
+    if(!armed){
+      armed=1; clr.className='arm'; clr.textContent='再点一次确认清零';
+      timer=setTimeout(function(){ armed=0; clr.className=''; clr.textContent='清零'; },3200);
+      return;
+    }
+    clearTimeout(timer); armed=0; clr.className=''; clr.textContent='清零';
+    write({}); bump();
+  });
+
+  /* ---------- 档案筛选 ---------- */
+  var flt=document.getElementById('flt'), grid=document.getElementById('agrid'), acnt=document.getElementById('acount');
+  var state={fit:'',list:''};
+  var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function apply(){
+    var cards=grid?[].slice.call(grid.querySelectorAll('.acard')):[];
+    /* FLIP 重排：先记下每张可见卡此刻的位置，改完 display 再量一次，差多少补多少。
+       原来是 display:none 硬切，卡片凭空换位，读者看不出是谁挪了；现在能看见它滑过去。 */
+    var before=[], i;
+    for(i=0;i<cards.length;i++){
+      var r0=cards[i].getBoundingClientRect();
+      before.push(r0.width?r0:null);
+    }
+    var vis=[], shown=0;
+    for(i=0;i<cards.length;i++){
+      var c=cards[i], ok=true;
+      if(state.fit&&c.getAttribute('data-fit')!==state.fit) ok=false;
+      if(state.list&&c.getAttribute('data-list')!==state.list) ok=false;
+      vis.push(ok);
+      if(!ok) c.style.display='none';
+      else if(c.style.display==='none') c.style.display='';
+      if(ok) shown++;
+    }
+    if(!REDUCE&&cards[0]&&cards[0].animate){
+      for(i=0;i<cards.length;i++){
+        if(!vis[i]) continue;
+        var el=cards[i], f=before[i];
+        if(!f){                                  /* 刚露出来的卡：从上方淡入 */
+          el.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],
+            {duration:220,easing:'cubic-bezier(.22,.61,.36,1)'});
+          continue;
+        }
+        var l=el.getBoundingClientRect(), dx=f.left-l.left, dy=f.top-l.top;
+        if(Math.abs(dx)>0.5||Math.abs(dy)>0.5){   /* 留下的卡：从旧位置滑到新位置 */
+          el.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],
+            {duration:260,easing:'cubic-bezier(.22,.61,.36,1)'});
+        }
+      }
+    }
+    if(acnt) acnt.textContent='显示 '+shown+' / '+cards.length+' 项'+(state.fit||state.list?'（已筛选）':'');
+  }
+  if(flt){
+    flt.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('button[data-g]'):null;
+      if(!b) return;
+      var g=b.getAttribute('data-g'), v=b.getAttribute('data-v');
+      state[g]=v;
+      var sibs=flt.querySelectorAll('button[data-g="'+g+'"]');
+      for(var i=0;i<sibs.length;i++) sibs[i].setAttribute('aria-pressed', sibs[i]===b?'true':'false');
+      apply();
+    });
+    apply();
+  }
+})();
+</script>
+<script src="assets/ui.js"></script>
+</body>
+</html>

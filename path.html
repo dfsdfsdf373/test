@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C2 · 单赛道路径图 —— 2027 全国大学生电子设计竞赛</title>
+<style>
+  :root{
+    --primary:#1E4FA8; --deep:#0E3F8C; --mid:#3D7BD9;
+    --pale:#E8EFF8; --pale2:#F0F5FC; --bg:#F7F9FC;
+    --red:#D9534F; --yellow:#FFC107;
+    --ink:#1A2230; --ink2:#4A5568; --ink3:#8B97A8; --line:#D6DCE5;
+  }
+  *{box-sizing:border-box}
+  /* 行悬停：与全站其余页同一处理——只提一档底，不动字色。本页是独立样式表，
+     色值取本页自己的 --pale2，不引共用层变量。 */
+  tbody tr{transition:background-color .12s ease;}
+  tbody tr:hover{background:var(--pale2);}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    font-size:15px; line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:1200px;margin:0 auto;padding:56px 40px 96px}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .kicker{font-size:12px;letter-spacing:.14em;color:var(--mid);font-weight:600;text-transform:uppercase}
+  h1{font-size:38px;line-height:1.28;margin:14px 0 10px;font-weight:600;letter-spacing:-.01em}
+  h1 small{display:block;font-size:17px;font-weight:500;color:var(--ink2);margin-top:12px;letter-spacing:0}
+  .meta{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:26px 0 0;display:flex;gap:28px;flex-wrap:wrap}
+  .meta b{color:var(--ink2);font-weight:600}
+
+  .claim{background:#fff;border:1px solid var(--line);border-left:4px solid var(--primary);padding:22px 26px;margin:34px 0 0;border-radius:2px}
+  .claim .lbl{font-size:11.5px;font-weight:600;letter-spacing:.1em;color:var(--primary);margin-bottom:8px}
+  .claim p{margin:0;font-size:18.5px;line-height:1.62;font-weight:600}
+  .claim p em{font-style:normal;color:var(--primary);border-bottom:2px solid rgba(30,79,168,.25)}
+
+  .synth{margin-top:28px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--primary);padding:24px 26px;border-radius:2px}
+  .synth-h{font-size:11.5px;font-weight:600;letter-spacing:.1em;color:var(--primary);margin-bottom:20px}
+  .s-item{display:flex;gap:14px;padding-bottom:17px;margin-bottom:17px;border-bottom:1px dashed var(--line)}
+  .s-item:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
+  .s-n{flex:none;width:26px;height:26px;background:var(--pale);color:var(--primary);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;border-radius:2px}
+  .s-c{flex:1;min-width:0}
+  .s-t{font-size:15.5px;font-weight:600;margin-bottom:6px;line-height:1.5}
+  .s-d{font-size:14px;color:var(--ink2);line-height:1.78}
+  .s-d b{color:var(--ink);font-weight:600}
+  .synth-concl{margin-top:22px;padding:16px 18px;background:var(--pale2);border-left:3px solid var(--primary);font-size:15px;line-height:1.72;font-weight:600}
+  .synth-caveat{margin-top:14px;font-size:12.5px;color:var(--ink3);line-height:1.7}
+
+  section{margin-top:64px}
+  .sec-h{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:24px}
+  .sec-n{font-size:12px;font-weight:600;color:#fff;background:var(--primary);padding:3px 9px;letter-spacing:.06em;border-radius:2px;flex:none;transform:translateY(-2px)}
+  .sec-h h2{font-size:23px;margin:0;font-weight:600;letter-spacing:-.01em}
+  .sec-h .note{margin-left:auto;font-size:12.5px;color:var(--ink3);font-weight:400}
+
+  .lead{font-size:15.5px;color:var(--ink2);margin:0 0 22px;max-width:900px}
+  .lead b{color:var(--ink)}
+
+  .card{background:#fff;border:1px solid var(--line);padding:24px 26px;border-radius:2px}
+  .cap{font-size:12px;color:var(--ink3);margin-top:14px;line-height:1.6}
+
+  /* 流程带 */
+  .flow-group{margin-bottom:18px}
+  .flow-group:last-child{margin-bottom:0}
+  .flow-gl{font-size:11.5px;font-weight:600;letter-spacing:.05em;color:var(--ink2);margin:0 0 8px;padding-left:9px;border-left:3px solid var(--primary);line-height:1.2}
+  .flow{display:flex;align-items:stretch;padding:0}
+  .fl-item{flex:1 1 0;min-width:0}
+  .fl-box{background:#fff;border:1px solid var(--line);border-radius:2px;padding:11px 10px 10px;height:100%;display:flex;flex-direction:column;gap:3px}
+  .fl-tag{font-size:10px;letter-spacing:.08em;font-weight:600;opacity:.85}
+  .fl-t{font-size:13px;font-weight:600;line-height:1.35}
+  .fl-d{font-size:11px;color:var(--ink3);line-height:1.4}
+  .fl-w{font-size:10.5px;color:var(--ink3);margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+  .fl-arrow{flex:none;width:18px;display:flex;align-items:center;justify-content:center;position:relative}
+  .fl-arrow::before{content:"";display:block;width:18px;height:1px;background:var(--line)}
+  .fl-arrow::after{content:"";position:absolute;right:3px;width:5px;height:5px;border-top:1px solid var(--line);border-right:1px solid var(--line);transform:rotate(45deg)}
+
+  /* 漏斗 */
+  .fn-row{display:flex;align-items:center;gap:18px;margin-bottom:12px}
+  .fn-lab{width:230px;flex:none;font-size:12.5px;color:var(--ink2);text-align:right;line-height:1.45}
+  .fn-lab b{font-size:17px;color:var(--ink);font-weight:600;letter-spacing:-.01em}
+  .fn-lab span{font-size:11px;color:var(--ink3)}
+  .fn-track{flex:1;min-width:0;height:26px;background:#EDF1F6;border-radius:1px;display:flex;align-items:center;position:relative}
+  .fn-bar{height:26px;border-radius:1px;flex:none}
+  .fn-val{position:absolute;right:9px;font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.02em}
+  .fn-note{font-size:12.5px;color:var(--ink3);margin:18px 0 0;padding-left:248px}
+
+  /* 终点 */
+  .ep-head{display:flex;flex-direction:column;gap:6px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .ep-badge{background:var(--deep);color:#fff;font-size:11px;font-weight:600;padding:2px 7px;border-radius:2px;letter-spacing:.05em}
+  .ep-sub{font-size:12px;color:var(--ink3)}
+  .ep-note{font-size:13.5px;color:var(--ink2);margin:14px 0 18px}
+  .ep-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .ep-card{background:#fff;border:1px solid var(--line);border-left:3px solid var(--ink3);padding:14px 15px 16px;position:relative}
+  .ep-uni{font-size:13.5px;font-weight:600;margin-bottom:3px}
+  .ep-type{font-size:11px;font-weight:600;letter-spacing:.05em;margin-bottom:7px}
+  .ep-txt{font-size:12px;color:var(--ink2);line-height:1.55}
+  .ep-src{position:absolute;right:12px;bottom:10px;font-size:10.5px;color:var(--ink3)}
+  .ep-sum{border-left-color:var(--ink3);background:var(--pale2)}
+  .ep-sum .ep-txt{font-size:11.5px;line-height:1.6}
+  .ep-sum .ep-txt b{color:var(--ink)}
+
+  /* 决策点 */
+  .dp{background:#fff;border:1px solid var(--line);padding:20px 22px;margin-bottom:14px}
+  .dp-h{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-bottom:9px}
+  .dp-id{background:var(--primary);color:#fff;font-size:11px;font-weight:600;padding:2px 8px;letter-spacing:.05em;border-radius:2px}
+  .dp-h h3{font-size:17px;margin:0;font-weight:600}
+  .dp-win{margin-left:auto;font-size:11.5px;color:var(--ink3);background:var(--pale2);padding:3px 9px;border-radius:2px}
+  .dp-why{margin:0 0 13px;font-size:14px;color:var(--ink2)}
+  .dp-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .dp-two>div{background:var(--pale2);padding:11px 13px;font-size:13px;color:var(--ink2);line-height:1.55}
+  .dp-k{display:block;font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--primary);margin-bottom:4px}
+  .dp-two>div:last-child .dp-k{color:var(--red)}
+  .dp-ev{font-size:11.5px;color:var(--ink3);margin-top:11px;padding-top:9px;border-top:1px dashed var(--line)}
+  .dp-ev span{font-weight:600;color:var(--ink2);margin-right:8px}
+
+  /* 表格 */
+  table.tl{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+  table.tl th{text-align:left;font-size:11px;letter-spacing:.08em;color:var(--ink3);font-weight:600;padding:9px 10px;border-bottom:2px solid var(--ink);white-space:nowrap}
+  table.tl td{padding:10px;border-bottom:1px solid #EDF1F6;vertical-align:top}
+  table.tl tr:hover td{background:var(--pale2)}
+  .td-date{white-space:nowrap;font-weight:600;font-size:12.5px;color:var(--ink)}
+  .td-school{white-space:nowrap;font-weight:600;color:var(--ink2)}
+  .td-title{font-weight:600;margin-bottom:2px}
+  .td-detail{font-size:11.5px;color:var(--ink3);line-height:1.5}
+  .td-basis,.td-src{white-space:nowrap;font-size:11.5px}
+  .ok{color:#5B8C5A;font-weight:600}
+  .est{color:var(--red);font-weight:600}
+  .pill{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:2px;white-space:nowrap}
+
+  /* 锚点 */
+  .an{background:#fff;border:1px solid var(--line);border-left:3px dashed var(--yellow);padding:16px 18px;margin-bottom:12px}
+  .an-q{font-size:14.5px;font-weight:600;display:flex;gap:9px;align-items:flex-start}
+  .an-id{background:var(--yellow);color:#5A4500;font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:2px;flex:none;margin-top:3px}
+  .an-src{background:#E8F0FB;color:var(--primary);font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:2px;flex:none;margin-top:3px;white-space:nowrap}
+  .an-src i{font-style:normal;font-weight:400;opacity:.72}
+  .an-conf{margin-top:8px;padding:6px 10px;background:#F1F8F4;border-left:2px solid var(--ok);font-size:11.5px;line-height:1.65;color:var(--ink2)}
+  .an-conf b{color:var(--ok);font-weight:600;margin-right:4px}
+  .an-why{font-size:12px;color:var(--ink3);margin:7px 0 12px;padding-left:29px}
+  .an-line{border-bottom:1px dashed var(--line);height:26px;position:relative}
+  .an-line span{position:absolute;left:0;top:0;font-size:11px;color:var(--ink3)}
+  .an-filled{border-left-style:solid;border-left-color:var(--primary)}
+  .an-ans{font-size:13.5px;color:var(--ink);line-height:1.8;padding-left:29px;margin-top:2px}
+
+  /* 来源 */
+  ol.src{font-size:12.5px;color:var(--ink2);padding-left:0;list-style:none;columns:2;column-gap:32px}
+  ol.src li{break-inside:avoid;margin-bottom:7px;padding-left:34px;position:relative;line-height:1.5}
+  .sn{position:absolute;left:0;color:var(--ink3);font-size:11px;font-weight:600}
+
+  .foot{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink3);line-height:1.7}
+
+  @media print{
+    body{background:#fff;font-size:12px}
+    .page{padding:0;max-width:none}
+    section{margin-top:32px;page-break-inside:avoid}
+    .flow{overflow:visible}
+    a{color:var(--ink)}
+  }
+  @media (max-width:900px){
+    .ep-grid{grid-template-columns:repeat(2,1fr)}
+    .dp-two{grid-template-columns:1fr}
+    ol.src{columns:1}
+    .fn-lab{width:140px}
+    .fn-note{padding-left:0}
+  }
+
+  /* 工具条与站内其余页面同一套：一个胶囊、滚过一屏才出现。
+     这一页不套站点 CSS，所以这段要单独写一份——改了全站的就得回来改这里。 */
+  .fbar{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:stretch;
+    background:rgba(255,255,255,.97);border:1px solid #D6DCE5;border-radius:999px;padding:3px;
+    box-shadow:0 2px 6px rgba(16,24,40,.06),0 12px 28px -14px rgba(16,24,40,.28);
+    opacity:0;transform:translateY(10px);pointer-events:none;
+    transition:opacity 210ms cubic-bezier(.22,.61,.36,1),transform 210ms cubic-bezier(.22,.61,.36,1);}
+  .fbar.on{opacity:1;transform:none;pointer-events:auto;}
+  .fbar button{font-family:inherit;font-size:13px;line-height:1;color:#3B4658;background:none;
+    border:0;border-radius:999px;padding:8px 12px;cursor:pointer;white-space:nowrap;}
+  .fbar button+button{position:relative;}
+  .fbar button+button::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:1px;background:#D6DCE5;}
+  .fbar button:hover{background:#F2F4F8;color:#14161a;}
+  @media (max-width:760px){.fbar [data-act="print"]{display:none;}}
+  .hl{background:#E8EFF8!important;box-shadow:inset 0 0 0 2px #1E4FA8!important;}
+  @media print{
+    @page{margin:14mm 12mm;}
+    body{background:#fff;}
+    .page{padding:0;max-width:none;}
+    .fbar,.nav,.crumb{display:none!important;}
+    .sec{break-inside:avoid;}
+  }
+
+  /* 顶部导航改成吃共享 nav()：NAV_ITEMS 一处定义，不再手写这一串（B2）。
+     这一页不套站点 CSS，所以 .nav/.crumb 的样式在这里单独写一份，配色沿用本页。 */
+  .nav{display:flex;flex-wrap:wrap;align-items:center;gap:11px;font-size:12.5px;color:#8B97A8;
+    margin:0 0 8px;padding-bottom:12px;border-bottom:1px solid #D6DCE5;}
+  .nav a{color:#4a4a4a;text-decoration:none;}
+  .nav a:hover{color:#000;text-decoration:none;}
+  .nav .sp{color:#D6DCE5;}
+  .nav span[aria-current]{color:#14161a;font-weight:600;}
+  .nav .where{color:#8B97A8;}
+  .nav .secnow{display:none;}
+  .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:11.5px;color:#8B97A8;margin:0 0 18px;}
+  .crumb a{color:#4a4a4a;text-decoration:none;}
+  .crumb a:hover{color:#000;}
+  .crumb .crumb-sep{color:#D6DCE5;}
+  .crumb .crumb-cur{color:#14161a;}
+  /* 正文链接与全站同一套：不涂底、静态不划线，只靠字色偏冷 + 悬停细线 */
+  a{color:#26364a;text-decoration:none;padding:2px 0;}
+  a:hover{color:#000;text-decoration:underline;text-decoration-color:rgba(38,54,74,.45);
+    text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-skip-ink:auto;}
+  a:visited{color:#77808c;}
+  .nav a,.crumb a,.fbar a{background:none;padding:0;color:inherit;}
+  .nav a:hover,.crumb a:hover{color:#000;text-decoration:none;}
+</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzFFNEZBOCIvPjxyZWN0IHg9IjciIHk9IjE4IiB3aWR0aD0iNSIgaGVpZ2h0PSI3IiByeD0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iMTMuNSIgeT0iMTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEyIiByeD0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc4Ii8+PHJlY3QgeD0iMjAiIHk9IjciIHdpZHRoPSI1IiBoZWlnaHQ9IjE4IiByeD0iMSIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==">
+<meta name="theme-color" content="#1E4FA8">
+<meta name="color-scheme" content="light">
+<meta name="description" content="17 个时间节点、三道闸门、学校之间最多相差 8.4 个月的报名窗口，逐节点标出原文与外推。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="竞赛认定口径对照">
+<meta property="og:title" content="C2 · 单赛道路径图 —— 2027 全国大学生电子设计竞赛">
+<meta property="og:description" content="17 个时间节点、三道闸门、学校之间最多相差 8.4 个月的报名窗口，逐节点标出原文与外推。">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"C2 · 单赛道路径图 —— 2027 全国大学生电子设计竞赛","description":"17 个时间节点、三道闸门、学校之间最多相差 8.4 个月的报名窗口，逐节点标出原文与外推。","about":{"@type":"Dataset","name":"高校竞赛认定口径对照数据集","description":"多所高校将同一批竞赛认定为不同档位的口径对照，覆盖原始认定文件的逐条抽取与相对位置映射。","variableMeasured":["认定档位","专业对口度","最高档占比","通道记录"]}}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="page"><nav class="nav"><a href="index.html">首页</a><span class="sp">/</span><a href="explore.html">全部学校</a><span class="sp">/</span><a href="c/index.html">赛事索引</a><span class="sp">/</span><a href="compare.html">跨校对比</a><span class="sp">/</span><a href="decide.html">决策工作表</a><span class="sp">/</span><a href="method.html">方法</a><span class="sp">/</span><a href="quality.html">数据质量</a><span class="sp">/</span><a href="map.html">站点地图</a></nav><nav class="subnav" aria-label="证据与细节"><a href="list84.html">84 名单</a><span class="sp">·</span><a href="naming.html">命名法</a><span class="sp">·</span><a href="labels.html">标签对照</a><span class="sp">·</span><a href="pair.html">两校对照</a><span class="sp">·</span><a href="schedule.html">赛程节奏</a><span class="sp">·</span><span aria-current="page">单赛道</span><span class="sp">·</span><a href="about.html">关于</a><span class="secnow" id="secnow"></span></nav>
+<main id="main">
+
+  <div class="kicker">C2 · 单赛道路径图</div>
+  <h1>2027 全国大学生电子设计竞赛：从校内招新到推免落位的完整路径
+    <small>一条赛道走完，看清「什么时候决定、谁来筛你、奖状最后落在哪一档」</small>
+  </h1>
+  <div class="meta">
+    <div><b>数据截止</b> 2026-10-21</div>
+    <div><b>节点</b> 17 个，12 个来自原文、5 个按 2025 年外推</div>
+    <div><b>证据</b> 17 份独立来源（去重后，见文末）</div>
+    <div><b>前置</b> B2 口径归一化 · B3 七维评级</div>
+  </div>
+
+  <div class="claim">
+    <div class="lbl">这张图想说的第一件事</div>
+    <p>「报名 2027 年电赛」在学校层面指的不是同一件事。已给出明确截止日的两所学校相差 <em>8 个多月</em>；另有三所学校<em>根本不设截止日</em>。等到「想参加了」再去查，多数人的窗口已经关上。</p>
+  </div>
+
+  <section>
+    <div class="sec-h"><span class="sec-n">01</span><h2>时间窗口的分歧</h2><span class="note">5 校 + 本校 + 全国，横轴为距开赛月数</span></div>
+    <p class="lead">这个项目原本的出发点是「各校认定口径不统一」。走完一条赛道的全流程后发现，<b>不统一的不只是档位，还有时间</b>。同一个词在不同学校指向不同的行政动作，截止时间从提前 18.7 个月一路压到提前 2 个月。</p>
+    <div class="card"><svg viewBox="0 0 1120 452" width="100%" role="img" aria-label="六所学校（含使用者本校）与全国报名截止时间对照">
+  <text x="0" y="20" font-size="13" font-weight="700" fill="#1A2230">同一句「报名 2027 年电赛」：从提前 18.7 个月，到提前 2.0 个月</text>
+  <text x="0" y="38" font-size="11.5" fill="#8B97A8">横轴为「距离 2027-07-30 开赛还剩多少个月」，越靠左越早。浅色条为按 2025 年外推或未给具体日。</text>
+  <line x1="1060" y1="66" x2="1060" y2="422" stroke="#D6DCE5" stroke-width="1" stroke-dasharray="0"/><text x="1060" y="56" text-anchor="middle" font-size="11" fill="#8B97A8">开赛</text><line x1="974" y1="66" x2="974" y2="422" stroke="#D6DCE5" stroke-width="1" stroke-dasharray="2 4"/><text x="974" y="56" text-anchor="middle" font-size="11" fill="#8B97A8">提前 2 月</text><line x1="888" y1="66" x2="888" y2="422" stroke="#D6DCE5" stroke-width="1" stroke-dasharray="2 4"/><text x="888" y="56" text-anchor="middle" font-size="11" fill="#8B97A8">提前 4 月</text><line x1="802" y1="66" x2="802" y2="422" stroke="#D6DCE5" stroke-width="1" stroke-dasharray="2 4"/><text x="802" y="56" text-anchor="middle" font-size="11" fill="#8B97A8">提前 6 月</text><line x1="716" y1="66" x2="716" y2="422" stroke="#D6DCE5" stroke-width="1" stroke-dasharray="2 4"/><text x="716" y="56" text-anchor="middle" font-size="11" fill="#8B97A8">提前 8 月</text><line x1="630" y1="66" x2="630" y2="422" stroke="#D6DCE5" stroke-width="1" stroke-dasharray="2 4"/><text x="630" y="56" text-anchor="middle" font-size="11" fill="#8B97A8">提前 10 月</text><line x1="544" y1="66" x2="544" y2="422" stroke="#D6DCE5" stroke-width="1" stroke-dasharray="2 4"/><text x="544" y="56" text-anchor="middle" font-size="11" fill="#8B97A8">提前 12 月</text><line x1="458" y1="66" x2="458" y2="422" stroke="#D6DCE5" stroke-width="1" stroke-dasharray="2 4"/><text x="458" y="56" text-anchor="middle" font-size="11" fill="#8B97A8">提前 14 月</text><line x1="372" y1="66" x2="372" y2="422" stroke="#D6DCE5" stroke-width="1" stroke-dasharray="2 4"/><text x="372" y="56" text-anchor="middle" font-size="11" fill="#8B97A8">提前 16 月</text><line x1="286" y1="66" x2="286" y2="422" stroke="#D6DCE5" stroke-width="1" stroke-dasharray="2 4"/><text x="286" y="56" text-anchor="middle" font-size="11" fill="#8B97A8">提前 18 月</text><line x1="200" y1="66" x2="200" y2="422" stroke="#D6DCE5" stroke-width="1" stroke-dasharray="2 4"/><text x="200" y="56" text-anchor="middle" font-size="11" fill="#8B97A8">提前 20 月</text><text x="184" y="82" text-anchor="end" font-size="14" font-weight="600" fill="#1A2230">武汉大学</text><text x="184" y="99" text-anchor="end" font-size="11" fill="#8B97A8">第一批培训报名</text><rect x="255.90000000000003" y="75" width="804.0999999999999" height="18" fill="#3D7BD9" fill-opacity="0.3"/><line x1="255.90000000000003" y1="75" x2="255.90000000000003" y2="93" stroke="#3D7BD9" stroke-width="2.5"/><circle cx="255.90000000000003" cy="84" r="5.5" fill="#3D7BD9"/><text x="245.90000000000003" y="88.5" text-anchor="end" font-size="12" font-weight="600" fill="#3D7BD9">2026-01-06</text><text x="1068" y="88" font-size="11" fill="#8B97A8">18.7 月</text><text x="184" y="132" text-anchor="end" font-size="14" font-weight="600" fill="#1E4FA8">本校（使用者）</text><text x="184" y="149" text-anchor="end" font-size="11" fill="#8B97A8">各类竞赛集中选拔</text><rect x="673" y="125" width="387" height="18" fill="#1E4FA8" fill-opacity="0.09"/><rect x="587" y="125" width="86" height="18" fill="#1E4FA8" fill-opacity="0.24" stroke="#1E4FA8" stroke-width="1"/><line x1="587" y1="125" x2="587" y2="143" stroke="#1E4FA8" stroke-width="2.5"/><line x1="673" y1="125" x2="673" y2="143" stroke="#1E4FA8" stroke-width="1.5" stroke-dasharray="3 3"/><text x="577" y="138.5" text-anchor="end" font-size="12" font-weight="600" fill="#1E4FA8">每年 9—10 月</text><text x="1068" y="138" font-size="11" font-weight="600" fill="#1E4FA8">11—9 月</text><text x="184" y="182" text-anchor="end" font-size="14" font-weight="600" fill="#1A2230">哈尔滨工业大学</text><text x="184" y="199" text-anchor="end" font-size="11" fill="#8B97A8">基地招新预报名</text><rect x="617.0999999999999" y="175" width="442.9000000000001" height="18" fill="#3D7BD9" fill-opacity="0.3"/><line x1="617.0999999999999" y1="175" x2="617.0999999999999" y2="193" stroke="#3D7BD9" stroke-width="2.5"/><circle cx="617.0999999999999" cy="184" r="5.5" fill="#3D7BD9"/><text x="607.0999999999999" y="188.5" text-anchor="end" font-size="12" font-weight="600" fill="#3D7BD9">2026-09-20</text><text x="1068" y="188" font-size="11" fill="#8B97A8">10.3 月</text><text x="184" y="232" text-anchor="end" font-size="14" font-weight="600" fill="#1A2230">东北石油大学</text><text x="184" y="249" text-anchor="end" font-size="11" fill="#8B97A8">校内选拔赛</text><rect x="763.3000000000001" y="225" width="296.69999999999993" height="18" fill="#3D7BD9" fill-opacity="0.2"/><line x1="763.3000000000001" y1="225" x2="763.3000000000001" y2="243" stroke="#3D7BD9" stroke-width="2.5"/><circle cx="763.3000000000001" cy="234" r="5.5" fill="#3D7BD9"/><text x="753.3000000000001" y="238.5" text-anchor="end" font-size="12" font-weight="600" fill="#3D7BD9">2026 年内（未给日）</text><text x="1068" y="238" font-size="11" fill="#8B97A8">6.9 月</text><text x="184" y="282" text-anchor="end" font-size="14" font-weight="600" fill="#1A2230">湖南工学院</text><text x="184" y="299" text-anchor="end" font-size="11" fill="#8B97A8">校内选拔赛</text><rect x="763.3000000000001" y="275" width="296.69999999999993" height="18" fill="#3D7BD9" fill-opacity="0.2"/><line x1="763.3000000000001" y1="275" x2="763.3000000000001" y2="293" stroke="#3D7BD9" stroke-width="2.5"/><circle cx="763.3000000000001" cy="284" r="5.5" fill="#3D7BD9"/><text x="753.3000000000001" y="288.5" text-anchor="end" font-size="12" font-weight="600" fill="#3D7BD9">2026 年内（未给日）</text><text x="1068" y="288" font-size="11" fill="#8B97A8">6.9 月</text><text x="184" y="332" text-anchor="end" font-size="14" font-weight="600" fill="#1A2230">全国报名截止</text><text x="184" y="349" text-anchor="end" font-size="11" fill="#8B97A8">学校统一报赛区</text><rect x="974" y="325" width="86" height="18" fill="#0E3F8C" fill-opacity="0.2"/><line x1="974" y1="325" x2="974" y2="343" stroke="#0E3F8C" stroke-width="2.5"/><circle cx="974" cy="334" r="5.5" fill="#0E3F8C"/><text x="964" y="338.5" text-anchor="end" font-size="12" font-weight="600" fill="#0E3F8C">2027-05-31（按 2025 外推）</text><text x="1068" y="338" font-size="11" fill="#8B97A8">2.0 月</text><text x="184" y="382" text-anchor="end" font-size="14" font-weight="600" fill="#1A2230">西安交通大学</text><text x="184" y="399" text-anchor="end" font-size="11" fill="#8B97A8">学院培训 + 组队</text><line x1="200" y1="384" x2="1060" y2="384" stroke="#D6DCE5" stroke-width="1.5" stroke-dasharray="5 5"/><text x="210" y="377" font-size="11.5" fill="#8B97A8">无公开截止日 —— 原文写「即日起至赛前」</text>
+  <line x1="1060" y1="62" x2="1060" y2="418" stroke="#D9534F" stroke-width="2"/>
+  <text x="1060" y="436" text-anchor="end" font-size="11" font-weight="600" fill="#D9534F">2027-07-30 开赛</text>
+</svg>
+      <p class="cap">注：东北石油大学、湖南工学院的通知只写「2026 年内」举办校内选拔赛，未给统一日期，图中按 2026-12-31 作为最晚可能取值，故条形位置仅示意。西安交通大学原文为「即日起至赛前，学院组织培训，组队备战」，无截止日。<b>本校条按 2026 年 9—10 月定位</b>，即对应 2027-07-30 国赛的那一次；因系每年惯例，同一窗口每年复现，但与目标届次匹配的只有一次。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="sec-n">02</span><h2>全路径：十个环节，三道闸门</h2><span class="note">含一段无公开节点的「沉默期」</span></div>
+    <p class="lead">这条路径的真正约束在于<b>三道筛选闸门全在学校手里</b>，并非题目难度：校内选拔、进队组队、学校统一报名。个人无法直接向赛区报名，也不能跨校组队。中间那段「沉默期」尤其值得注意——你已被选中，但下一次官方通知要等半年多，没有任何外部节点约束你练或不练。</p>
+    <div class="card"><div class="flow-group"><div class="flow-gl">A · 进入赛道 —— 三道闸门都在学校手里</div><div class="flow"><div class="fl-item">
+      <div class="fl-box" style="background:#FFFFFF;border-color:#D6DCE5;color:#1A2230">
+        <span class="fl-tag" style="color:#8B97A8">筹备</span>
+        <span class="fl-t">校内宣传 / 招新</span>
+        <span class="fl-d">2026 年 1—9 月</span>
+        <span class="fl-w">学校</span>
+      </div>
+    </div><div class="fl-arrow"></div><div class="fl-item">
+      <div class="fl-box" style="background:#FFFFFF;border-color:#D6DCE5;color:#1A2230">
+        <span class="fl-tag" style="color:#8B97A8">筹备</span>
+        <span class="fl-t">培训 + 校内选拔</span>
+        <span class="fl-d">2026 年上半年</span>
+        <span class="fl-w">学校</span>
+      </div>
+    </div><div class="fl-arrow"></div><div class="fl-item">
+      <div class="fl-box" style="background:#F0F5FC;border-color:#3D7BD9;color:#0E3F8C">
+        <span class="fl-tag" style="color:#8B97A8">筛选</span>
+        <span class="fl-t">进集训队 / 组队</span>
+        <span class="fl-d">3 人一队</span>
+        <span class="fl-w">学校</span>
+      </div>
+    </div><div class="fl-arrow"></div><div class="fl-item">
+      <div class="fl-box" style="background:#FBF7EC;border-color:#E6D9B0;color:#8A6D1F">
+        <span class="fl-tag" style="color:#8B97A8">空白</span>
+        <span class="fl-t">沉默期</span>
+        <span class="fl-d">约 7 个月，无公开节点</span>
+        <span class="fl-w">—</span>
+      </div>
+    </div><div class="fl-arrow"></div><div class="fl-item">
+      <div class="fl-box" style="background:#F0F5FC;border-color:#3D7BD9;color:#0E3F8C">
+        <span class="fl-tag" style="color:#8B97A8">筛选</span>
+        <span class="fl-t">学校统一报名</span>
+        <span class="fl-d">2027-05 前后</span>
+        <span class="fl-w">学校 → 赛区</span>
+      </div>
+    </div></div></div><div class="flow-group"><div class="flow-gl">B · 比赛与评奖 —— 一关不过就止步</div><div class="flow"><div class="fl-item">
+      <div class="fl-box" style="background:#E8EFF8;border-color:#1E4FA8;color:#0E3F8C">
+        <span class="fl-tag" style="color:#8B97A8">硬约束</span>
+        <span class="fl-t">开赛 · 4 天 3 夜</span>
+        <span class="fl-d">2027-07 下旬</span>
+        <span class="fl-w">赛区</span>
+      </div>
+    </div><div class="fl-arrow"></div><div class="fl-item">
+      <div class="fl-box" style="background:#E8EFF8;border-color:#1E4FA8;color:#0E3F8C">
+        <span class="fl-tag" style="color:#8B97A8">硬约束</span>
+        <span class="fl-t">现场测评 + 报告</span>
+        <span class="fl-d">赛后 1—2 天</span>
+        <span class="fl-w">赛区</span>
+      </div>
+    </div><div class="fl-arrow"></div><div class="fl-item">
+      <div class="fl-box" style="background:#F0F5FC;border-color:#3D7BD9;color:#0E3F8C">
+        <span class="fl-tag" style="color:#8B97A8">筛选</span>
+        <span class="fl-t">省一 / 省二 / 省三</span>
+        <span class="fl-d">省级评奖</span>
+        <span class="fl-w">赛区</span>
+      </div>
+    </div><div class="fl-arrow"></div><div class="fl-item">
+      <div class="fl-box" style="background:#E8EFF8;border-color:#1E4FA8;color:#0E3F8C">
+        <span class="fl-tag" style="color:#8B97A8">硬约束</span>
+        <span class="fl-t">省一 → 综合测评</span>
+        <span class="fl-d">仅省一可入</span>
+        <span class="fl-w">全国</span>
+      </div>
+    </div><div class="fl-arrow"></div><div class="fl-item">
+      <div class="fl-box" style="background:#0E3F8C;border-color:#0E3F8C;color:#FFFFFF">
+        <span class="fl-tag" style="color:#BFD3F0">终点</span>
+        <span class="fl-t">国一 / 国二</span>
+        <span class="fl-d">2025 年全国 1554 项</span>
+        <span class="fl-w">全国</span>
+      </div>
+    </div></div></div>
+      <p class="cap">流程依据：上海赛区转发通知明示「竞赛不接受个别报名，不接受跨校组队（即参赛队三名成员必须同属于一所学校）」；西安交通大学电气学院 2027 招募通知描述「省赛 → 省一 → 综合测评 → 国一/国二」的晋级链。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="sec-n">03</span><h2>这道闸门后面的概率</h2><span class="note">2025 年全国实数</span></div>
+    <p class="lead">路径图的用途是让人在投入之前知道自己买的是什么。<b>93.12% 的参赛队拿不到国奖</b>，但这不等于「劝退」——省奖与江苏省赛经历本身在部分学校另有计分口径，只是公开数据里这一层不透明。</p>
+    <div class="card"><div class="fn-wrap">
+  <div class="fn-row">
+    <div class="fn-lab"><b>22,586</b> 支队伍<br><span>学校统一报名（2025 年全国）</span></div>
+    <div class="fn-track"><div class="fn-bar" style="width:100%;background:#3D7BD9"></div></div>
+  </div>
+  <div class="fn-row">
+    <div class="fn-lab"><b>1,554</b> 项<br><span>获国奖合计（6.88%）</span></div>
+    <div class="fn-track"><div class="fn-bar" style="width:6.880368369786593%;background:#0E3F8C"></div><span class="fn-val">6.88%</span></div>
+  </div>
+  <div class="fn-row">
+    <div class="fn-lab"><b>404</b> 项<br><span>全国一等奖（1.79%）</span></div>
+    <div class="fn-track"><div class="fn-bar" style="width:1.7887186752855753%;background:#1E4FA8"></div><span class="fn-val">1.79%</span></div>
+  </div>
+  <p class="fn-note">条形按真实比例绘制，未做视觉放大——国奖这一层在图上就是这么短。按 2025 年实数：国奖率 6.88%，即 <b>93.12% 的参赛队拿不到国奖</b>。这一层不区分「进了集训队但止步省赛」与「根本没进队」——公开数据也不区分。</p>
+</div></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="sec-n">04</span><h2>三个决策点</h2><span class="note">路径图的价值在于「在哪一步做决定」</span></div>
+    <article class="dp">
+    <div class="dp-h"><span class="dp-id">D1</span><h3>要不要进这条赛道</h3><span class="dp-win">入学后第 2 学期之前</span></div>
+    <p class="dp-why">报名截止在赛前一年半就已出现（武大 2026-01-06 截止，比赛在 2027-07）。若等到「想参加了」再查，多数学校窗口已关。</p>
+    <div class="dp-two">
+      <div><span class="dp-k">平台给什么</span>该校本年度的真实截止日 + 该项目在推免目录中的落位（L1）+ 该校是否有特殊通道</div>
+      <div><span class="dp-k">你必须自己判断</span>你的时间预算能否支撑 10—18 个月的持续投入</div>
+    </div>
+    <div class="dp-ev"><span>依据</span>武大第一批报名 2026-01-06 截止，对应 2027-07 的比赛</div>
+  </article><article class="dp">
+    <div class="dp-h"><span class="dp-id">D2</span><h3>进哪个方向组</h3><span class="dp-win">校内培训开始前后</span></div>
+    <p class="dp-why">分组决定你未来 10 个月练什么、赛时选哪道题。分组依据不是兴趣，而是「你已有的课程基础 + 该组往年获奖密度」。</p>
+    <div class="dp-two">
+      <div><span class="dp-k">平台给什么</span>各校公开的分组方式（西交：电源 / 测试 / 控制）与各组涉及的知识模块</div>
+      <div><span class="dp-k">你必须自己判断</span>你的模电、数电、单片机实际掌握程度，以及能否找到互补的 2 名队友</div>
+    </div>
+    <div class="dp-ev"><span>依据</span>西交电气学院指导组分为电源组（电力电子）、测试组（测试测量）、控制组（小车）</div>
+  </article><article class="dp">
+    <div class="dp-h"><span class="dp-id">D3</span><h3>没进队或没拿奖之后怎么办</h3><span class="dp-win">校内选拔结果公布后</span></div>
+    <p class="dp-why">路径图必须包含否决分支：单赛道投入的机会成本是「同期不能打另一条赛道」，而不是「什么都没做」。</p>
+    <div class="dp-two">
+      <div><span class="dp-k">平台给什么</span>同期可替代的 L1/L2 赛道清单 + 各自的下一个报名窗口</div>
+      <div><span class="dp-k">你必须自己判断</span>是否接受「换一条赛道」而不是「这一年空过」</div>
+    </div>
+    <div class="dp-ev"><span>依据</span>电赛两年一届，错过一届需再等两年；同期 L1 还有数模、智能车、集创赛等</div>
+  </article>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="sec-n">05</span><h2>终点：同一张奖状，四种落位</h2><span class="note">T05 归一化档位 L1</span></div>
+    <p class="lead">这是 B2 结论在单条赛道上的具体样子：电赛在 3 所学校被列入最高档，在西电是「直接给推免资格」而非加分，在桂电与华科走单列提权通道，在中北大学虽列入「五大赛」却<b>没有给出档位</b>。</p>
+    <div class="card"><div class="ep">
+    <div class="ep-head">
+      <div><span class="ep-badge">T05</span> 归一化档位 <b>L1</b> · 置信度高</div>
+      <div class="ep-sub">依据：多数学科（≥50%）学校将其列入最高档：3/3　证据校 7 所　　分布：最高档 3 / 资格型 1 / 单列提权 2 / 未给档 1</div>
+    </div>
+    <p class="ep-note">同一张奖状，在 7 所学校的算法里落在 4 种不同位置——这是「认定口径不统一」在终点处的体现。</p>
+    <div class="ep-grid">
+      <div class="ep-card" style="border-left-color:#D9534F">
+        <div class="ep-uni">西安电子科技大学</div>
+        <div class="ep-type" style="color:#D9534F">资格型</div>
+        <div class="ep-txt">国一、国二直接给推免资格，不按档计分</div>
+        <a class="ep-src" href="https://jwc.xidian.edu.cn/info/1012/23263.htm" target="_blank" rel="noopener">原文</a>
+      </div><div class="ep-card" style="border-left-color:#FFC107">
+        <div class="ep-uni">桂林电子科技大学</div>
+        <div class="ep-type" style="color:#FFC107">单列/提权</div>
+        <div class="ep-txt">该赛所有获奖学生均按排名第一计算（其他赛仅认前五并加权）</div>
+        <a class="ep-src" href="https://www.guet.edu.cn/_upload/article/files/f8/3f/f3969d214f38ab061cb2452d7ce4/1b5ccef0-0255-493b-b083-423d69d922d7.pdf" target="_blank" rel="noopener">原文</a>
+      </div><div class="ep-card" style="border-left-color:#FFC107">
+        <div class="ep-uni">华中科技大学</div>
+        <div class="ep-type" style="color:#FFC107">单列/提权</div>
+        <div class="ep-txt">竞赛最高奖获得者指标单列，可不参与排名直接获得推免名额</div>
+        <a class="ep-src" href="https://ugs.hust.edu.cn/info/1095/1042.htm" target="_blank" rel="noopener">原文</a>
+      </div><div class="ep-card" style="border-left-color:#1E4FA8">
+        <div class="ep-uni">电子科技大学</div>
+        <div class="ep-type" style="color:#1E4FA8">最高档</div>
+        <div class="ep-txt">列入 B1 类（该校最高一级），含嵌入式、信息安全、模拟专题</div>
+        <a class="ep-src" href="https://www.ese.uestc.edu.cn/info/1064/9885.htm" target="_blank" rel="noopener">原文</a>
+      </div><div class="ep-card" style="border-left-color:#1E4FA8">
+        <div class="ep-uni">南京邮电大学</div>
+        <div class="ep-type" style="color:#1E4FA8">最高档</div>
+        <div class="ep-txt">A 类 5 项之一（另为互联网+、挑战杯两项、数模）</div>
+        <a class="ep-src" href="https://jwc.njupt.edu.cn/1536/list.htm" target="_blank" rel="noopener">原文</a>
+      </div><div class="ep-card" style="border-left-color:#1E4FA8">
+        <div class="ep-uni">天津理工大学</div>
+        <div class="ep-type" style="color:#1E4FA8">最高档</div>
+        <div class="ep-txt">与互联网+、挑战杯同列一级——电赛被放进最高档的少数样本</div>
+        <a class="ep-src" href="https://ha.tjut.edu.cn/info/1170/1955.htm" target="_blank" rel="noopener">原文</a>
+      </div><div class="ep-card" style="border-left-color:#8B97A8">
+        <div class="ep-uni">中北大学</div>
+        <div class="ep-type" style="color:#8B97A8">未给档位</div>
+        <div class="ep-txt">列入「五大赛」概念，但原文未给档位</div>
+        <a class="ep-src" href="https://jwc.nuc.edu.cn/info/1005/4134.htm" target="_blank" rel="noopener">原文</a>
+      </div>
+      <div class="ep-card ep-sum">
+        <div class="ep-uni">为什么会是四种</div>
+        <div class="ep-txt">同一份奖状，在不同学校的行政流程里被处理成不同的东西：有的当<b>资格门槛</b>（够了就给名额）、有的当<b>加分项</b>（按档折算分数）、有的<b>指标单列</b>（不占排队名额）、有的只在文件里<b>提了名字却不给档位</b>。这不是谁对谁错，是四套不同的制度设计。</div>
+      </div>
+    </div>
+  </div></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="sec-n">06</span><h2>节点明细</h2><span class="note">原文 / 外推 逐条标注</span></div>
+    <div class="card" style="padding:0;overflow-x:auto"><table class="tl">
+    <thead><tr><th>日期</th><th>性质</th><th>主体</th><th>节点</th><th>依据</th><th>源</th></tr></thead>
+    <tbody><tr>
+    <td class="td-date">2025-12-22</td>
+    <td><span class="pill" style="background:#3D7BD91F;color:#3D7BD9">通知</span></td>
+    <td class="td-school">武汉大学</td>
+    <td><div class="td-title">启动 2027 年电赛培训报名（第一批次）</div><div class="td-detail">面向全校电子类相关专业本科生，本轮重点面向 2024 级和部分 2025 级；分三批次招收集训学员。</div></td>
+    <td class="td-basis"><span class="ok">原文</span></td>
+    <td class="td-src"><a href="https://eis.whu.edu.cn/info/1401/28911.htm" target="_blank" rel="noopener">源</a></td>
+  </tr><tr>
+    <td class="td-date">2026-01-06 12:00</td>
+    <td><span class="pill" style="background:#D9534F1F;color:#D9534F">截止</span></td>
+    <td class="td-school">武汉大学</td>
+    <td><div class="td-title">第一批次培训报名截止</div><div class="td-detail">填在线表 + 邮件提交报名表 + 加 QQ 群，三步齐备才算报名完成。</div></td>
+    <td class="td-basis"><span class="ok">原文</span></td>
+    <td class="td-src"><a href="https://eis.whu.edu.cn/info/1401/28911.htm" target="_blank" rel="noopener">源</a></td>
+  </tr><tr>
+    <td class="td-date">2026-01-10 → 01-28</td>
+    <td><span class="pill" style="background:#1E4FA81F;color:#1E4FA8">培训</span></td>
+    <td class="td-school">武汉大学</td>
+    <td><div class="td-title">寒假培训 A 组</div><div class="td-detail">重点面向电子信息学院 2024 级，要求已具备模电与数电基础；1 月 28 日后实验室继续开放至 2 月 2 日。</div></td>
+    <td class="td-basis"><span class="ok">原文</span></td>
+    <td class="td-src"><a href="https://eis.whu.edu.cn/info/1401/28911.htm" target="_blank" rel="noopener">源</a></td>
+  </tr><tr>
+    <td class="td-date">2026-01-17 → 01-28</td>
+    <td><span class="pill" style="background:#1E4FA81F;color:#1E4FA8">培训</span></td>
+    <td class="td-school">武汉大学</td>
+    <td><div class="td-title">寒假培训 B 组</div><div class="td-detail">面向电子信息学院 2025 级及非电信学院各专业同学，部分项目设计要求纳入寒假完成。</div></td>
+    <td class="td-basis"><span class="ok">原文</span></td>
+    <td class="td-src"><a href="https://eis.whu.edu.cn/info/1401/28911.htm" target="_blank" rel="noopener">源</a></td>
+  </tr><tr>
+    <td class="td-date">2026-08</td>
+    <td><span class="pill" style="background:#0E3F8C1F;color:#0E3F8C">比赛</span></td>
+    <td class="td-school">湖北赛区</td>
+    <td><div class="td-title">TI 杯模拟电子系统设计专题赛（偶数年省赛年）</div><div class="td-detail">偶数年为省赛年，赛程为省赛 + 全国邀请赛；只有极少数省一等奖队伍能被推荐参加全国邀请赛。</div></td>
+    <td class="td-basis"><span class="ok">原文</span></td>
+    <td class="td-src"><a href="https://ee.xjtu.edu.cn/info/1382/15736.htm" target="_blank" rel="noopener">源</a></td>
+  </tr><tr>
+    <td class="td-date">2026-09-14</td>
+    <td><span class="pill" style="background:#3D7BD91F;color:#3D7BD9">通知</span></td>
+    <td class="td-school">哈尔滨工业大学</td>
+    <td><div class="td-title">电子科技创新基地招新暨 2027 国赛预报名</div><div class="td-detail">不限年级专业；参加过 2026 年黑龙江省电赛的同学优先获得 2027 国赛培训资格。</div></td>
+    <td class="td-basis"><span class="ok">原文</span></td>
+    <td class="td-src"><a href="https://today.hit.edu.cn/article/2026/09/14/132507" target="_blank" rel="noopener">源</a></td>
+  </tr><tr>
+    <td class="td-date">2026-09-20</td>
+    <td><span class="pill" style="background:#D9534F1F;color:#D9534F">截止</span></td>
+    <td class="td-school">哈尔滨工业大学</td>
+    <td><div class="td-title">预报名截止</div><div class="td-detail">9 月 25 日完成基地新招募成员权限录入——距 2027 年 7 月开赛还有约 10 个月。</div></td>
+    <td class="td-basis"><span class="ok">原文</span></td>
+    <td class="td-src"><a href="https://today.hit.edu.cn/article/2026/09/14/132507" target="_blank" rel="noopener">源</a></td>
+  </tr><tr>
+    <td class="td-date">2026 年内</td>
+    <td><span class="pill" style="background:#FFC1071F;color:#FFC107">校内选拔</span></td>
+    <td class="td-school">东北石油大学</td>
+    <td><div class="td-title">「一院一品」电赛 = 2027 国赛校内选拔赛</div><div class="td-detail">校教务处主办，明确目的为「做好 2027 年国赛的校内选拔与项目储备」；校内选拔赛获奖按校级竞赛标准给创新学分。</div></td>
+    <td class="td-basis"><span class="ok">原文</span></td>
+    <td class="td-src"><a href="https://jwc.nepu.edu.cn/info/1162/16802.htm" target="_blank" rel="noopener">源</a></td>
+  </tr><tr>
+    <td class="td-date">2026 年内</td>
+    <td><span class="pill" style="background:#FFC1071F;color:#FFC107">校内选拔</span></td>
+    <td class="td-school">湖南工学院</td>
+    <td><div class="td-title">第十三届「圆融杯」电赛 = 2027 国赛校内选拔赛</div><div class="td-detail">共 4 题（3 题院方命题 + 1 题创意题），需交实物、设计报告、源码、演示视频；元器件费用由参赛队自行承担。</div></td>
+    <td class="td-basis"><span class="ok">原文</span></td>
+    <td class="td-src"><a href="https://www.hnit.edu.cn/cxcyxy/info/1111/5687.htm" target="_blank" rel="noopener">源</a></td>
+  </tr><tr>
+    <td class="td-date">2026 年内 → 赛前</td>
+    <td><span class="pill" style="background:#1E4FA81F;color:#1E4FA8">培训</span></td>
+    <td class="td-school">西安交通大学</td>
+    <td><div class="td-title">电气学院组织培训，不设明确截止日</div><div class="td-detail">原文表述为「即日起至赛前，学院组织培训，组队备战」；指导组分电源组（电力电子）、测试组（测试测量）、控制组（小车）三个方向。</div></td>
+    <td class="td-basis"><span class="ok">原文</span></td>
+    <td class="td-src"><a href="https://ee.xjtu.edu.cn/info/1382/15736.htm" target="_blank" rel="noopener">源</a></td>
+  </tr><tr>
+    <td class="td-date">2027-05-25 前后</td>
+    <td><span class="pill" style="background:#8B97A81F;color:#8B97A8">外推</span></td>
+    <td class="td-school">湖北赛区</td>
+    <td><div class="td-title">赛区预报名截止</div><div class="td-detail">按 2025 年实际日期外推：湖北赛区要求各校 5 月 25 日前在赛区系统提交报名信息，6 月 30 日前汇款。</div></td>
+    <td class="td-basis"><span class="est">外推</span></td>
+    <td class="td-src"><a href="https://www.hbuedc.net/index.php?c=show&amp;id=79" target="_blank" rel="noopener">源</a></td>
+  </tr><tr>
+    <td class="td-date">2027-05-31 前后</td>
+    <td><span class="pill" style="background:#8B97A81F;color:#8B97A8">外推</span></td>
+    <td class="td-school">全国</td>
+    <td><div class="td-title">全国报名截止</div><div class="td-detail">按 2025 年外推。各赛区负责本赛区报名与汇总，赛区截止时间通常早于全国截止时间。</div></td>
+    <td class="td-basis"><span class="est">外推</span></td>
+    <td class="td-src"><a href="https://www.nuedc-training.com.cn/index/news/details/new_id/330" target="_blank" rel="noopener">源</a></td>
+  </tr><tr>
+    <td class="td-date">2027-07-23 前后</td>
+    <td><span class="pill" style="background:#8B97A81F;color:#8B97A8">外推</span></td>
+    <td class="td-school">全国</td>
+    <td><div class="td-title">公布元器件与仪器设备清单</div><div class="td-detail">按 2025 年外推（2025 年为 7 月 23 日）。清单决定你能带什么进赛场，直接约束方案设计。</div></td>
+    <td class="td-basis"><span class="est">外推</span></td>
+    <td class="td-src"><a href="https://www.nuedc-training.com.cn/index/news/details/new_id/333" target="_blank" rel="noopener">源</a></td>
+  </tr><tr>
+    <td class="td-date">2027-07 下旬 08:00</td>
+    <td><span class="pill" style="background:#0E3F8C1F;color:#0E3F8C">比赛</span></td>
+    <td class="td-school">全国</td>
+    <td><div class="td-title">开赛，网上统一发题</div><div class="td-detail">2025 年为 7 月 30 日 8:00 开赛、7:30 网上发题，全国十余个指定网站同时提供题目下载。</div></td>
+    <td class="td-basis"><span class="est">外推</span></td>
+    <td class="td-src"><a href="https://www.nuedc-training.com.cn/index/news/details/new_id/333" target="_blank" rel="noopener">源</a></td>
+  </tr><tr>
+    <td class="td-date">2027-08 初 20:00</td>
+    <td><span class="pill" style="background:#0E3F8C1F;color:#0E3F8C">比赛</span></td>
+    <td class="td-school">全国</td>
+    <td><div class="td-title">封箱提交（四天三夜结束）</div><div class="td-detail">2025 年为 8 月 2 日 20:00；各赛区按地域分时段收件，最晚延至次日。</div></td>
+    <td class="td-basis"><span class="est">外推</span></td>
+    <td class="td-src"><a href="https://jyt.shaanxi.gov.cn/gk/zc/gfxwj_20255/gfxwj_20254/202506/t20250604_3527787.html" target="_blank" rel="noopener">源</a></td>
+  </tr><tr>
+    <td class="td-date">赛后 1—2 天</td>
+    <td><span class="pill" style="background:#5B8C5A1F;color:#5B8C5A">测评评奖</span></td>
+    <td class="td-school">赛区</td>
+    <td><div class="td-title">现场测评 + 提交设计报告</div><div class="td-detail">携作品至统一测评点现场测试，按测试结果与报告评审确定省级一、二、三等奖。</div></td>
+    <td class="td-basis"><span class="ok">原文</span></td>
+    <td class="td-src"><a href="https://ee.xjtu.edu.cn/info/1382/15736.htm" target="_blank" rel="noopener">源</a></td>
+  </tr><tr>
+    <td class="td-date">省赛后</td>
+    <td><span class="pill" style="background:#5B8C5A1F;color:#5B8C5A">测评评奖</span></td>
+    <td class="td-school">全国</td>
+    <td><div class="td-title">省一等奖 → 综合测评 → 国一 / 国二</div><div class="td-detail">获省一等奖的队伍继续参加全国综合测评，争夺国赛一、二等奖。省二、省三止步于省级。</div></td>
+    <td class="td-basis"><span class="ok">原文</span></td>
+    <td class="td-src"><a href="https://ee.xjtu.edu.cn/info/1382/15736.htm" target="_blank" rel="noopener">源</a></td>
+  </tr></tbody>
+  </table></div>
+    <p class="cap">「外推」= 2027 年官方通知尚未发布，按 2025 年实际日期推算，仅作准备节奏参考。官方通知发布后须逐条复核。</p>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="sec-n">07</span><h2>公开信息到不了的四块</h2><span class="note">公开信息补不上，只能用一手经验填</span></div>
+    <p class="lead">公开通知能告诉你「几号截止」，但写不出「谁通知你、怎么筛、有没有关系门槛」。<b>以下四项由使用者本人依据一手经验填写，来源类型均为亲历（U4 为本人目击身边同学），AI 未作任何补充或改写。</b></p>
+    <div class="an an-filled">
+    <div class="an-q"><span class="an-id">U1</span>你们学校的校内选拔 / 培训报名在几月，通知发在哪个网站？<span class="an-src">亲历</span></div>
+    <div class="an-why">公开信息补不上：是否已错过窗口，只有校内当事人知道</div>
+    <div class="an-ans">我们学校的校内选拔一般都在每年的 9—10 月，是每年固定的惯例，不是某一年的特例；而且是各类竞赛校内选拔的集中时间，不单指电赛。<br>通知一般都在学校官方服务号以及班级群聊之中。<br>2026 年 9—10 月这一次，本人赶上了。</div>
+  </div><div class="an an-filled">
+    <div class="an-q"><span class="an-id">U2</span>你打过的赛事里，从「看到通知」到「进队」中间实际发生了什么？<span class="an-src">亲历</span></div>
+    <div class="an-why">公开信息补不上：真实流程（谁通知、怎么筛、有无关系门槛）不写在公开通知里</div>
+    <div class="an-ans">我打过中国大学生程序设计竞赛（CCPC）的网络赛。因为我在高中拥有参加过全国信息学奥林匹克竞赛的经历，所以学校负责这个比赛的老师在大一入学前的暑假就联系过我，我因此参加了学校的集训队。<br>集训队是通过一次次的内部模拟竞赛的方式进行选拔，并且有一些数学逻辑思维的考核。</div><div class="an-conf"><b>已确认 · 2026-10-27</b>由此条推出：进队入口是入学前被老师主动联系，而不是看见公开通知后自行报名</div>
+  </div><div class="an an-filled">
+    <div class="an-q"><span class="an-id">U3</span>你们学院对电赛的宣传强度如何？有没有老师主动来班上招人？<span class="an-src">亲历</span></div>
+    <div class="an-why">公开信息补不上：信息可达性的真实分布，公开数据看不到</div>
+    <div class="an-ans">我们学院对电赛的宣传强度很高，但是没有老师来班上主动招生。<br>都是有兴趣有能力的同学自行寻找方法进入集训队。</div>
+  </div><div class="an an-filled">
+    <div class="an-q"><span class="an-id">U4</span>你或你认识的人里，有谁因为「不知道时间」而错过？<span class="an-src">亲历 <i>· 身边同学</i></span></div>
+    <div class="an-why">公开信息补不上：问题存在的直接证据</div>
+    <div class="an-ans">有。因为刚上大学，有很多同学都因为不适应大学的学习环境而压根不知道比赛的存在；要么就是网上对于各种比赛宣传太多太杂，不知道比赛的具体情况。<br>由此错过了很多比赛的内部选拔。等到后面想要参加一些比赛，却发现一些比赛的培训已经饱和，从而错过比赛选拔。</div>
+  </div>
+    <div class="synth">
+      <div class="synth-h">这四块拼起来</div>
+
+      <div class="s-item">
+        <div class="s-n">01</div>
+        <div class="s-c">
+          <div class="s-t">信息按履历分配，不按需求分配</div>
+          <div class="s-d">U3 说学院宣传强度很高、却没有老师到班上招生；U2 说老师在大一入学前的暑假就主动联系了有信息学竞赛经历的人。<b>这两句不矛盾，是同一件事的两面</b>：宣传并没有缺位，缺位的是「向所有人开放的招募动作」。老师会找上门，但只找已经能证明自己的人——<b>筛选发生在信息到达之前</b>。这一条同时排除了「学校不作为」这个解释，因为宣传强度高是既定事实。<br><br>使用者本人是这条的<b>正向对照</b>：他确认赶上了 2026 年这一次窗口（见 U1 末句）。而他进队的入口是<b>入学前被老师主动联系</b>，不是看见通知后自行报名。同校、同一个窗口、同一批老师，<b>赶得上与赶不上之间的差别，不在努力程度，在有没有人在窗口开启之前就知道你是谁</b>。</div>
+        </div>
+      </div>
+
+      <div class="s-item">
+        <div class="s-n">02</div>
+        <div class="s-c">
+          <div class="s-t">缺失与过载，是同时发生的</div>
+          <div class="s-d">U4 里两种表述并排出现：一部分同学<b>压根不知道这些比赛存在</b>，另一部分被<b>网上的宣传淹了却仍不知道具体情况</b>。如果问题只是信息少，补量就够了；但「少」和「杂」在同一群人身上同时成立，说明缺的不是信息，是<b>能把信息落到一次决策上的那一层</b>：这个比赛在你学校算什么档、什么时候截止、以你现在的条件够不够。</div>
+        </div>
+      </div>
+
+      <div class="s-item">
+        <div class="s-n">03</div>
+        <div class="s-c">
+          <div class="s-t">所有赛道的入口，挤在同一个窗口里</div>
+          <div class="s-d">U1 补充：9—10 月是<b>每年固定的惯例窗口</b>，各类竞赛的校内选拔都集中在这两个月，不是电赛单列的一场。两个后果叠在一起：<b>错过一次不是错过一个比赛，是错过这一年几乎所有赛道</b>；而这窗口恰好压在新生入学后的第一个月——U4 里「不适应大学环境」与「不知道比赛存在」同时成立的时候，等到再想参加，遇到的是名额已满（U4 后半段）。<br><br>还有一层：<b>「每年都有」这个惯例本身会造成错觉</b>，让人以为随时可以补上。但对某一届特定赛事只有一次匹配的选拔——若本校按「本年度选拔对应次年赛事」的常规时序，2027 年国赛对应的就是 2026 年 9—10 月那一次，而按当前时间，这一次已走到窗口末尾。同一次窗口里，<b>使用者赶上了，U4 里的同学没有</b>。<b>对没有履历的人来说，这不是个人疏忽——时间结构不给第二次机会，而第一次机会在被通知之前就已经分配完了。</b></div>
+        </div>
+      </div>
+
+      <div class="s-item">
+        <div class="s-n">04</div>
+        <div class="s-c">
+          <div class="s-t">所以「多加几个网页」不成立</div>
+          <div class="s-d">前六节已经证明，<b>公开这一层本身就不一致</b>：同一个「B1 类」在成信大与成电指的是不同赛事，同一句「报名 2027 年电赛」在不同学校相差 8.4 个月。本节又证明<b>校内这一层是按履历分配的</b>。把公开网页聚合起来，只是把「杂」做得更全——那正是 U4 里已经让人错过选拔的东西。</div>
+        </div>
+      </div>
+
+      <div class="synth-concl">公开这一层的问题是口径不一致，校内这一层的问题是信息按履历分配，而入口只在每年 9—10 月开一次。三件事叠在一起，才是「明明信息很多，却仍然不知道该怎么办」。</div>
+      <div class="synth-caveat">注一：U1 所填的 9—10 月为各类竞赛校内选拔的集中窗口（每年惯例），不是电赛单列时间，故本节不将其作为电赛时间节点引用。注二：「集中窗口」与「本年度选拔对应次年赛事」的时序均来自使用者本校经验及常规推断（单一样本），是否普遍存在需更多院校佐证。注三：四项来源类型均为亲历，可排除转述失真，但不能消除单一样本的局限——本条成立的是「至少有一所学校如此」，不是「各校皆然」。注四：第 01 条中「进队入口为入学前被老师主动联系、而非看见通知后自行报名」一句原系由 U2 答案推断（U2 原文未直接陈述），已于 2026-10-27 经本人确认为事实。</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="sec-n">08</span><h2>来源</h2></div>
+    <ol class="src"><li><span class="sn">[1]</span><a href="https://www.nuedc-training.com.cn/index/news/details/new_id/330" target="_blank" rel="noopener">关于组织 2025 年全国大学生电子设计竞赛的通知（电组字〔2025〕01 号）</a></li><li><span class="sn">[2]</span><a href="https://www.nuedc-training.com.cn/index/news/details/new_id/333" target="_blank" rel="noopener">2025 年全国大学生电子设计竞赛实施过程说明</a></li><li><span class="sn">[3]</span><a href="https://nuedc-sh.sjtu.edu.cn/storage/seiee/project/nuedc/article/2025/04/0d6f9533df52fb134cb6c1eb4d9f86e1.pdf" target="_blank" rel="noopener">上海赛区转发通知（明示不接受个别报名、不接受跨校组队）</a></li><li><span class="sn">[4]</span><a href="https://jyt.shaanxi.gov.cn/gk/zc/gfxwj_20255/gfxwj_20254/202506/t20250604_3527787.html" target="_blank" rel="noopener">陕西省教育厅 2025 年陕西赛区组织工作通知（名额下限、时间节点）</a></li><li><span class="sn">[5]</span><a href="https://www.hbuedc.net/index.php?c=show&amp;id=79" target="_blank" rel="noopener">湖北赛区 2025 年组织工作通知（报名费、赛区时间）</a></li><li><span class="sn">[6]</span><a href="https://eis.whu.edu.cn/info/1401/28911.htm" target="_blank" rel="noopener">武汉大学 · 启动 2027 年电赛培训报名（第一批次）</a></li><li><span class="sn">[7]</span><a href="https://ee.xjtu.edu.cn/info/1382/15736.htm" target="_blank" rel="noopener">湖北赛区 · TI 杯模拟电子系统设计专题赛（偶数年省赛年）</a></li><li><span class="sn">[8]</span><a href="https://today.hit.edu.cn/article/2026/09/14/132507" target="_blank" rel="noopener">哈尔滨工业大学 · 电子科技创新基地招新暨 2027 国赛预报名</a></li><li><span class="sn">[9]</span><a href="https://jwc.nepu.edu.cn/info/1162/16802.htm" target="_blank" rel="noopener">东北石油大学 · 「一院一品」电赛 = 2027 国赛校内选拔赛</a></li><li><span class="sn">[10]</span><a href="https://www.hnit.edu.cn/cxcyxy/info/1111/5687.htm" target="_blank" rel="noopener">湖南工学院 · 第十三届「圆融杯」电赛 = 2027 国赛校内选拔赛</a></li><li><span class="sn">[11]</span><a href="https://jwc.xidian.edu.cn/info/1012/23263.htm" target="_blank" rel="noopener">西安电子科技大学 · 资格型</a></li><li><span class="sn">[12]</span><a href="https://www.guet.edu.cn/_upload/article/files/f8/3f/f3969d214f38ab061cb2452d7ce4/1b5ccef0-0255-493b-b083-423d69d922d7.pdf" target="_blank" rel="noopener">桂林电子科技大学 · 单列/提权</a></li><li><span class="sn">[13]</span><a href="https://ugs.hust.edu.cn/info/1095/1042.htm" target="_blank" rel="noopener">华中科技大学 · 单列/提权</a></li><li><span class="sn">[14]</span><a href="https://www.ese.uestc.edu.cn/info/1064/9885.htm" target="_blank" rel="noopener">电子科技大学 · 最高档</a></li><li><span class="sn">[15]</span><a href="https://jwc.njupt.edu.cn/1536/list.htm" target="_blank" rel="noopener">南京邮电大学 · 最高档</a></li><li><span class="sn">[16]</span><a href="https://ha.tjut.edu.cn/info/1170/1955.htm" target="_blank" rel="noopener">天津理工大学 · 最高档</a></li><li><span class="sn">[17]</span><a href="https://jwc.nuc.edu.cn/info/1005/4134.htm" target="_blank" rel="noopener">中北大学 · 未给档位</a></li></ol>
+  </section>
+
+  <div class="foot">
+    本页为自包含单文件，无外部依赖，可直接打印或归档。<br>
+    口径说明：时效性以 2026-10-21 为准。2027 年赛事官方通知未发布，凡标「外推」的日期均取自 2025 年同环节的实际日期，可能与 2027 年实际安排存在偏差。<br>
+    本页不构成报名依据。报名一律走所在学校统一组织，不接受个人直接报名。
+  </div>
+</div>
+<script src="assets/ui.js"></script>
+</body>
+</html>

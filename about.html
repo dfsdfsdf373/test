@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>关于这个站 · 谁做的、数据从哪来、哪些话不能当依据</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzFFNEZBOCIvPjxyZWN0IHg9IjciIHk9IjE4IiB3aWR0aD0iNSIgaGVpZ2h0PSI3IiByeD0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iMTMuNSIgeT0iMTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEyIiByeD0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc4Ii8+PHJlY3QgeD0iMjAiIHk9IjciIHdpZHRoPSI1IiBoZWlnaHQ9IjE4IiByeD0iMSIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==">
+<meta name="theme-color" content="#1E4FA8">
+<meta name="color-scheme" content="light">
+<meta name="description" content="69 所学校、191 份校级认定文件、18 项赛事的口径对照工具：数据来源、方法边界与免责说明。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="竞赛认定口径对照">
+<meta property="og:title" content="关于这个站 · 谁做的、数据从哪来、哪些话不能当依据">
+<meta property="og:description" content="69 所学校、191 份校级认定文件、18 项赛事的口径对照工具：数据来源、方法边界与免责说明。">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"关于这个站 · 谁做的、数据从哪来、哪些话不能当依据","description":"69 所学校、191 份校级认定文件、18 项赛事的口径对照工具：数据来源、方法边界与免责说明。","about":{"@type":"Dataset","name":"高校竞赛认定口径对照数据集","description":"多所高校将同一批竞赛认定为不同档位的口径对照，覆盖原始认定文件的逐条抽取与相对位置映射。","variableMeasured":["认定档位","专业对口度","最高档占比","通道记录"]}}</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:22px 0 8px;}
+  .kv div{border-left:1px solid var(--line);padding:2px 16px 6px;}
+  .kv div:first-child{border-left:0;padding-left:0;}
+  .kv b{display:block;font-size:26px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;}
+  .kv span{display:block;margin-top:2px;font-size:12.5px;color:var(--ink3);}
+  .qa{margin:16px 0 0;}
+  .qa dt{font-size:14.5px;font-weight:600;color:var(--ink);margin-top:20px;}
+  .qa dd{margin:6px 0 0;font-size:14px;line-height:1.85;color:var(--ink2);max-width:46em;}
+  .no{margin:18px 0 0;padding:14px 18px;border:1px solid var(--line);border-left:3px solid #a8603d;
+    border-radius:8px;background:var(--bg2);}
+  .no b{display:block;font-size:14px;margin-bottom:6px;}
+  .no p{margin:0 0 8px;font-size:13.5px;line-height:1.8;color:var(--ink2);}
+  .no p:last-child{margin-bottom:0;}
+  /* 证据深度漏斗：三行，长度按占采集池比例给 */
+  .fnl{display:flex;flex-direction:column;gap:8px;margin:18px 0 6px;}
+  .fnl-r{display:grid;grid-template-columns:44px minmax(0,1fr);gap:3px 10px;align-items:center;}
+  .fnl-r b{grid-row:span 2;font-size:22px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right;}
+  .fnl-r i{display:block;height:10px;border-radius:2px;background:var(--t2);}
+  .fnl-r span{font-size:12px;color:var(--ink3);line-height:1.5;}
+  .fnl-r.s1 i{background:var(--t3);}
+  .fnl-r.s3 i{background:var(--t1);}
+  @media (max-width:680px){ .kv{grid-template-columns:1fr 1fr;} .kv div:nth-child(3){border-left:0;padding-left:0;} }
+  .nf{padding:56px 0 24px;text-align:center;}
+  .nf h1{font-size:32px;margin:0 0 10px;}
+  .nf p{max-width:34em;margin:0 auto 6px;color:var(--ink2);}
+  .nf .ways2{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:14px;}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="wrap"><div class="sheet">
+  <nav class="nav"><a href="index.html">首页</a><span class="sp">/</span><a href="explore.html">全部学校</a><span class="sp">/</span><a href="c/index.html">赛事索引</a><span class="sp">/</span><a href="compare.html">跨校对比</a><span class="sp">/</span><a href="decide.html">决策工作表</a><span class="sp">/</span><a href="method.html">方法</a><span class="sp">/</span><a href="quality.html">数据质量</a><span class="sp">/</span><a href="map.html">站点地图</a></nav><nav class="subnav" aria-label="证据与细节"><a href="list84.html">84 名单</a><span class="sp">·</span><a href="naming.html">命名法</a><span class="sp">·</span><a href="labels.html">标签对照</a><span class="sp">·</span><a href="pair.html">两校对照</a><span class="sp">·</span><a href="schedule.html">赛程节奏</a><span class="sp">·</span><a href="path.html">单赛道</a><span class="sp">·</span><span aria-current="page">关于</span><span class="secnow" id="secnow"></span></nav>
+  <header>
+    <div class="kicker">竞赛认定口径 · 关于本站</div>
+    <h1>这个站是什么，不是什么</h1>
+    <p class="sub">一页说清两件事：数据从哪来、哪些话不能当依据。方法细节在<a href="method.html">方法页</a>与<a href="quality.html">数据质量页</a>。</p>
+    <div class="meta">
+      <span class="chip">课程期末作业</span>
+      <span class="chip">单人完成</span>
+      <span class="chip">静态站点 · 无后端</span>
+      <span class="chip">数据截止 <b>2026-10-14 / 10-27</b></span>
+    </div>
+  </header>
+<main id="main">
+
+  <div class="toc"><span class="toclb">章节</span><a href="#s01">01 这是什么</a><a href="#s02">02 数据从哪来</a><a href="#s03">03 哪些话不能当依据</a><a href="#s04">04 做错了怎么办</a></div>
+  <h2 id="s01"><span class="n">01</span>这是什么</h2>
+  <p class="lede">一句话：<b>把不同学校对同一批竞赛的不同认定口径摆在一起，让人看清「同一项比赛，在本校算第几档」</b>。它不是竞赛资讯站，也不是报名入口。</p>
+  <p>具体来说，这一站做三件事：把 69 所学校的校级认定文件逐条读出来、把 18 项赛事在各校文件里的位置对齐到同一层（L0—L3）、把每一格的原句与出处留在页面上。它<b>不做</b>这四件事：不汇总报名时间、不给综合排名、不做信息聚合、不承接报名。</p>
+
+  <h2 id="s02"><span class="n">02</span>数据从哪来</h2>
+  <div class="kv">
+    <div><b>69</b><span>所学校</span></div>
+    <div><b>191</b><span>份认定文件（均2.77 份/校）</span></div>
+    <div><b>18</b><span>项赛事建档</span></div>
+    <div><b>279</b><span>条来源链接核验</span></div>
+  </div>
+  <div class="fnl" role="img" aria-label="69 所进入采集池，48 所读到赛事名单，19 所完成档位判定">
+    <div class="fnl-r s1"><b>69</b><i style="width:100%"></i><span>所进入采集池</span></div>
+    <div class="fnl-r s2"><b>48</b><i style="width:70%"></i><span>所读到赛事名单（19 所完成档位判定 + 29 所只到清单）</span></div>
+    <div class="fnl-r s3"><b>19</b><i style="width:28%"></i><span>所完成「这项赛事在本校第几档」的判定</span></div>
+  </div>
+  <p>全部来自各校教务处、研究生院或学院官网公开发布的文件，两轮采集（2026-10-14 与 2026-10-27），第二轮是对第一轮未覆盖院校的扩样。文件里读到什么就记什么：<b>读不到就写"未逐项列出"，不推测</b>。69 所里共出现 33 种档位命名法与 14 种分值量纲——这两个数字本身就是结论：<b>没有一个全国统一的"竞赛等级"</b>。</p>
+  <p>赛程数据单独一批（截止 2026-10-31），覆盖 18 项赛事；其中只有 3 项有 2027 年的官方日程原文，其余按上一届推算，页面上逐条标出。来源核验在 2026-11-01 做过一轮：279 条里 264 条可达、14 条未判定、1 条已确认失效——<b>失效的照原样留在这里，不删、不换成别的网址</b>，因为删掉就等于抹掉"这条证据当时是这么写的"。</p>
+
+  <h2 id="s03"><span class="n">03</span>哪些话不能当依据</h2>
+  <div class="no">
+    <b>一、本站的任何判断都不能替代本校文件</b>
+    <p>认定档次、加分分值、可否置换学分，一律以你所在学校<b>当年</b>发布的文件为准。学校每年都可能改，本站记的是采集当时那一份。页面上的每一句判断都附了原文引句，就是为了让你能回去核对，而不是让你相信这里。</p>
+  </div>
+  <div class="no">
+    <b>二、L0—L3 是跨校比对用的抽象层，不是含金量排名</b>
+    <p>它只表示"这项赛事在各校文件里被放在相对第几层"。同一层里的两项赛事，含金量可以完全不同；不同层的两项，也不代表一项比另一项"更值得打"。本站<b>不输出综合分</b>，也不给"值不值得参加"的结论。</p>
+  </div>
+  <div class="no">
+    <b>三、赛程里的"惯例"是推算，不是官方日程</b>
+    <p>18 项里只有 3 项有下一年度的官方原文，其余按上一届届次推算。推算值可以用来判断"大致在什么季节"，<b>不能用来定截止日</b>。要报名的，去赛事官网看当年的通知。</p>
+  </div>
+  <div class="no">
+    <b>四、样本是抽样，不是全国全量</b>
+    <p>69 所是在特定框架内分层抽样得到的，不是"全国高校"。"有多少学校认定这项赛事"这类比例，只在有逐项清单的那部分学校里成立，页面上都标了分母。</p>
+  </div>
+
+  <h2 id="s04"><span class="n">04</span>做错了怎么办</h2>
+  <p><b>本站没有后台、账号与反馈入口。</b>课程作业的规模无法维护收件箱，挂一个无人查看的邮箱比不挂更糟。</p>
+  <p>校对依据是公开的：每一页都给原句、文件名与来源链接，<a href="list84.html">84 名单页</a>与<a href="quality.html">数据质量页</a>可逐条核对，已知缺口（哪些项低置信、哪些链接失效、哪些判不了）已全部列出。<b>与原文不符时以原文为准，本站这一句就是错的</b>。</p>
+
+  </main>
+  <footer>
+    69 所学校 · 191 份文件 · 18 项赛事 · 数据截止 2026-10-14 / 10-27 · 赛程与官网补录 2026-10-31<br>
+  </footer>
+</div></div>
+<script src="assets/ui.js"></script>
+</body>
+</html>

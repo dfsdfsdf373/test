@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两校对照 · 同一项赛事，两所学校怎么定</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzFFNEZBOCIvPjxyZWN0IHg9IjciIHk9IjE4IiB3aWR0aD0iNSIgaGVpZ2h0PSI3IiByeD0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iMTMuNSIgeT0iMTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEyIiByeD0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc4Ii8+PHJlY3QgeD0iMjAiIHk9IjciIHdpZHRoPSI1IiBoZWlnaHQ9IjE4IiByeD0iMSIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==">
+<meta name="theme-color" content="#1E4FA8">
+<meta name="color-scheme" content="light">
+<meta name="description" content="任选两所已完成落位的学校逐项并排：18 项赛事的位置、校内注释与原文引句，按归一化后的相对位置比，不按标签字面比。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="竞赛认定口径对照">
+<meta property="og:title" content="两校对照 · 同一项赛事，两所学校怎么定">
+<meta property="og:description" content="任选两所已完成落位的学校逐项并排：18 项赛事的位置、校内注释与原文引句，按归一化后的相对位置比，不按标签字面比。">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"两校对照 · 同一项赛事，两所学校怎么定","description":"任选两所已完成落位的学校逐项并排：18 项赛事的位置、校内注释与原文引句，按归一化后的相对位置比，不按标签字面比。","about":{"@type":"Dataset","name":"高校竞赛认定口径对照数据集","description":"多所高校将同一批竞赛认定为不同档位的口径对照，覆盖原始认定文件的逐条抽取与相对位置映射。","variableMeasured":["认定档位","专业对口度","最高档占比","通道记录"]}}</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .pick{display:grid;grid-template-columns:1fr 46px 1fr;gap:10px;align-items:end;margin:18px 0 10px;}
+  .pick label{display:block;font-size:11.5px;color:var(--ink3);margin-bottom:5px;}
+  .pick select{width:100%;font-family:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--line);
+    border-radius:8px;background:#fff;color:var(--ink);}
+  .pick select:focus{outline:none;border-color:var(--accent-line);}
+  .swap{border:1px solid var(--line);background:var(--bg2);border-radius:8px;padding:10px 0;cursor:pointer;
+    font-family:inherit;font-size:12px;color:var(--ink2);}
+  .swap:hover{border-color:var(--accent-line);color:var(--accent);}
+  /* 与全站数据卡同一套：不装框，一根竖线分隔，数字自己站住。
+     原来这四格是四张带边框的小卡片，跟学校页、赛事页的数字区不是一种东西。 */
+  .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:16px 0 8px;}
+  .kpi div{border:0;border-left:1px solid var(--line);border-radius:0;padding:6px 16px 10px;background:none;}
+  .kpi div:first-child{border-left:0;padding-left:0;}
+  .kpi b{display:block;font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2;}
+  .kpi span{display:block;font-size:13px;color:var(--ink3);margin-top:2px;}
+  table.pair{width:100%;border-collapse:collapse;font-size:13px;}
+  table.pair th{background:var(--bg2);font-size:11.5px;color:var(--ink3);font-weight:600;text-align:left;
+    padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;}
+  table.pair td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+  table.pair tr:last-child td{border-bottom:0;}
+  table.pair .cid{font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  table.pair .cname{font-size:12.5px;line-height:1.5;}
+  table.pair .lab{font-size:12.5px;line-height:1.5;}
+  table.pair .pos-b{display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;margin-top:3px;
+    border:1px solid var(--line);color:var(--ink2);background:var(--bg2);}
+  .pos-b.top{color:#1c4d33;background:var(--ok-bg);border-color:var(--ok-line);}
+  .pos-b.sec{color:#7a4a00;background:var(--mid-bg);border-color:var(--mid-line);}
+  .pos-b.not,.pos-b.weak{color:var(--ink3);}
+  .pos-b.sp{color:#1a4a8a;background:var(--accent-bg);border-color:var(--accent-line);}
+  .vd{font-size:11.5px;white-space:nowrap;font-weight:600;}
+  .vd.same{color:var(--ok);}
+  .vd.diff{color:var(--bad);}
+  .vd.half{color:var(--mid);}
+  .vd.none{color:var(--ink3);font-weight:400;}
+  tr.r-diff td{background:#fffafa;}
+  .q{font-size:11.5px;color:var(--ink2);line-height:1.65;margin-top:5px;}
+  .q summary{cursor:pointer;color:var(--accent);font-size:11px;list-style:none;}
+  .q summary::-webkit-details-marker{display:none;}
+  .q summary::before{content:"+ ";font-weight:600;}
+  .q[open] summary::before{content:"− ";}
+  .q .qt{margin-top:4px;padding:7px 9px;background:var(--bg2);border-left:2px solid var(--line);color:var(--ink2);}
+  .q .qi{padding:3px 0;border-bottom:1px dashed var(--line);line-height:1.65;}
+  .q .qi:last-child{border-bottom:0;}
+  .note{font-size:11px;color:var(--ink3);line-height:1.6;margin-top:4px;}
+  .q .qu{display:block;margin-top:3px;font-size:10.5px;color:var(--ink3);word-break:break-all;}
+  .empty-note{padding:18px;text-align:center;color:var(--ink3);font-size:13px;display:none;}
+  /* 逐项判定条：18 格，一格一项赛事，颜色只说判定结果，不表达档位 */
+  .vstrip{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px;}
+  .vstrip i{width:24px;height:10px;border-radius:2px;background:var(--bg3);display:block;}
+  .vstrip i.same{background:var(--ok);}
+  .vstrip i.diff{background:var(--bad);}
+  .vstrip i.half{background:#b08a4a;}
+  .vstrip-n{font-size:11.5px;color:var(--ink3);margin:0 0 6px;}
+  .vleg{font-size:11.5px;color:var(--ink3);margin:0 0 14px;}
+  .vleg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px;}
+  .vleg i:first-child{margin-left:0;}
+  .vleg i.same{background:var(--ok);}
+  .vleg i.diff{background:var(--bad);}
+  .vleg i.half{background:#b08a4a;}
+  .vleg i.none{background:var(--bg3);}
+  .vline{font-size:13px;line-height:1.7;margin:0 0 14px;padding:9px 13px;background:var(--accent-bg);
+    border-left:3px solid var(--accent-line);color:var(--ink);}
+  @media (max-width:820px){
+    .pick{grid-template-columns:1fr;gap:8px;}
+    .swap{width:100%;}
+    .kpi{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="wrap"><div class="sheet">
+  <nav class="nav"><a href="index.html">首页</a><span class="sp">/</span><a href="explore.html">全部学校</a><span class="sp">/</span><a href="c/index.html">赛事索引</a><span class="sp">/</span><a href="compare.html">跨校对比</a><span class="sp">/</span><a href="decide.html">决策工作表</a><span class="sp">/</span><a href="method.html">方法</a><span class="sp">/</span><a href="quality.html">数据质量</a><span class="sp">/</span><a href="map.html">站点地图</a></nav><nav class="subnav" aria-label="证据与细节"><a href="list84.html">84 名单</a><span class="sp">·</span><a href="naming.html">命名法</a><span class="sp">·</span><a href="labels.html">标签对照</a><span class="sp">·</span><span aria-current="page">两校对照</span><span class="sp">·</span><a href="schedule.html">赛程节奏</a><span class="sp">·</span><a href="path.html">单赛道</a><span class="sp">·</span><a href="about.html">关于</a><span class="secnow" id="secnow"></span></nav>
+
+  <header>
+    <div class="kicker">两校对照 · 19 所已完成落位的学校</div>
+    <h1>同一项赛事，两所学校怎么定</h1>
+    <p class="sub">左边选两所学校，逐项并排列出它们在那一项上的<b>相对位置</b>（归一化后可跨校比）、<b>校内注释</b>（该校自己怎么说的）与<b>原文引句</b>，以及两者是否一致。<b>判定比的是相对位置，不是标签字面</b>——原始标签各校自成一套，直接比字面会得出错的结论。</p>
+    <div class="meta">
+      <span class="chip">可对照 <b>18</b> 项赛事</span>
+      <span class="chip">数据截止 <b>2026-10-14</b></span>
+      <span class="chip">只列有<button type="button" class="term" data-t="落位">落位</button>的 <b>19</b> 所</span>
+    </div>
+  </header>
+<main id="main">
+
+  <div class="pick">
+    <div><label for="sa">学校 A</label><select id="sa"></select></div>
+    <button class="swap" id="sw" type="button" title="互换左右">互换</button>
+    <div><label for="sb">学校 B</label><select id="sb"></select></div>
+  </div>
+
+  <div class="kpi">
+    <div><b id="k-cover">—</b><span>两校都有落位</span></div>
+    <div><b id="k-same">—</b><span>判定一致</span></div>
+    <div><b id="k-diff">—</b><span>判定不同</span></div>
+    <div><b id="k-half">—</b><span>仅一方有落位</span></div>
+  </div>
+  <p class="vline" id="vline">—</p>
+  <div class="vstrip" id="vstrip" role="img" aria-label="逐项判定构成"></div>
+  <p class="vstrip-n" id="vstrip-n"></p>
+  <p class="vleg"><i class="same"></i>一致<i class="diff"></i>不同<i class="half"></i>仅一方有落位<i class="none"></i>两校均无</p>
+
+  <div class="tbl-wrap">
+    <table class="pair">
+      <thead><tr>
+        <th style="width:64px;">编号</th><th>赛事</th>
+        <th id="th-a">学校 A</th><th id="th-b">学校 B</th>
+        <th style="width:76px;">判定</th>
+      </tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+  <p class="empty-note" id="en">这两所学校没有可对照的共同赛事。</p>
+
+  <h2 id="s01"><span class="n">01</span>怎么读这张表</h2>
+  <ul class="rule">
+    <li><b>「一致」指相对位置相同，不是标签文字相同。</b>两校都把这赛事放最高档，即使一个叫「A 类」一个叫「一级甲等」，也判一致；反之两个都叫「B 类」，但一个在说第二档、一个在说第三档，判不同。</li>
+    <li><b><button type="button" class="term" data-t="原始标签">「原始标签」</button>不单列。</b>各校写法（「B1 类」「一级甲等」）没有独立字段，只散在校内注释与原文引句里，正则抽取会出错。每格给三层：<b>归一化后的位置</b>（可跨校比）、<b>校内注释</b>（人工归纳）、<b>原文引句</b>（第一手）。原始标签可在引句里看。</li>
+    <li><b>「仅一方有落位」不等于另一方不认定。</b>可能只是未读到它在这一项上的原文——那属于采集边界，不是学校的立场。</li>
+    <li><b>两校都没有的项不隐藏。</b>照常列出来标「两校均无」，因为「都没读到」本身也是信息。</li>
+    <li><b>每一格都能展开看原文引句。</b>判定为「不同」的那几行会淡红底标出。</li>
+  </ul>
+
+  </main>
+  <footer>
+    共 19 所（均属第一轮采集）· 18 项赛事 · 数据截止 2026-10-14（第一轮 37 校）<br>
+    本页是口径对照工具，不构成推免或评奖依据，以本校教务处文件为准。
+  </footer>
+</div></div>
+<script>window.__TERMS={"落位":{"d":"某校文件里这项赛事被放在第几档。记的是相对位置，不是分数，也不是含金量。19 所学校共 82 格。","s":"方法页 §02"},"原始标签":{"d":"学校自己的写法：「B1 类」「一级甲等」「A 类」。同一个标签在不同学校指的不是同一批赛事，所以本站只在原文引句里保留它，不拿它做跨校比较。","s":"方法页 §01"}};</script>
+<script src="assets/store.js"></script>
+<script>
+const D = {"cutoff":"2026-10-14","schools":[{"id":"uestc","name":"电子科技大学","tier":"双一流","n":16},{"id":"njupt","name":"南京邮电大学","tier":"双一流","n":12},{"id":"cust","name":"长春理工大学","tier":"对口强校","n":7},{"id":"bupt","name":"北京邮电大学","tier":"双一流","n":6},{"id":"shu","name":"上海大学","tier":"双一流","n":6},{"id":"hust","name":"华中科技大学","tier":"双一流","n":5},{"id":"tjut","name":"天津理工大学","tier":"对口强校","n":4},{"id":"cuit","name":"成都信息工程大学","tier":"对口强校","n":3},{"id":"seu","name":"东南大学","tier":"双一流","n":3},{"id":"guet","name":"桂林电子科技大学","tier":"对口强校","n":3},{"id":"hfut","name":"合肥工业大学","tier":"双一流","n":3},{"id":"nuc","name":"中北大学","tier":"对口强校","n":3},{"id":"hbut","name":"湖北工业大学","tier":"对口强校","n":2},{"id":"nchu","name":"南昌航空大学","tier":"对口强校","n":2},{"id":"xupt","name":"西安邮电大学","tier":"对口强校","n":2},{"id":"zzu","name":"郑州大学","tier":"双一流","n":2},{"id":"bjtu","name":"北京交通大学","tier":"双一流","n":1},{"id":"cqupt","name":"重庆邮电大学","tier":"对口强校","n":1},{"id":"xidian","name":"西安电子科技大学","tier":"双一流","n":1}],"comps":[{"id":"T01","name":"中国国际大学生创新大赛（原「互联网+」）","lvl":"L0"},{"id":"T02","name":"「挑战杯」系列（课外学术科技作品竞赛 / 创业计划竞赛）","lvl":"L0"},{"id":"T03","name":"全国大学生数学建模竞赛","lvl":"L1"},{"id":"T04","name":"美国大学生数学建模竞赛（MCM/ICM）","lvl":"L1"},{"id":"T05","name":"全国大学生电子设计竞赛（NUEDC）","lvl":"L1"},{"id":"T06","name":"全国大学生智能汽车竞赛","lvl":"L2"},{"id":"T07","name":"ACM-ICPC / CCPC 系列程序设计竞赛","lvl":"L1"},{"id":"T08","name":"蓝桥杯全国大学生软件和信息技术大赛","lvl":"L2"},{"id":"T09","name":"全国大学生集成电路创新创业大赛","lvl":"L2"},{"id":"T10","name":"全国大学生光电设计竞赛","lvl":"L2"},{"id":"T11","name":"全国大学生信息安全竞赛","lvl":"L1"},{"id":"T12","name":"国际遗传工程机器设计大赛（iGEM）","lvl":"L1"},{"id":"T13","name":"中国大学生计算机设计大赛（4C）","lvl":"拒绝定档"},{"id":"T14","name":"全国大学生嵌入式芯片与系统设计竞赛","lvl":"L2"},{"id":"T15","name":"大学生新一代信息通信科技大赛（原「大唐杯」）","lvl":"L3"},{"id":"T16","name":"华为 ICT 大赛","lvl":"L3"},{"id":"T17","name":"全国大学生机械创新设计大赛","lvl":"L1"},{"id":"T18","name":"全国大学生机器人大赛（RoboMaster / RoboCon / RoboCup 系列）","lvl":"L1"}],"cells":{"cuit|T01":{"L":"最高档（该校最高一级）","N":"A 类＝中国国际大学生创新大赛、挑战杯两赛","P":"top","T":"最高档","C":"top","Q":["A类＝中国国际大学生创新大赛、挑战杯两赛。","成信大 A 类仅互联网+与挑战杯两赛"],"U":"https://jwc.cuit.edu.cn/info/1243/3524.htm"},"njupt|T01":{"L":"最高档（该校最高一级）","N":"A 类是该校最高档，仅 5 项","P":"top","T":"最高档","C":"top","Q":["南邮的 A 类只有 5 项：中国国际大学生创新大赛、挑战杯（2 项）、数学建模、电子设计竞赛。","南邮 A 类 5 项为互联网+、挑战杯、数模、电赛"],"U":"https://bhs.njupt.edu.cn/_upload/article/files/f9/3b/699e966e4669a27dae025f4e75f2/225213f0-3e9e-4334-9f28-7f2247ef6d40.pdf"},"seu|T01":{"L":"最高档（该校最高一级）","N":"A+ 类＝顶级竞赛","P":"top","T":"最高档","C":"top","Q":["东南大学校级口径最清晰：A+ 类＝顶级竞赛（互联网+、挑战杯两赛）；"],"U":"https://jwc.seu.edu.cn/_upload/article/files/4e/b3/454c60a64eb6a40aad5ff211431d/98f36180-1c89-41e5-ad1c-577dc8009f13.pdf"},"nchu|T01":{"L":"单列／提权：指标单列，或明文突破加分上限","N":"被单列为「特殊学术专长」（A3 通道），只认互联网+与挑战杯两项，不分学科","P":"special","T":"单列／提权","C":"sp","Q":["A2（综合评价项目，含竞赛获奖 2 分）／ A3（特殊学术专长，含互联网+、挑战杯）","南昌航空大学软件学院原文写：「这里的竞赛指中国高等教育学会『高校竞赛评估与管理体系研究』专家工作组当年发布《全国普通高校大学生竞赛榜单》内的竞赛项目（除『互联网+』、『挑战杯』及不计分的观察竞赛项目）。","南航 A3（特殊学术专长）只认互联网+、挑战杯两项，不分学科。"],"U":"https://fxq.nchu.edu.cn/upload/fxq/pdf/2024/09/07/%E8%88%AA%E7%A9%BA%E5%AE%87%E8%88%AA%E5%AD%A6%E9%99%A22025%E5%B9%B4%E6%8E%A8%E8%8D%90%E4%BC%98%E7%A7%80%E5%BA%94%E5%B1%8A%E6%9C%AC%E7%A7%91%E6%AF%95%E4%B8%9A%E7%94%9F%E5%85%8D%E8%AF%95%E6%94%BB%E8%AF%BB%E7%A1%95%E5%A3%AB%E5%AD%A6%E4%BD%8D%E7%A0%94%E7%A9%B6%E7%94%9F%E5%B7%A5%E4%BD%9C%E7%BB%86%E5%88%99.pdf"},"tjut|T01":{"L":"最高档（该校最高一级）","N":"该校竞赛清单极短，原文仅列 5 项，此项在列","P":"top","T":"最高档","C":"top","Q":["天津理工的竞赛清单极短，原文只列举 5 项：中国国际大学生创新大赛（互联网+）、挑战杯全国大学生课外学术科技作品竞赛、挑战杯中国大学生创业计划竞赛、全国大学生电子设计竞赛、全国大学生数学建模竞赛。","→ 电赛和数模在此与互联网+、挑战杯同列一级，是【电赛被放在最高档】的少数样本之一（多数学校把电赛放在第二档）。"],"U":"http://jw.tjut.edu.cn/__local/4/1D/AC/43A44E7024117492F7EE1D4F11C_C14BB8F1_412B2.pdf"},"hbut|T01":{"L":"单列／提权：指标单列，或明文突破加分上限","N":"明文可突破 9 分加分上限","P":"special","T":"单列／提权","C":"sp","Q":["学科竞赛类 9 分封顶（其中中国国际大学生创新大赛以及挑战杯全国大学生课外学术科技作品竞赛主体赛奖励分之和可以突破 9 分）；"],"U":"https://dean.hbut.edu.cn/info/1361/6036.htm"},"shu|T01":{"L":"单列／提权：指标单列，或明文突破加分上限","N":"校级明确「提高……获奖加分权重」","P":"special","T":"单列／提权","C":"sp","Q":["院级：互联网+/挑战杯 一等 100 分、二等 90、三等 80；","上大校级明确「并提高中国国际大学生创新大赛、挑战杯全国大学生课外学术科技作品竞赛、挑战杯中国大学生创业计划大赛的获奖加分权重」→ 【专项提权】的官方表述。"],"U":"https://qwc.shu.edu.cn/2shishibanfa.pdf"},"guet|T01":{"L":"降档／另设通道：被放入独立通道或明确降一级处理","N":"红旅赛道被划入「非专业相关学科竞赛（最高加 10 分）」独立通道","P":"downgrade","T":"降档／另设通道","C":"sp","Q":["桂电另设「非专业相关学科竞赛（最高加 10 分）」独立通道：数学类、外语类竞赛及互联网+红旅赛道、挑战杯红色专项等。"],"U":"https://www.guet.edu.cn/_upload/article/files/f8/3f/f3969d214f38ab061cb2452d7ce4/1b5ccef0-0255-493b-b083-423d69d922d7.pdf"},"uestc|T02":{"L":"最高档（该校最高一级）","N":"在其最高档 B1 类名单内","P":"top","T":"最高档","C":"top","Q":["成电 B1 类完整名单：挑战杯、全国大学生电子设计竞赛（含嵌入式、信息安全、模拟专题）、数学建模、美国大学生数学建模、智能汽车、机械创新设计、机器人大赛（Robocon、RoboMasters）、信息安全大赛、ICPC/ACM（全球总决赛及亚洲区域赛）、国际遗传工程机器设计大赛（iGEM）、光电设计竞赛。"],"U":"https://sose.uestc.edu.cn/__local/B/C1/7E/2D78F8525730A75E6224511D63D_18A049B3_50B3C.pdf"},"cuit|T02":{"L":"最高档（该校最高一级）","N":"A 类仅两项之一","P":"top","T":"最高档","C":"top","Q":["A类＝中国国际大学生创新大赛、挑战杯两赛。","成信大 A 类仅互联网+与挑战杯两赛"],"U":"https://jwc.cuit.edu.cn/info/1243/3524.htm"},"njupt|T02":{"L":"最高档（该校最高一级）","N":"A 类是最高档","P":"top","T":"最高档","C":"top","Q":["南邮的 A 类只有 5 项：中国国际大学生创新大赛、挑战杯（2 项）、数学建模、电子设计竞赛。","南邮 A 类 5 项为互联网+、挑战杯、数模、电赛"],"U":"https://bhs.njupt.edu.cn/_upload/article/files/f9/3b/699e966e4669a27dae025f4e75f2/225213f0-3e9e-4334-9f28-7f2247ef6d40.pdf"},"seu|T02":{"L":"最高档（该校最高一级）","N":"A+ 类＝顶级竞赛","P":"top","T":"最高档","C":"top","Q":["东南大学校级口径最清晰：A+ 类＝顶级竞赛（互联网+、挑战杯两赛）；"],"U":"https://jwc.seu.edu.cn/_upload/article/files/4e/b3/454c60a64eb6a40aad5ff211431d/98f36180-1c89-41e5-ad1c-577dc8009f13.pdf"},"nchu|T02":{"L":"单列／提权：指标单列，或明文突破加分上限","N":"特殊学术专长通道","P":"special","T":"单列／提权","C":"sp","Q":["A2（综合评价项目，含竞赛获奖 2 分）／ A3（特殊学术专长，含互联网+、挑战杯）","南昌航空大学软件学院原文写：「这里的竞赛指中国高等教育学会『高校竞赛评估与管理体系研究』专家工作组当年发布《全国普通高校大学生竞赛榜单》内的竞赛项目（除『互联网+』、『挑战杯』及不计分的观察竞赛项目）。","南航 A3（特殊学术专长）只认互联网+、挑战杯两项，不分学科。"],"U":"https://fxq.nchu.edu.cn/upload/fxq/pdf/2024/09/07/%E8%88%AA%E7%A9%BA%E5%AE%87%E8%88%AA%E5%AD%A6%E9%99%A22025%E5%B9%B4%E6%8E%A8%E8%8D%90%E4%BC%98%E7%A7%80%E5%BA%94%E5%B1%8A%E6%9C%AC%E7%A7%91%E6%AF%95%E4%B8%9A%E7%94%9F%E5%85%8D%E8%AF%95%E6%94%BB%E8%AF%BB%E7%A1%95%E5%A3%AB%E5%AD%A6%E4%BD%8D%E7%A0%94%E7%A9%B6%E7%94%9F%E5%B7%A5%E4%BD%9C%E7%BB%86%E5%88%99.pdf"},"tjut|T02":{"L":"最高档（该校最高一级）","N":"原文列为最高档 5 项之一（含两项挑战杯）","P":"top","T":"最高档","C":"top","Q":["天津理工的竞赛清单极短，原文只列举 5 项：中国国际大学生创新大赛（互联网+）、挑战杯全国大学生课外学术科技作品竞赛、挑战杯中国大学生创业计划竞赛、全国大学生电子设计竞赛、全国大学生数学建模竞赛。","→ 电赛和数模在此与互联网+、挑战杯同列一级，是【电赛被放在最高档】的少数样本之一（多数学校把电赛放在第二档）。"],"U":"http://jw.tjut.edu.cn/__local/4/1D/AC/43A44E7024117492F7EE1D4F11C_C14BB8F1_412B2.pdf"},"hbut|T02":{"L":"单列／提权：指标单列，或明文突破加分上限","N":"可突破 9 分上限","P":"special","T":"单列／提权","C":"sp","Q":["学科竞赛类 9 分封顶（其中中国国际大学生创新大赛以及挑战杯全国大学生课外学术科技作品竞赛主体赛奖励分之和可以突破 9 分）；"],"U":"https://dean.hbut.edu.cn/info/1361/6036.htm"},"shu|T02":{"L":"单列／提权：指标单列，或明文突破加分上限","N":"校级专项提权","P":"special","T":"单列／提权","C":"sp","Q":["院级：互联网+/挑战杯 一等 100 分、二等 90、三等 80；","上大校级明确「并提高中国国际大学生创新大赛、挑战杯全国大学生课外学术科技作品竞赛、挑战杯中国大学生创业计划大赛的获奖加分权重」→ 【专项提权】的官方表述。"],"U":"https://qwc.shu.edu.cn/2shishibanfa.pdf"},"guet|T02":{"L":"降档／另设通道：被放入独立通道或明确降一级处理","N":"红色专项被划入非专业相关通道","P":"downgrade","T":"降档／另设通道","C":"sp","Q":["桂电另设「非专业相关学科竞赛（最高加 10 分）」独立通道：数学类、外语类竞赛及互联网+红旅赛道、挑战杯红色专项等。"],"U":"https://www.guet.edu.cn/_upload/article/files/f8/3f/f3969d214f38ab061cb2452d7ce4/1b5ccef0-0255-493b-b083-423d69d922d7.pdf"},"hust|T02":{"L":"单列／提权：指标单列，或明文突破加分上限","N":"指标单列：最高奖获得者可不参与排名直接获推免名额","P":"special","T":"单列／提权","C":"sp","Q":["华科引入【指标单列】机制：竞赛最高奖获得者可不参与排名、直接获得推免名额（如数模、智能汽车、电赛、机械创新、机器人大赛、挑战杯等）。"],"U":"https://ugs.hust.edu.cn/info/1095/1042.htm"},"nuc|T02":{"L":"已登记该赛事，但原文未给出档位","N":"被列入其自创的「五大赛」概念，未给出档位","P":"unspecific","T":"已登记·未给档","C":"weak","Q":["中北大学提出【「五大赛」】概念：大学生电子设计竞赛、大学生数学建模竞赛（或美赛）、高校大学生英语演讲比赛、全国大学生化学实验竞赛、挑战杯。"],"U":"https://jwc.nuc.edu.cn/info/1005/4134.htm"},"zzu|T02":{"L":"最高档（该校最高一级）","N":"管理工程学院仅认四项之一，其余赛事一律降为省级","P":"top","T":"最高档","C":"top","Q":["郑州大学管理工程学院使用了全批 37 校中【最极端的口径简化】：「科技创新与学科竞赛评分项目中仅指『挑战杯』全国大学生课外学术科技作品竞赛、『创青春』全国大学生创业大赛、全国大学生数学建模竞赛、全国大学生英语竞赛四项，其他学科竞赛均属省级竞赛。"],"U":"https://www5.zzu.edu.cn/clgc/info/1044/4990.htm"},"uestc|T03":{"L":"最高档（该校最高一级）","N":"最高档 B1 类名单内","P":"top","T":"最高档","C":"top","Q":["成电 B1 类完整名单：挑战杯、全国大学生电子设计竞赛（含嵌入式、信息安全、模拟专题）、数学建模、美国大学生数学建模、智能汽车、机械创新设计、机器人大赛（Robocon、RoboMasters）、信息安全大赛、ICPC/ACM（全球总决赛及亚洲区域赛）、国际遗传工程机器设计大赛（iGEM）、光电设计竞赛。","→ 与成都信息工程大学 B1 类（团体程序设计天梯赛、数学建模）构成「同名不同义」的最强证据对。"],"U":"https://sose.uestc.edu.cn/__local/B/C1/7E/2D78F8525730A75E6224511D63D_18A049B3_50B3C.pdf"},"cuit|T03":{"L":"第二档","N":"落在 B1 类；该校 A 类才是最高档","P":"second","T":"第二档","C":"sec","Q":["成信大 B1 类＝中国高校计算机大赛-团体程序设计天梯赛、全国大学生数学建模竞赛；"],"U":"https://jwc.cuit.edu.cn/info/1243/3524.htm"},"njupt|T03":{"L":"最高档（该校最高一级）","N":"A 类 5 项之一","P":"top","T":"最高档","C":"top","Q":["南邮的 A 类只有 5 项：中国国际大学生创新大赛、挑战杯（2 项）、数学建模、电子设计竞赛。"],"U":"https://bhs.njupt.edu.cn/_upload/article/files/f9/3b/699e966e4669a27dae025f4e75f2/225213f0-3e9e-4334-9f28-7f2247ef6d40.pdf"},"seu|T03":{"L":"第三档及以下","N":"土木学院 III 类，且被定义为「纯考试类竞赛」，与作品类区别对待","P":"third_plus","T":"第三档及以下","C":"sec","Q":["东南土木学院按【学科相关度】分 I / II / III 类，且 III 类定义为「纯考试类竞赛（如数学建模、周培源力学竞赛及其省赛）」→ 「考试类」与「作品类」被区别对待，与北交大「按参赛形式分类」相通。"],"U":"https://jwc.seu.edu.cn/_upload/article/files/4e/b3/454c60a64eb6a40aad5ff211431d/98f36180-1c89-41e5-ad1c-577dc8009f13.pdf"},"tjut|T03":{"L":"最高档（该校最高一级）","N":"与互联网+、挑战杯同列最高档","P":"top","T":"最高档","C":"top","Q":["天津理工的竞赛清单极短，原文只列举 5 项：中国国际大学生创新大赛（互联网+）、挑战杯全国大学生课外学术科技作品竞赛、挑战杯中国大学生创业计划竞赛、全国大学生电子设计竞赛、全国大学生数学建模竞赛。"],"U":"http://jw.tjut.edu.cn/__local/4/1D/AC/43A44E7024117492F7EE1D4F11C_C14BB8F1_412B2.pdf"},"bjtu|T03":{"L":"已登记该赛事，但原文未给出档位","N":"原文只规定「不分队长与队员，所有成员按第二档加分」，指的是署名位次而非赛事档位","P":"unspecific","T":"已登记·未给档","C":"weak","Q":["且「数学建模不分队长与队员，所有成员均以第二档（组内排序 2、3）加分」。"],"U":"https://ai.bjtu.edu.cn/docs//2025-07/ddd6821b38c948038df9ee8f97322b72.pdf"},"zzu|T03":{"L":"最高档（该校最高一级）","N":"管理工程学院仅认四项之一","P":"top","T":"最高档","C":"top","Q":["郑州大学管理工程学院使用了全批 37 校中【最极端的口径简化】：「科技创新与学科竞赛评分项目中仅指『挑战杯』全国大学生课外学术科技作品竞赛、『创青春』全国大学生创业大赛、全国大学生数学建模竞赛、全国大学生英语竞赛四项，其他学科竞赛均属省级竞赛。"],"U":"https://www5.zzu.edu.cn/clgc/info/1044/4990.htm"},"nuc|T03":{"L":"已登记该赛事，但原文未给出档位","N":"列入「五大赛」概念，未给档位","P":"unspecific","T":"已登记·未给档","C":"weak","Q":["中北大学提出【「五大赛」】概念：大学生电子设计竞赛、大学生数学建模竞赛（或美赛）、高校大学生英语演讲比赛、全国大学生化学实验竞赛、挑战杯。"],"U":"https://jwc.nuc.edu.cn/info/1005/4134.htm"},"uestc|T04":{"L":"最高档（该校最高一级）","N":"最高档 B1 类名单内","P":"top","T":"最高档","C":"top","Q":["成电 B1 类完整名单：挑战杯、全国大学生电子设计竞赛（含嵌入式、信息安全、模拟专题）、数学建模、美国大学生数学建模、智能汽车、机械创新设计、机器人大赛（Robocon、RoboMasters）、信息安全大赛、ICPC/ACM（全球总决赛及亚洲区域赛）、国际遗传工程机器设计大赛（iGEM）、光电设计竞赛。","美赛的等级折算有单独规则：Outstanding Winner 和 Finalist 按最高奖计，Meritorious Winner 按次高奖计，Honorable Mention 按再次高奖计。"],"U":"https://sose.uestc.edu.cn/__local/B/C1/7E/2D78F8525730A75E6224511D63D_18A049B3_50B3C.pdf"},"hfut|T04":{"L":"同校内不同学院映射到不同档","N":"汽车学院参照 A 类、机械学院参照 B 类——同一赛事在同一所学校内被映射到两个档","P":"divergent","T":"校内分歧","C":"sp","Q":["美国大学生数学建模竞赛 → 汽车学院参照 A 类、机械学院参照 B 类（同一赛事在两个学院被映射到不同档）。"],"U":"https://cxcyc.hfut.edu.cn/info/1007/6227.htm"},"uestc|T05":{"L":"最高档（该校最高一级）","N":"最高档 B1 类名单内，并含嵌入式、信息安全、模拟专题","P":"top","T":"最高档","C":"top","Q":["成电 B1 类完整名单：挑战杯、全国大学生电子设计竞赛（含嵌入式、信息安全、模拟专题）、数学建模、美国大学生数学建模、智能汽车、机械创新设计、机器人大赛（Robocon、RoboMasters）、信息安全大赛、ICPC/ACM（全球总决赛及亚洲区域赛）、国际遗传工程机器设计大赛（iGEM）、光电设计竞赛。"],"U":"https://sose.uestc.edu.cn/__local/B/C1/7E/2D78F8525730A75E6224511D63D_18A049B3_50B3C.pdf"},"xidian|T05":{"L":"资格型：不按档计分，达到条件直接给推免资格","N":"推免「突出特长」硬性条件：国一国二直接给推免资格","P":"qualify","T":"资格型","C":"sp","Q":["推免「突出特长」门槛为硬性获奖条件（如「电赛国家一等奖、二等奖」直接给推免资格），而非加分 → 资格型口径。"],"U":"https://info.xidian.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1000571818&wbfileid=C4F35475B8842BD30CF368B38502C7D1"},"njupt|T05":{"L":"最高档（该校最高一级）","N":"A 类最高档","P":"top","T":"最高档","C":"top","Q":["南邮的 A 类只有 5 项：中国国际大学生创新大赛、挑战杯（2 项）、数学建模、电子设计竞赛。","南邮 A 类 5 项为互联网+、挑战杯、数模、电赛"],"U":"https://bhs.njupt.edu.cn/_upload/article/files/f9/3b/699e966e4669a27dae025f4e75f2/225213f0-3e9e-4334-9f28-7f2247ef6d40.pdf"},"guet|T05":{"L":"单列／提权：指标单列，或明文突破加分上限","N":"特例：该赛所有获奖学生均按排名第一计算（其他赛事仅认前五并加权）","P":"special","T":"单列／提权","C":"sp","Q":["桂电给电赛和数模开了特例：这两个竞赛的所有获奖学生均按排名第一计算，其他竞赛仅认定排名前五且按 1/0.8/0.5/0.3/0.1 加权。"],"U":"https://www.guet.edu.cn/_upload/article/files/f8/3f/f3969d214f38ab061cb2452d7ce4/1b5ccef0-0255-493b-b083-423d69d922d7.pdf"},"hust|T05":{"L":"单列／提权：指标单列，或明文突破加分上限","N":"指标单列","P":"special","T":"单列／提权","C":"sp","Q":["华科引入【指标单列】机制：竞赛最高奖获得者可不参与排名、直接获得推免名额（如数模、智能汽车、电赛、机械创新、机器人大赛、挑战杯等）。"],"U":"https://ugs.hust.edu.cn/info/1095/1042.htm"},"tjut|T05":{"L":"最高档（该校最高一级）","N":"与互联网+、挑战杯同列最高档——是「电赛被放进最高档」的少数样本","P":"top","T":"最高档","C":"top","Q":["天津理工的竞赛清单极短，原文只列举 5 项：中国国际大学生创新大赛（互联网+）、挑战杯全国大学生课外学术科技作品竞赛、挑战杯中国大学生创业计划竞赛、全国大学生电子设计竞赛、全国大学生数学建模竞赛。","→ 电赛和数模在此与互联网+、挑战杯同列一级，是【电赛被放在最高档】的少数样本之一（多数学校把电赛放在第二档）。"],"U":"http://jw.tjut.edu.cn/__local/4/1D/AC/43A44E7024117492F7EE1D4F11C_C14BB8F1_412B2.pdf"},"nuc|T05":{"L":"已登记该赛事，但原文未给出档位","N":"列入「五大赛」概念，未给档位","P":"unspecific","T":"已登记·未给档","C":"weak","Q":["中北大学提出【「五大赛」】概念：大学生电子设计竞赛、大学生数学建模竞赛（或美赛）、高校大学生英语演讲比赛、全国大学生化学实验竞赛、挑战杯。"],"U":"https://jwc.nuc.edu.cn/info/1005/4134.htm"},"uestc|T06":{"L":"最高档（该校最高一级）","N":"最高档 B1 类名单内","P":"top","T":"最高档","C":"top","Q":["成电 B1 类完整名单：挑战杯、全国大学生电子设计竞赛（含嵌入式、信息安全、模拟专题）、数学建模、美国大学生数学建模、智能汽车、机械创新设计、机器人大赛（Robocon、RoboMasters）、信息安全大赛、ICPC/ACM（全球总决赛及亚洲区域赛）、国际遗传工程机器设计大赛（iGEM）、光电设计竞赛。"],"U":"https://sose.uestc.edu.cn/__local/B/C1/7E/2D78F8525730A75E6224511D63D_18A049B3_50B3C.pdf"},"bupt|T06":{"L":"第二档","N":"A+ 级即该校第二档","P":"second","T":"第二档","C":"sec","Q":["北邮 A+ 级（第二档）包含集创赛、智能汽车竞赛；"],"U":"https://baoyanxize.oss-cn-hangzhou.aliyuncs.com/%E5%8C%97%E4%BA%AC%E9%82%AE%E7%94%B5%E5%A4%A7%E5%AD%A6%E7%90%86%E5%AD%A6%E9%99%A22022%E4%BF%9D%E7%A0%94%E5%8A%A0%E5%88%86%E3%80%81%E4%BF%9D%E7%A0%94%E8%A6%81%E6%B1%82%E7%BB%86%E5%88%99.pdf"},"njupt|T06":{"L":"第二档","N":"落在 B 类；该校 A 类为最高档","P":"second","T":"第二档","C":"sec","Q":["ICPC、智能汽车、机械创新、集创赛、嵌入式大赛、蓝桥杯、光电设计等全部落在 B 类。"],"U":"https://bhs.njupt.edu.cn/_upload/article/files/f9/3b/699e966e4669a27dae025f4e75f2/225213f0-3e9e-4334-9f28-7f2247ef6d40.pdf"},"hust|T06":{"L":"单列／提权：指标单列，或明文突破加分上限","N":"指标单列","P":"special","T":"单列／提权","C":"sp","Q":["华科引入【指标单列】机制：竞赛最高奖获得者可不参与排名、直接获得推免名额（如数模、智能汽车、电赛、机械创新、机器人大赛、挑战杯等）。"],"U":"https://ugs.hust.edu.cn/info/1095/1042.htm"},"uestc|T07":{"L":"最高档（该校最高一级）","N":"最高档 B1 类名单内（全球总决赛及亚洲区域赛）","P":"top","T":"最高档","C":"top","Q":["成电 B1 类完整名单：挑战杯、全国大学生电子设计竞赛（含嵌入式、信息安全、模拟专题）、数学建模、美国大学生数学建模、智能汽车、机械创新设计、机器人大赛（Robocon、RoboMasters）、信息安全大赛、ICPC/ACM（全球总决赛及亚洲区域赛）、国际遗传工程机器设计大赛（iGEM）、光电设计竞赛。"],"U":"https://sose.uestc.edu.cn/__local/B/C1/7E/2D78F8525730A75E6224511D63D_18A049B3_50B3C.pdf"},"njupt|T07":{"L":"第二档","N":"落在 B 类","P":"second","T":"第二档","C":"sec","Q":["ICPC、智能汽车、机械创新、集创赛、嵌入式大赛、蓝桥杯、光电设计等全部落在 B 类。"],"U":"https://bhs.njupt.edu.cn/_upload/article/files/f9/3b/699e966e4669a27dae025f4e75f2/225213f0-3e9e-4334-9f28-7f2247ef6d40.pdf"},"cust|T07":{"L":"已登记该赛事，但原文未给出档位","N":"被归入「学科创新」类，属类别而非档位","P":"unspecific","T":"已登记·未给档","C":"weak","Q":["长春理工文学院清单中，同一批赛事（含大唐杯、嵌入式、集创赛、智能车、光电、蓝桥杯、4C、ICPC 等）被标为「学科创新」，说明该校把电子信息类赛事普遍视为学科创新类。"],"U":"https://sls.cust.edu.cn/docs/2022-08/49151a29deff45fdbfde71401772eff8.pdf"},"uestc|T08":{"L":"明确不在最高档（有反证，原文未给出具体档位）","N":"关键反证：明确不含在其最高档 B1 类名单内","P":"not_top","T":"不在最高档","C":"not","Q":["关键反证：成电 B1 类中【不含】集创赛、信科赛（原大唐杯）、嵌入式芯片与系统设计竞赛、蓝桥杯、4C。","蓝桥杯：北邮 A 级、成电 B1 类无此赛、中北其他赛事（省级）、合工大参照 B 类、长春理工「学科创新」、上海大学自动化专业目录内且标注仅限 2027 年使用"],"U":"https://sose.uestc.edu.cn/__local/B/C1/7E/2D78F8525730A75E6224511D63D_18A049B3_50B3C.pdf"},"bupt|T08":{"L":"第三档及以下","N":"A 级即该校第三档","P":"third_plus","T":"第三档及以下","C":"sec","Q":["A 级（第三档）包含蓝桥杯、全国大学生光电设计竞赛、「大唐杯」全国大学生移动通信5G技术大赛、华为ICT大赛、中国高校计算机大赛、RoboCom。","蓝桥杯：北邮 A 级、成电 B1 类无此赛、中北其他赛事（省级）、合工大参照 B 类、长春理工「学科创新」、上海大学自动化专业目录内且标注仅限 2027 年使用"],"U":"https://baoyanxize.oss-cn-hangzhou.aliyuncs.com/%E5%8C%97%E4%BA%AC%E9%82%AE%E7%94%B5%E5%A4%A7%E5%AD%A6%E7%90%86%E5%AD%A6%E9%99%A22022%E4%BF%9D%E7%A0%94%E5%8A%A0%E5%88%86%E3%80%81%E4%BF%9D%E7%A0%94%E8%A6%81%E6%B1%82%E7%BB%86%E5%88%99.pdf"},"njupt|T08":{"L":"第二档","N":"落在 B 类","P":"second","T":"第二档","C":"sec","Q":["ICPC、智能汽车、机械创新、集创赛、嵌入式大赛、蓝桥杯、光电设计等全部落在 B 类。"],"U":"https://bhs.njupt.edu.cn/_upload/article/files/f9/3b/699e966e4669a27dae025f4e75f2/225213f0-3e9e-4334-9f28-7f2247ef6d40.pdf"},"cust|T08":{"L":"已登记该赛事，但原文未给出档位","N":"归入「学科创新」类","P":"unspecific","T":"已登记·未给档","C":"weak","Q":["长春理工文学院清单中，同一批赛事（含大唐杯、嵌入式、集创赛、智能车、光电、蓝桥杯、4C、ICPC 等）被标为「学科创新」，说明该校把电子信息类赛事普遍视为学科创新类。","蓝桥杯：北邮 A 级、成电 B1 类无此赛、中北其他赛事（省级）、合工大参照 B 类、长春理工「学科创新」、上海大学自动化专业目录内且标注仅限 2027 年使用"],"U":"https://sls.cust.edu.cn/docs/2022-08/49151a29deff45fdbfde71401772eff8.pdf"},"shu|T08":{"L":"仅见院级目录：出现在学院/专业清单中，不构成校级档位","N":"仅出现在机电学院自动化专业与电气专业院级清单中，且条目自带「仅限推荐 2027 年免试攻读研究生使用」的时效限制","P":"college_only","T":"仅院级目录","C":"weak","Q":["上海大学最独特的地方是【把「时限」写进了竞赛目录条目本身】：机电工程与自动化学院自动化专业与电气工程专业的清单中，「蓝桥杯全国软件和信息技术专业人才大赛（仅限推荐 2027 年免试攻读研究生使用）」。"],"U":"http://scicol.shu.edu.cn/PDF1/20250903-4.pdf"},"hfut|T08":{"L":"第三档及以下","N":"清单外赛事「参照 B 类」处理，即参照省教育厅 B 类目录（省部级）","P":"third_plus","T":"第三档及以下","C":"sec","Q":["蓝桥杯 → 参照 B 类；","其中「蓝桥杯」的主办单位标注为「工业和信息化部人才交流中心」→ 与赛事官方自述的蓝桥杯主办信息（中国软件行业协会指导、蓝桥杯组委会主办）存在差异，是又一个「高校对赛事属性的描述与赛事官方自述不一致」的样本。","蓝桥杯：北邮 A 级、成电 B1 类无此赛、中北其他赛事（省级）、合工大参照 B 类、长春理工「学科创新」、上海大学自动化专业目录内且标注仅限 2027 年使用"],"U":"https://cxcyc.hfut.edu.cn/info/1007/6227.htm"},"uestc|T09":{"L":"明确不在最高档（有反证，原文未给出具体档位）","N":"关键反证：不含在其最高档 B1 类名单内","P":"not_top","T":"不在最高档","C":"not","Q":["关键反证：成电 B1 类中【不含】集创赛、信科赛（原大唐杯）、嵌入式芯片与系统设计竞赛、蓝桥杯、4C。","集创赛：北邮 A+ 级、成电 B1 类无此赛（但在成电计算机学院 2026 届细则中亦未出现）、南邮 B 类、桂电（目录内）、重邮重点赛道（官网新闻提及获 22 项奖）、上海大学自动化专业目录内、哈理工材料学院目录内"],"U":"https://sose.uestc.edu.cn/__local/B/C1/7E/2D78F8525730A75E6224511D63D_18A049B3_50B3C.pdf"},"bupt|T09":{"L":"第二档","N":"A+ 级即该校第二档","P":"second","T":"第二档","C":"sec","Q":["北邮 A+ 级（第二档）包含集创赛、智能汽车竞赛；","→ 集创赛在北邮属第二档，在成电 B1 类中根本不存在。","集创赛：北邮 A+ 级、成电 B1 类无此赛（但在成电计算机学院 2026 届细则中亦未出现）、南邮 B 类、桂电（目录内）、重邮重点赛道（官网新闻提及获 22 项奖）、上海大学自动化专业目录内、哈理工材料学院目录内"],"U":"https://baoyanxize.oss-cn-hangzhou.aliyuncs.com/%E5%8C%97%E4%BA%AC%E9%82%AE%E7%94%B5%E5%A4%A7%E5%AD%A6%E7%90%86%E5%AD%A6%E9%99%A22022%E4%BF%9D%E7%A0%94%E5%8A%A0%E5%88%86%E3%80%81%E4%BF%9D%E7%A0%94%E8%A6%81%E6%B1%82%E7%BB%86%E5%88%99.pdf"},"njupt|T09":{"L":"第二档","N":"落在 B 类","P":"second","T":"第二档","C":"sec","Q":["ICPC、智能汽车、机械创新、集创赛、嵌入式大赛、蓝桥杯、光电设计等全部落在 B 类。","集创赛：北邮 A+ 级、成电 B1 类无此赛（但在成电计算机学院 2026 届细则中亦未出现）、南邮 B 类、桂电（目录内）、重邮重点赛道（官网新闻提及获 22 项奖）、上海大学自动化专业目录内、哈理工材料学院目录内"],"U":"https://bhs.njupt.edu.cn/_upload/article/files/f9/3b/699e966e4669a27dae025f4e75f2/225213f0-3e9e-4334-9f28-7f2247ef6d40.pdf"},"cqupt|T09":{"L":"已登记该赛事，但原文未给出档位","N":"官网新闻显示为该赛重点赛道（第十届获 22 项奖，历史最好），但未给出档位","P":"unspecific","T":"已登记·未给档","C":"weak","Q":["重邮官网新闻显示其在「第十届全国大学生集成电路创新创业大赛总决赛」创历史最好成绩，拿 22 项奖 → 集创赛是重邮的重点赛道。","集创赛：北邮 A+ 级、成电 B1 类无此赛（但在成电计算机学院 2026 届细则中亦未出现）、南邮 B 类、桂电（目录内）、重邮重点赛道（官网新闻提及获 22 项奖）、上海大学自动化专业目录内、哈理工材料学院目录内"],"U":"https://cmys2.cqupt.edu.cn/info/1038/7542.htm"},"cust|T09":{"L":"已登记该赛事，但原文未给出档位","N":"归入「学科创新」类","P":"unspecific","T":"已登记·未给档","C":"weak","Q":["长春理工文学院清单中，同一批赛事（含大唐杯、嵌入式、集创赛、智能车、光电、蓝桥杯、4C、ICPC 等）被标为「学科创新」，说明该校把电子信息类赛事普遍视为学科创新类。"],"U":"https://sls.cust.edu.cn/docs/2022-08/49151a29deff45fdbfde71401772eff8.pdf"},"shu|T09":{"L":"仅见院级目录：出现在学院/专业清单中，不构成校级档位","N":"仅见自动化专业院级清单","P":"college_only","T":"仅院级目录","C":"weak","Q":["上大是【院级按专业分别制定目录】的一例：机电工程与自动化学院为自动化专业、电气工程及其自动化专业、智能制造工程类分别列出三张不同的竞赛目录，条目不同（自动化专业含智能车、机器人、集创赛、嵌入式；"],"U":"http://scicol.shu.edu.cn/PDF1/20250903-4.pdf"},"uestc|T10":{"L":"最高档（该校最高一级）","N":"最高档 B1 类名单内","P":"top","T":"最高档","C":"top","Q":["成电 B1 类完整名单：挑战杯、全国大学生电子设计竞赛（含嵌入式、信息安全、模拟专题）、数学建模、美国大学生数学建模、智能汽车、机械创新设计、机器人大赛（Robocon、RoboMasters）、信息安全大赛、ICPC/ACM（全球总决赛及亚洲区域赛）、国际遗传工程机器设计大赛（iGEM）、光电设计竞赛。"],"U":"https://sose.uestc.edu.cn/__local/B/C1/7E/2D78F8525730A75E6224511D63D_18A049B3_50B3C.pdf"},"bupt|T10":{"L":"第三档及以下","N":"A 级即该校第三档","P":"third_plus","T":"第三档及以下","C":"sec","Q":["A 级（第三档）包含蓝桥杯、全国大学生光电设计竞赛、「大唐杯」全国大学生移动通信5G技术大赛、华为ICT大赛、中国高校计算机大赛、RoboCom。"],"U":"https://baoyanxize.oss-cn-hangzhou.aliyuncs.com/%E5%8C%97%E4%BA%AC%E9%82%AE%E7%94%B5%E5%A4%A7%E5%AD%A6%E7%90%86%E5%AD%A6%E9%99%A22022%E4%BF%9D%E7%A0%94%E5%8A%A0%E5%88%86%E3%80%81%E4%BF%9D%E7%A0%94%E8%A6%81%E6%B1%82%E7%BB%86%E5%88%99.pdf"},"njupt|T10":{"L":"第二档","N":"落在 B 类","P":"second","T":"第二档","C":"sec","Q":["ICPC、智能汽车、机械创新、集创赛、嵌入式大赛、蓝桥杯、光电设计等全部落在 B 类。"],"U":"https://bhs.njupt.edu.cn/_upload/article/files/f9/3b/699e966e4669a27dae025f4e75f2/225213f0-3e9e-4334-9f28-7f2247ef6d40.pdf"},"cust|T10":{"L":"已登记该赛事，但原文未给出档位","N":"归入「学科创新」类","P":"unspecific","T":"已登记·未给档","C":"weak","Q":["长春理工文学院清单中，同一批赛事（含大唐杯、嵌入式、集创赛、智能车、光电、蓝桥杯、4C、ICPC 等）被标为「学科创新」，说明该校把电子信息类赛事普遍视为学科创新类。"],"U":"https://sls.cust.edu.cn/docs/2022-08/49151a29deff45fdbfde71401772eff8.pdf"},"xupt|T10":{"L":"已登记该赛事，但原文未给出档位","N":"命中「学校认定的学科竞赛目录」存在且含此赛（校内选拔赛报道），但目录原文本次未命中","P":"unspecific","T":"已登记·未给档","C":"weak","Q":["《第八届全国大学生光电设计竞赛（西北区赛）西安邮电大学校内选拔赛》报道","西邮存在「学校认定的学科竞赛目录」，且把全国大学生光电设计竞赛列入，但本次检索未命中该目录原文 → 如实计入「部分命中」，不推测其分级命名法。"],"U":"https://dianxin.xiyou.edu.cn/info/1158/3534.htm"},"uestc|T11":{"L":"最高档（该校最高一级）","N":"最高档 B1 类名单内（含信息安全大赛、电赛信息安全专题）","P":"top","T":"最高档","C":"top","Q":["成电 B1 类完整名单：挑战杯、全国大学生电子设计竞赛（含嵌入式、信息安全、模拟专题）、数学建模、美国大学生数学建模、智能汽车、机械创新设计、机器人大赛（Robocon、RoboMasters）、信息安全大赛、ICPC/ACM（全球总决赛及亚洲区域赛）、国际遗传工程机器设计大赛（iGEM）、光电设计竞赛。","全国大学生信息安全竞赛：成电 B1 类内、北邮 A 级、南邮 B 类、北航 A 级"],"U":"https://sose.uestc.edu.cn/__local/B/C1/7E/2D78F8525730A75E6224511D63D_18A049B3_50B3C.pdf"},"njupt|T11":{"L":"第二档","N":"落在 B 类","P":"second","T":"第二档","C":"sec","Q":["全国大学生信息安全竞赛：成电 B1 类内、北邮 A 级、南邮 B 类、北航 A 级"],"U":"https://bhs.njupt.edu.cn/_upload/article/files/f9/3b/699e966e4669a27dae025f4e75f2/225213f0-3e9e-4334-9f28-7f2247ef6d40.pdf"},"shu|T11":{"L":"仅见院级目录：出现在学院/专业清单中，不构成校级档位","N":"仅见电气专业院级清单","P":"college_only","T":"仅院级目录","C":"weak","Q":["电气专业含中国高校计算机大赛、信息安全竞赛等）。"],"U":"http://scicol.shu.edu.cn/PDF1/20250903-4.pdf"},"uestc|T12":{"L":"最高档（该校最高一级）","N":"最高档 B1 类名单内","P":"top","T":"最高档","C":"top","Q":["成电 B1 类完整名单：挑战杯、全国大学生电子设计竞赛（含嵌入式、信息安全、模拟专题）、数学建模、美国大学生数学建模、智能汽车、机械创新设计、机器人大赛（Robocon、RoboMasters）、信息安全大赛、ICPC/ACM（全球总决赛及亚洲区域赛）、国际遗传工程机器设计大赛（iGEM）、光电设计竞赛。"],"U":"https://sose.uestc.edu.cn/__local/B/C1/7E/2D78F8525730A75E6224511D63D_18A049B3_50B3C.pdf"},"uestc|T13":{"L":"明确不在最高档（有反证，原文未给出具体档位）","N":"明确不含在其最高档 B1 类名单内","P":"not_top","T":"不在最高档","C":"not","Q":["关键反证：成电 B1 类中【不含】集创赛、信科赛（原大唐杯）、嵌入式芯片与系统设计竞赛、蓝桥杯、4C。"],"U":"https://sose.uestc.edu.cn/__local/B/C1/7E/2D78F8525730A75E6224511D63D_18A049B3_50B3C.pdf"},"cust|T13":{"L":"已登记该赛事，但原文未给出档位","N":"归入「学科创新」类","P":"unspecific","T":"已登记·未给档","C":"weak","Q":["长春理工文学院清单中，同一批赛事（含大唐杯、嵌入式、集创赛、智能车、光电、蓝桥杯、4C、ICPC 等）被标为「学科创新」，说明该校把电子信息类赛事普遍视为学科创新类。"],"U":"https://sls.cust.edu.cn/docs/2022-08/49151a29deff45fdbfde71401772eff8.pdf"},"xupt|T13":{"L":"已登记该赛事，但原文未给出档位","N":"该校通知按「教育部认可目录内赛事」口径承认该赛，但未给档位","P":"unspecific","T":"已登记·未给档","C":"weak","Q":["《关于组织参加2025年第十八届中国大学生计算机设计大赛西北地区赛的通知》","西邮关键反证：一篇 2026 年的通知把中国大学生计算机设计大赛说成「教育部认可的《全国普通高校大学生竞赛分析报告》中竞赛目录内赛事」，而实际上 4C 位于 84 项名单第 25 位、由中国大学生计算机设计大赛组织委员会主办、「教育部教指委创办」而非「教育部认可」。"],"U":"https://xiyou.edu.cn/info/2104/83874.htm"},"uestc|T14":{"L":"明确不在最高档（有反证，原文未给出具体档位）","N":"明确不含在其最高档 B1 类名单内","P":"not_top","T":"不在最高档","C":"not","Q":["成电 B1 类完整名单：挑战杯、全国大学生电子设计竞赛（含嵌入式、信息安全、模拟专题）、数学建模、美国大学生数学建模、智能汽车、机械创新设计、机器人大赛（Robocon、RoboMasters）、信息安全大赛、ICPC/ACM（全球总决赛及亚洲区域赛）、国际遗传工程机器设计大赛（iGEM）、光电设计竞赛。","关键反证：成电 B1 类中【不含】集创赛、信科赛（原大唐杯）、嵌入式芯片与系统设计竞赛、蓝桥杯、4C。"],"U":"https://sose.uestc.edu.cn/__local/B/C1/7E/2D78F8525730A75E6224511D63D_18A049B3_50B3C.pdf"},"njupt|T14":{"L":"第二档","N":"落在 B 类","P":"second","T":"第二档","C":"sec","Q":["ICPC、智能汽车、机械创新、集创赛、嵌入式大赛、蓝桥杯、光电设计等全部落在 B 类。"],"U":"https://bhs.njupt.edu.cn/_upload/article/files/f9/3b/699e966e4669a27dae025f4e75f2/225213f0-3e9e-4334-9f28-7f2247ef6d40.pdf"},"cust|T14":{"L":"已登记该赛事，但原文未给出档位","N":"归入「学科创新」类","P":"unspecific","T":"已登记·未给档","C":"weak","Q":["长春理工文学院清单中，同一批赛事（含大唐杯、嵌入式、集创赛、智能车、光电、蓝桥杯、4C、ICPC 等）被标为「学科创新」，说明该校把电子信息类赛事普遍视为学科创新类。"],"U":"https://sls.cust.edu.cn/docs/2022-08/49151a29deff45fdbfde71401772eff8.pdf"},"shu|T14":{"L":"仅见院级目录：出现在学院/专业清单中，不构成校级档位","N":"仅见自动化专业院级清单","P":"college_only","T":"仅院级目录","C":"weak","Q":["上大是【院级按专业分别制定目录】的一例：机电工程与自动化学院为自动化专业、电气工程及其自动化专业、智能制造工程类分别列出三张不同的竞赛目录，条目不同（自动化专业含智能车、机器人、集创赛、嵌入式；"],"U":"http://scicol.shu.edu.cn/PDF1/20250903-4.pdf"},"uestc|T15":{"L":"明确不在最高档（有反证，原文未给出具体档位）","N":"明确不含在其最高档 B1 类名单内","P":"not_top","T":"不在最高档","C":"not","Q":["关键反证：成电 B1 类中【不含】集创赛、信科赛（原大唐杯）、嵌入式芯片与系统设计竞赛、蓝桥杯、4C。"],"U":"https://sose.uestc.edu.cn/__local/B/C1/7E/2D78F8525730A75E6224511D63D_18A049B3_50B3C.pdf"},"bupt|T15":{"L":"第三档及以下","N":"A 级即该校第三档","P":"third_plus","T":"第三档及以下","C":"sec","Q":["A 级（第三档）包含蓝桥杯、全国大学生光电设计竞赛、「大唐杯」全国大学生移动通信5G技术大赛、华为ICT大赛、中国高校计算机大赛、RoboCom。"],"U":"https://baoyanxize.oss-cn-hangzhou.aliyuncs.com/%E5%8C%97%E4%BA%AC%E9%82%AE%E7%94%B5%E5%A4%A7%E5%AD%A6%E7%90%86%E5%AD%A6%E9%99%A22022%E4%BF%9D%E7%A0%94%E5%8A%A0%E5%88%86%E3%80%81%E4%BF%9D%E7%A0%94%E8%A6%81%E6%B1%82%E7%BB%86%E5%88%99.pdf"},"cust|T15":{"L":"已登记该赛事，但原文未给出档位","N":"归入「学科创新」类","P":"unspecific","T":"已登记·未给档","C":"weak","Q":["长春理工文学院清单中，同一批赛事（含大唐杯、嵌入式、集创赛、智能车、光电、蓝桥杯、4C、ICPC 等）被标为「学科创新」，说明该校把电子信息类赛事普遍视为学科创新类。"],"U":"https://sls.cust.edu.cn/docs/2022-08/49151a29deff45fdbfde71401772eff8.pdf"},"bupt|T16":{"L":"第三档及以下","N":"A 级即该校第三档","P":"third_plus","T":"第三档及以下","C":"sec","Q":["A 级（第三档）包含蓝桥杯、全国大学生光电设计竞赛、「大唐杯」全国大学生移动通信5G技术大赛、华为ICT大赛、中国高校计算机大赛、RoboCom。"],"U":"https://baoyanxize.oss-cn-hangzhou.aliyuncs.com/%E5%8C%97%E4%BA%AC%E9%82%AE%E7%94%B5%E5%A4%A7%E5%AD%A6%E7%90%86%E5%AD%A6%E9%99%A22022%E4%BF%9D%E7%A0%94%E5%8A%A0%E5%88%86%E3%80%81%E4%BF%9D%E7%A0%94%E8%A6%81%E6%B1%82%E7%BB%86%E5%88%99.pdf"},"uestc|T17":{"L":"最高档（该校最高一级）","N":"最高档 B1 类名单内","P":"top","T":"最高档","C":"top","Q":["成电 B1 类完整名单：挑战杯、全国大学生电子设计竞赛（含嵌入式、信息安全、模拟专题）、数学建模、美国大学生数学建模、智能汽车、机械创新设计、机器人大赛（Robocon、RoboMasters）、信息安全大赛、ICPC/ACM（全球总决赛及亚洲区域赛）、国际遗传工程机器设计大赛（iGEM）、光电设计竞赛。"],"U":"https://sose.uestc.edu.cn/__local/B/C1/7E/2D78F8525730A75E6224511D63D_18A049B3_50B3C.pdf"},"njupt|T17":{"L":"第二档","N":"落在 B 类","P":"second","T":"第二档","C":"sec","Q":["ICPC、智能汽车、机械创新、集创赛、嵌入式大赛、蓝桥杯、光电设计等全部落在 B 类。"],"U":"https://bhs.njupt.edu.cn/_upload/article/files/f9/3b/699e966e4669a27dae025f4e75f2/225213f0-3e9e-4334-9f28-7f2247ef6d40.pdf"},"hust|T17":{"L":"单列／提权：指标单列，或明文突破加分上限","N":"指标单列","P":"special","T":"单列／提权","C":"sp","Q":["华科引入【指标单列】机制：竞赛最高奖获得者可不参与排名、直接获得推免名额（如数模、智能汽车、电赛、机械创新、机器人大赛、挑战杯等）。"],"U":"https://ugs.hust.edu.cn/info/1095/1042.htm"},"uestc|T18":{"L":"最高档（该校最高一级）","N":"最高档 B1 类名单内（Robocon、RoboMasters）","P":"top","T":"最高档","C":"top","Q":["成电 B1 类完整名单：挑战杯、全国大学生电子设计竞赛（含嵌入式、信息安全、模拟专题）、数学建模、美国大学生数学建模、智能汽车、机械创新设计、机器人大赛（Robocon、RoboMasters）、信息安全大赛、ICPC/ACM（全球总决赛及亚洲区域赛）、国际遗传工程机器设计大赛（iGEM）、光电设计竞赛。"],"U":"https://sose.uestc.edu.cn/__local/B/C1/7E/2D78F8525730A75E6224511D63D_18A049B3_50B3C.pdf"},"hust|T18":{"L":"单列／提权：指标单列，或明文突破加分上限","N":"指标单列","P":"special","T":"单列／提权","C":"sp","Q":["华科引入【指标单列】机制：竞赛最高奖获得者可不参与排名、直接获得推免名额（如数模、智能汽车、电赛、机械创新、机器人大赛、挑战杯等）。"],"U":"https://ugs.hust.edu.cn/info/1095/1042.htm"},"hfut|T18":{"L":"第三档及以下","N":"清单外赛事「参照安徽省大学生学科和技能竞赛 A 类赛事」加分（省级顶格）","P":"third_plus","T":"第三档及以下","C":"sec","Q":["学院对清单外赛事的处理方式是「参照安徽省大学生学科和技能竞赛 A 类赛事」或「参照 B 类赛事」加分，并逐条注明主办单位，例如：全国大学生机器人大赛 RoboMaster → 参照 A 类；"],"U":"https://cxcyc.hfut.edu.cn/info/1007/6227.htm"}}};
+(function(){
+  var sa=document.getElementById('sa'), sb=document.getElementById('sb');
+  var tb=document.getElementById('tb'), thA=document.getElementById('th-a'), thB=document.getElementById('th-b');
+  var kN=['k-cover','k-same','k-diff','k-half'].reduce(function(o,k){o[k]=document.getElementById(k);return o;},{});
+  var en=document.getElementById('en');
+  var byId={}; D.schools.forEach(function(s){byId[s.id]=s;});
+
+  function opts(sel, def){
+    D.schools.forEach(function(s){
+      var o=document.createElement('option');
+      o.value=s.id; o.textContent=s.name+'（落位 '+s.n+' 项）';
+      if(s.id===def) o.selected=true;
+      sel.appendChild(o);
+    });
+  }
+  opts(sa, "uestc");
+  opts(sb, "njupt");
+
+  function cell(a, cid){
+    var v=D.cells[a+'|'+cid];
+    if(!v) return '<span class="pos-b weak">未读到</span>';
+    var n=v.N ? '<div class="note">'+esc(v.N)+'</div>' : '';
+    var qs=(v.Q&&v.Q.length)
+      ? '<details class="q"><summary>原文 '+v.Q.length+' 条</summary><div class="qt">'+
+        v.Q.map(function(t){return '<div class="qi">'+esc(t)+'</div>';}).join('')+
+        (v.U?'<a class="qu" data-h="'+esc(v.U)+'" target="_blank" rel="noopener">'+esc(v.U)+'</a>':'')+
+        '</div></details>'
+      : '';
+    return '<span class="pos-b '+esc(v.C)+'">'+esc(v.T)+'</span>'+n+qs;
+  }
+  function esc(s){
+    return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+
+  function render(){
+    var a=sa.value, b=sb.value;
+    thA.textContent=byId[a]?byId[a].name:'学校 A';
+    thB.textContent=byId[b]?byId[b].name:'学校 B';
+    var cov=0,same=0,diff=0,half=0,none=0,rows='',strip='';
+    D.comps.forEach(function(c){
+      var va=D.cells[a+'|'+c.id], vb=D.cells[b+'|'+c.id];
+      var k,t;
+      if(va&&vb){ cov++; if(va.P===vb.P){k='same';t='一致';same++;} else {k='diff';t='不同';diff++;} }
+      else if(va||vb){ k='half'; t='仅一方'; half++; }
+      else { k='none'; t='两校均无'; none++; }
+      strip+='<i class="'+k+'" title="'+esc(c.id+' '+c.name)+'：'+t+'"></i>';
+      rows+='<tr id="p-'+c.id+'" class="'+(k==='diff'?'r-diff':'')+'">'+
+        '<td class="cid">'+c.id+'</td>'+
+        '<td class="cname">'+esc(c.name)+'</td>'+
+        '<td>'+cell(a,c.id)+'</td>'+
+        '<td>'+cell(b,c.id)+'</td>'+
+        '<td class="vd '+k+'">'+t+'</td></tr>';
+    });
+    tb.innerHTML=rows;
+    var stripEl=document.getElementById('vstrip'), stripN=document.getElementById('vstrip-n');
+    if(stripEl) stripEl.innerHTML=strip;
+    if(stripN) stripN.textContent='逐项判定（共 '+D.comps.length+' 项）：一致 '+same+' · 不同 '+diff+' · 仅一方有落位 '+half+' · 两校均无 '+none;
+    // href 在渲染后赋值：模板里直接拼 href 会被链接体检当成断链读走
+    var links=tb.querySelectorAll('a[data-h]');
+    for(var i=0;i<links.length;i++) links[i].href=links[i].getAttribute('data-h');
+    kN['k-cover'].textContent=cov;
+    kN['k-same'].textContent=same;
+    kN['k-diff'].textContent=diff;
+    kN['k-half'].textContent=half;
+    /* 共同覆盖 < 4 项时不再评价"齐不齐"：与学校页"可比对对象"同一门槛，
+       一页说"这对比不了"、另一页却夸"整齐一对"，会自相矛盾。 */
+    var thin = cov>0 && cov<4;
+    var verdict = thin
+      ? '——样本太少（低于 4 项），不下"齐不齐"的判断。'
+      : (diff>same ? '——多数对不齐。' : (diff ? '。' : '——全部对得齐，是本站少见的整齐一对。'));
+    document.getElementById('vline').textContent = cov===0
+      ? '这两所学校没有可对照的共同赛事。'
+      : '共同覆盖 '+cov+' 项：位置一致 '+same+' 项，不同 '+diff+' 项' + verdict;
+    en.style.display=cov?'none':'block';
+    // 直接把选择写进地址，方便复制或截图引用
+    // 保住 hash：深链（#p-T05）和选择项要能同时存在，replaceState 时不能把 hash 丢掉
+    try{ history.replaceState(null,'','?a='+a+'&b='+b+(location.hash||'')); }catch(e){}
+  }
+
+  sa.addEventListener('change',render);
+  sb.addEventListener('change',render);
+  document.getElementById('sw').addEventListener('click',function(){
+    var t=sa.value; sa.value=sb.value; sb.value=t; render();
+  });
+
+  var q=new URLSearchParams(location.search);
+  if(q.get('a')&&byId[q.get('a')]) sa.value=q.get('a');
+  if(q.get('b')&&byId[q.get('b')]) sb.value=q.get('b');
+  /* 没有显式参数时，用对比篮里选过的两所。这样「在校页点两下加入对比 →
+     回来打开两校对照」是连着的一步，而不是要重新在两列下拉里找回自己选过的学校。 */
+  if(!q.get('a')&&window.WB){
+    var B=WB.get('basket',[]);
+    if(B[0]&&byId[B[0]]) sa.value=B[0];
+    if(B[1]&&byId[B[1]]) sb.value=B[1];
+  }
+  render();
+})();
+</script>
+<script src="assets/ui.js"></script>
+</body>
+</html>

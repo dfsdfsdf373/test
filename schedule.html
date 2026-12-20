@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赛程节奏 · 18 项赛事的一年</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzFFNEZBOCIvPjxyZWN0IHg9IjciIHk9IjE4IiB3aWR0aD0iNSIgaGVpZ2h0PSI3IiByeD0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iMTMuNSIgeT0iMTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEyIiByeD0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc4Ii8+PHJlY3QgeD0iMjAiIHk9IjciIHdpZHRoPSI1IiBoZWlnaHQ9IjE4IiByeD0iMSIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==">
+<meta name="theme-color" content="#1E4FA8">
+<meta name="color-scheme" content="light">
+<meta name="description" content="把 18 项赛事的报名、省赛、国赛按月份摆进同一张表，看哪几个月在撞车。15 项为按上一届推算、3 项有 2027 官方原文，逐条标出并附来源。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="竞赛认定口径对照">
+<meta property="og:title" content="赛程节奏 · 18 项赛事的一年">
+<meta property="og:description" content="把 18 项赛事的报名、省赛、国赛按月份摆进同一张表，看哪几个月在撞车。15 项为按上一届推算、3 项有 2027 官方原文，逐条标出并附来源。">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"赛程节奏 · 18 项赛事的一年","description":"把 18 项赛事的报名、省赛、国赛按月份摆进同一张表，看哪几个月在撞车。15 项为按上一届推算、3 项有 2027 官方原文，逐条标出并附来源。","about":{"@type":"Dataset","name":"高校竞赛认定口径对照数据集","description":"多所高校将同一批竞赛认定为不同档位的口径对照，覆盖原始认定文件的逐条抽取与相对位置映射。","variableMeasured":["认定档位","专业对口度","最高档占比","通道记录"]}}</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* 全年密度柱 */
+  .mbw{margin:14px 0 16px;padding:14px 16px 8px;border:1px solid var(--line);border-radius:10px;background:#fff;}
+  .mbhd{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin-bottom:12px;}
+  .mbhd b{font-size:13px;font-weight:600;color:var(--ink);}
+  .mbhd span{font-size:11.5px;color:var(--ink3);}
+  .mbbars{display:flex;align-items:flex-end;gap:6px;height:112px;}
+  .mbc{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;min-width:0;}
+  .mbc span{display:block;text-align:center;font-size:11.5px;line-height:1.4;color:var(--ink2);font-variant-numeric:tabular-nums;margin-bottom:3px;}
+  .mbc i{display:block;border-radius:3px 3px 0 0;background:#cfe0f3;}
+  .mbc.d0 i{background:var(--bg3);}
+  .mbc.d1 i{background:#eaf1fa;}
+  .mbc.d2 i{background:#cfe0f3;}
+  .mbc.d3 i{background:#a9c6e8;}
+  .mbc.pk i{background:var(--accent);}
+  .mbc.pk span{color:var(--accent);font-weight:600;}
+  .mbc em{display:block;text-align:center;font-style:normal;font-size:11.5px;color:var(--ink3);margin-top:4px;font-variant-numeric:tabular-nums;}
+  .mbc.pk em{color:var(--accent);font-weight:600;}
+  @media (max-width:760px){ .mbbars{gap:3px;} .mbc span{font-size:10.5px;} }
+
+  /* 矩阵：13 列，月份列只放数字，所以可以压到 30px */
+  /* 固定布局：不固定的话，第一列那句「创新大赛 · 原「互联网+」」会把列撑到 401px，
+     12 个月份列只能各分到 34px，整张表右半边空着。用 colgroup 按比例分，宽屏窄屏都稳。 */
+  .mx{font-size:12.5px;width:100%;table-layout:fixed;min-width:720px;}
+  .mx .c-en{width:21%;}
+  .mx .c-m{width:5.6%;}
+  .mx .c-mm{width:11%;}
+  .mx th,.mx td{border-bottom:1px solid var(--line);padding:0;}
+  .mx thead th{vertical-align:bottom;padding:6px 0 7px;font-weight:400;}
+  .mx .mh{text-align:center;border-bottom:2px solid var(--line);}
+  .mx .mh{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums;text-align:center;}
+  .mx tfoot td{border-top:1px solid var(--line);border-bottom:0;padding:6px 0;
+    text-align:center;font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums;}
+  .mx tfoot .fn{font-size:11px;color:var(--ink3);padding-right:10px;}
+  /* 全局 th 是 nowrap（表格里大多数表头该一行），这里要覆盖：
+     长赛事名在 21% 宽度里必须能折行，否则被右边的月份格盖掉。 */
+  .mx .en{text-align:left;padding:6px 10px 6px 0;font-weight:400;line-height:1.45;white-space:normal;}
+  .mx .en a{color:var(--link-ink);text-decoration:none;font-size:13px;}
+  .mx .en a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;}
+  .mx .en i{font-style:normal;font-size:10.5px;color:var(--ink3);margin-left:5px;font-variant-numeric:tabular-nums;}
+  .mx .mc{height:28px;text-align:center;position:relative;}
+  .mx .mc.d0{background:#fcfcfa;}
+  .mx .mc.d1{background:#eaf1fa;}
+  .mx .mc.d2{background:#cfe0f3;}
+  .mx .mc.d3{background:#a9c6e8;}
+  .mx .mc b{font-size:11px;font-weight:600;color:var(--accent);}
+  /* 主赛段：不做整格描边——描边在浅色格上像个「空框」，读起来像缺数据。
+     改成底边一道 3px 实线：既不与底色深浅抢，又能一眼扫出同一行的落点。 */
+  .mx .mc.is-main::after{content:"";position:absolute;left:1px;right:1px;bottom:2px;height:3px;background:var(--accent);}
+  .mx .mm{white-space:nowrap;padding-left:10px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums;text-align:right;}
+  .mx tbody tr:hover .en a{color:var(--accent);}
+  .mx tbody tr:target{background:var(--accent-bg);}
+  .legend{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:10px 0 0;font-size:11.5px;color:var(--ink3);}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-2px;}
+  .legend .lm{background:#fff!important;position:relative;}
+  .legend .lm::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:3px;background:var(--accent);}
+  .bz{display:inline-block;font-size:10.5px;line-height:1.6;padding:0 5px;border-radius:3px;margin-left:6px;font-weight:400;white-space:nowrap;}
+  .bz.o{background:var(--accent-bg);color:var(--accent);}
+  .bz.c{background:var(--bg3);color:var(--ink3);}
+  /* 逐月卡 */
+  .mcards{display:grid;gap:8px;margin:16px 0 0;}
+  .mcard{border:1px solid var(--line);border-radius:8px;background:var(--bg);overflow:hidden;}
+  .mcard>summary{display:block;padding:0;cursor:pointer;list-style:none;font-size:13px;}
+  .mcard>summary::-webkit-details-marker{display:none;}
+  .mcard>summary::marker{content:"";}
+  .mcard .sh{display:grid;grid-template-columns:16px 58px 1fr 120px;align-items:center;gap:12px;padding:10px 14px;}
+  .mcard>summary:hover .sh{background:var(--bg2);}
+  .arw{position:relative;width:11px;height:11px;justify-self:center;}
+  .arw::before,.arw::after{content:"";position:absolute;background:var(--ink3);border-radius:1px;}
+  .arw::before{left:0;top:5px;width:11px;height:1.5px;}
+  .arw::after{left:4.75px;top:0;width:1.5px;height:11px;}
+  .mcard[open] .arw::after{display:none;}
+  .mcard .mt2{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .mcard .mc2{color:var(--ink3);font-size:12px;}
+  .mbar{display:block;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;}
+  .mbar i{display:block;height:100%;background:var(--accent-line);border-radius:3px;}
+  .mlist{list-style:none;margin:0;padding:0 14px 12px;border-top:1px dashed var(--line);}
+  .mrow{display:grid;grid-template-columns:96px 110px 1fr auto;gap:10px;align-items:baseline;
+    padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.6;}
+  .mrow:last-child{border-bottom:0;}
+  .mrow .mn{color:var(--link-ink);text-decoration:none;font-weight:600;}
+  .mrow .mn:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;}
+  .mrow .ms{color:var(--ink2);}
+  .mrow .mt{color:var(--ink3);font-size:11.5px;}
+  .mrow.empty{display:block;color:var(--ink3);font-size:12px;line-height:1.75;}
+  .mrow.empty b{color:var(--ink2);font-weight:600;}
+  /* 来源 */
+  .srcg{border-top:1px solid var(--line);padding:12px 0 8px;}
+  .srcg:first-child{border-top:0;}
+  .srcg h4{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--ink);}
+  .srcmet{margin:0 0 6px;font-size:11.5px;color:var(--ink3);}
+  .srcl{margin:0;padding-left:18px;font-size:11.5px;line-height:1.85;color:var(--ink3);}
+  .srcl a{color:var(--link-ink);text-decoration:none;}
+  .srcl a:hover{text-decoration:underline;text-underline-offset:2px;}
+  .today{margin:16px 0 0;border:1px solid var(--line);border-left:3px solid var(--accent);
+    background:var(--bg2);border-radius:8px;padding:12px 16px;font-size:13px;line-height:1.75;color:var(--ink2);}
+  .today b{color:var(--ink);}
+  .today .tnum{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent);}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+  @media (max-width:760px){
+    .mcard .sh{grid-template-columns:14px 52px 1fr;gap:8px;}
+    .mbar{display:none;}
+    .mrow{grid-template-columns:1fr;gap:2px;}
+    .mrow .mt{grid-column:1/-1;}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="wrap"><div class="sheet">
+  <nav class="nav"><a href="index.html">首页</a><span class="sp">/</span><a href="explore.html">全部学校</a><span class="sp">/</span><a href="c/index.html">赛事索引</a><span class="sp">/</span><a href="compare.html">跨校对比</a><span class="sp">/</span><a href="decide.html">决策工作表</a><span class="sp">/</span><a href="method.html">方法</a><span class="sp">/</span><a href="quality.html">数据质量</a><span class="sp">/</span><a href="map.html">站点地图</a></nav><nav class="subnav" aria-label="证据与细节"><a href="list84.html">84 名单</a><span class="sp">·</span><a href="naming.html">命名法</a><span class="sp">·</span><a href="labels.html">标签对照</a><span class="sp">·</span><a href="pair.html">两校对照</a><span class="sp">·</span><span aria-current="page">赛程节奏</span><span class="sp">·</span><a href="path.html">单赛道</a><span class="sp">·</span><a href="about.html">关于</a><span class="secnow" id="secnow"></span></nav>
+  <header>
+    <div class="kicker">竞赛认定口径 · 时间维度</div>
+    <h1>赛程节奏：18 项赛事，撞在哪几个月</h1>
+    <p class="sub">赛事页回答「这项怎么认、怎么进」，这一页只回答一件事：<b>把它们摊在同一条时间轴上，哪几个月在撞车</b>。撞车不是让你放弃，是让你提前知道要同时准备几件事。</p>
+    <div class="meta">
+      <span class="chip">18 项赛事</span>
+      <span class="chip">12 个月 · 学年轴</span>
+      <span class="chip">赛程截止 <b>2026-10-31</b></span>
+    </div>
+  </header>
+<main id="main">
+
+  <div class="toc"><span class="toclb">章节</span><a href="#s01">01 全年矩阵：一行一项，一列一月</a><a href="#s02">02 逐月清单：这个月有哪些事</a><a href="#s03">03 口径、缺口与来源</a></div>
+  <h2 id="s01"><span class="n">01</span>全年矩阵：一行一项，一列一月</h2>
+  <p class="lede">横轴是学年（9 月—次年 8 月），不是公历年。这批赛事大多跨年——12 月报名、次年 4 月省赛、8 月国赛。<b>按 1—12 月排，会把同一条赛程的两端拆到两个年度里看</b>。</p>
+  <p>格子颜色越深＝<b>这个月并行的事项越多</b>；格里的数字是该月有几次阶段动作（≥2 时才写）。带蓝框的格子是这项赛事的<b>主赛段月份</b>——那是结构化字段里唯一百分之百可靠的位置，不来自文字解析。</p>
+  <div class="mbw" role="img" aria-label="9 月 4 项，10 月 6 项，11 月 7 项，12 月 4 项，1 月 4 项，2 月 5 项，3 月 7 项，4 月 8 项，5 月 12 项，6 月 10 项，7 月 11 项，8 月 9 项">
+    <div class="mbhd"><b>每月并行的赛事数</b><span>按赛事去重 · 峰值在 5 月（12 项）</span></div>
+    <div class="mbbars"><div class="mbc d3" title="9 月：4 项赛事有赛段在推进"><span>4</span><i style="height:29px"></i><em>9</em></div><div class="mbc d3" title="10 月：6 项赛事有赛段在推进"><span>6</span><i style="height:43px"></i><em>10</em></div><div class="mbc d3" title="11 月：7 项赛事有赛段在推进"><span>7</span><i style="height:50px"></i><em>11</em></div><div class="mbc d3" title="12 月：4 项赛事有赛段在推进"><span>4</span><i style="height:29px"></i><em>12</em></div><div class="mbc d3" title="1 月：4 项赛事有赛段在推进"><span>4</span><i style="height:29px"></i><em>1</em></div><div class="mbc d3" title="2 月：5 项赛事有赛段在推进"><span>5</span><i style="height:36px"></i><em>2</em></div><div class="mbc d3" title="3 月：7 项赛事有赛段在推进"><span>7</span><i style="height:50px"></i><em>3</em></div><div class="mbc d3" title="4 月：8 项赛事有赛段在推进"><span>8</span><i style="height:57px"></i><em>4</em></div><div class="mbc d3 pk" title="5 月：12 项赛事有赛段在推进"><span>12</span><i style="height:86px"></i><em>5</em></div><div class="mbc d3" title="6 月：10 项赛事有赛段在推进"><span>10</span><i style="height:72px"></i><em>6</em></div><div class="mbc d3" title="7 月：11 项赛事有赛段在推进"><span>11</span><i style="height:79px"></i><em>7</em></div><div class="mbc d3" title="8 月：9 项赛事有赛段在推进"><span>9</span><i style="height:65px"></i><em>8</em></div></div>
+  </div>
+  <div class="tbl-wrap">
+  <table class="mx">
+    <caption class="sr">18 项赛事在 9 月至次年 8 月各月的阶段分布，末列为该赛事主赛段所在年月。</caption>
+    <colgroup><col class="c-en"><col class="c-m"><col class="c-m"><col class="c-m"><col class="c-m"><col class="c-m"><col class="c-m"><col class="c-m"><col class="c-m"><col class="c-m"><col class="c-m"><col class="c-m"><col class="c-m"><col class="c-mm"></colgroup>
+    <thead><tr><th class="en" scope="col">赛事</th><th class="mh" scope="col">9</th><th class="mh" scope="col">10</th><th class="mh" scope="col">11</th><th class="mh" scope="col">12</th><th class="mh" scope="col">1</th><th class="mh" scope="col">2</th><th class="mh" scope="col">3</th><th class="mh" scope="col">4</th><th class="mh" scope="col">5</th><th class="mh" scope="col">6</th><th class="mh" scope="col">7</th><th class="mh" scope="col">8</th><th class="mm" scope="col">主赛段</th></tr></thead>
+    <tbody><tr id="r-T01">
+    <th scope="row" class="en"><a href="c/T01.html">创新大赛 · 原「互联网+」</a><i>T01</i></th>
+    <td class="mc d2" title="创新大赛 · 原「互联网+」 · 9 月 · 报名、校级初赛 / 省级复赛">
+      <b>2</b><span class="sr">报名、校级初赛 / 省级复赛</span></td><td class="mc d1" title="创新大赛 · 原「互联网+」 · 10 月 · 校级初赛 / 省级复赛">
+      <b></b><span class="sr">校级初赛 / 省级复赛</span></td><td class="mc d1 is-main" title="创新大赛 · 原「互联网+」 · 11 月 · 全国总决赛">
+      <b></b><span class="sr">全国总决赛</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d2" title="创新大赛 · 原「互联网+」 · 8 月 · 报名、校级初赛 / 省级复赛">
+      <b>2</b><span class="sr">报名、校级初赛 / 省级复赛</span></td>
+    <td class="mm">2027-11<span class="bz c">惯例</span></td>
+  </tr><tr id="r-T02">
+    <th scope="row" class="en"><a href="c/T02.html">挑战杯</a><i>T02</i></th>
+    <td class="mc d0"><span class="sr">无</span></td><td class="mc d1" title="挑战杯 · 10 月 · 全国终审决赛">
+      <b></b><span class="sr">全国终审决赛</span></td><td class="mc d1 is-main" title="挑战杯 · 11 月 · 全国终审决赛">
+      <b></b><span class="sr">全国终审决赛</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d1" title="挑战杯 · 5 月 · 校级初赛">
+      <b></b><span class="sr">校级初赛</span></td><td class="mc d1" title="挑战杯 · 6 月 · 省级复赛">
+      <b></b><span class="sr">省级复赛</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td>
+    <td class="mm">2027-11<span class="bz c">惯例</span></td>
+  </tr><tr id="r-T03">
+    <th scope="row" class="en"><a href="c/T03.html">国赛数模 · CUMCM</a><i>T03</i></th>
+    <td class="mc d1 is-main" title="国赛数模 · CUMCM · 9 月 · 竞赛">
+      <b></b><span class="sr">竞赛</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d1" title="国赛数模 · CUMCM · 5 月 · 报名（各校统一组织）">
+      <b></b><span class="sr">报名（各校统一组织）</span></td><td class="mc d1" title="国赛数模 · CUMCM · 6 月 · 报名（各校统一组织）">
+      <b></b><span class="sr">报名（各校统一组织）</span></td><td class="mc d1" title="国赛数模 · CUMCM · 7 月 · 报名（各校统一组织）">
+      <b></b><span class="sr">报名（各校统一组织）</span></td><td class="mc d1" title="国赛数模 · CUMCM · 8 月 · 报名（各校统一组织）">
+      <b></b><span class="sr">报名（各校统一组织）</span></td>
+    <td class="mm">2027-09<span class="bz o">原文</span></td>
+  </tr><tr id="r-T04">
+    <th scope="row" class="en"><a href="c/T04.html">美赛 · MCM/ICM</a><i>T04</i></th>
+    <td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d2 is-main" title="美赛 · MCM/ICM · 1 月 · 报名（顾问注册）、正式赛（四天窗口）">
+      <b>2</b><span class="sr">报名（顾问注册）、正式赛（四天窗口）</span></td><td class="mc d1" title="美赛 · MCM/ICM · 2 月 · 正式赛（四天窗口）">
+      <b></b><span class="sr">正式赛（四天窗口）</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td>
+    <td class="mm">2027-01<span class="bz o">原文</span></td>
+  </tr><tr id="r-T05">
+    <th scope="row" class="en"><a href="c/T05.html">电赛 · NUEDC</a><i>T05</i></th>
+    <td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d1 is-main" title="电赛 · NUEDC · 7 月 · 赛区测评 / 全国赛">
+      <b></b><span class="sr">赛区测评 / 全国赛</span></td><td class="mc d1" title="电赛 · NUEDC · 8 月 · 赛区测评 / 全国赛">
+      <b></b><span class="sr">赛区测评 / 全国赛</span></td>
+    <td class="mm">2027-07<span class="bz o">原文</span></td>
+  </tr><tr id="r-T06">
+    <th scope="row" class="en"><a href="c/T06.html">智能车</a><i>T06</i></th>
+    <td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d1" title="智能车 · 4 月 · 校内赛 / 省赛">
+      <b></b><span class="sr">校内赛 / 省赛</span></td><td class="mc d1" title="智能车 · 5 月 · 校内赛 / 省赛">
+      <b></b><span class="sr">校内赛 / 省赛</span></td><td class="mc d1" title="智能车 · 6 月 · 校内赛 / 省赛">
+      <b></b><span class="sr">校内赛 / 省赛</span></td><td class="mc d1" title="智能车 · 7 月 · 分区赛">
+      <b></b><span class="sr">分区赛</span></td><td class="mc d1 is-main" title="智能车 · 8 月 · 全国总决赛">
+      <b></b><span class="sr">全国总决赛</span></td>
+    <td class="mm">2027-08<span class="bz c">惯例</span></td>
+  </tr><tr id="r-T07">
+    <th scope="row" class="en"><a href="c/T07.html">ICPC</a><i>T07</i></th>
+    <td class="mc d1" title="ICPC · 9 月 · 网络预选赛">
+      <b></b><span class="sr">网络预选赛</span></td><td class="mc d1 is-main" title="ICPC · 10 月 · 亚洲区域赛">
+      <b></b><span class="sr">亚洲区域赛</span></td><td class="mc d1" title="ICPC · 11 月 · 亚洲区域赛">
+      <b></b><span class="sr">亚洲区域赛</span></td><td class="mc d1" title="ICPC · 12 月 · 亚洲区域赛">
+      <b></b><span class="sr">亚洲区域赛</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td>
+    <td class="mm">2027-10<span class="bz c">惯例</span></td>
+  </tr><tr id="r-T08">
+    <th scope="row" class="en"><a href="c/T08.html">蓝桥杯 · 原「软件和信息技术专业人才大赛」</a><i>T08</i></th>
+    <td class="mc d0"><span class="sr">无</span></td><td class="mc d1" title="蓝桥杯 · 原「软件和信息技术专业人才大赛」 · 10 月 · 报名">
+      <b></b><span class="sr">报名</span></td><td class="mc d1" title="蓝桥杯 · 原「软件和信息技术专业人才大赛」 · 11 月 · 报名">
+      <b></b><span class="sr">报名</span></td><td class="mc d1" title="蓝桥杯 · 原「软件和信息技术专业人才大赛」 · 12 月 · 报名">
+      <b></b><span class="sr">报名</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d1" title="蓝桥杯 · 原「软件和信息技术专业人才大赛」 · 4 月 · 省赛">
+      <b></b><span class="sr">省赛</span></td><td class="mc d1" title="蓝桥杯 · 原「软件和信息技术专业人才大赛」 · 5 月 · 全国总决赛">
+      <b></b><span class="sr">全国总决赛</span></td><td class="mc d1 is-main" title="蓝桥杯 · 原「软件和信息技术专业人才大赛」 · 6 月 · 全国总决赛">
+      <b></b><span class="sr">全国总决赛</span></td><td class="mc d1" title="蓝桥杯 · 原「软件和信息技术专业人才大赛」 · 7 月 · 颁奖典礼">
+      <b></b><span class="sr">颁奖典礼</span></td><td class="mc d0"><span class="sr">无</span></td>
+    <td class="mm">2027-06<span class="bz c">惯例</span></td>
+  </tr><tr id="r-T09">
+    <th scope="row" class="en"><a href="c/T09.html">集创赛</a><i>T09</i></th>
+    <td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d1" title="集创赛 · 1 月 · 报名">
+      <b></b><span class="sr">报名</span></td><td class="mc d1" title="集创赛 · 2 月 · 报名">
+      <b></b><span class="sr">报名</span></td><td class="mc d1" title="集创赛 · 3 月 · 报名">
+      <b></b><span class="sr">报名</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d2" title="集创赛 · 5 月 · 校内选拔（可选）、初赛作品提交 / 评审">
+      <b>2</b><span class="sr">校内选拔（可选）、初赛作品提交 / 评审</span></td><td class="mc d1" title="集创赛 · 6 月 · 分赛区决赛">
+      <b></b><span class="sr">分赛区决赛</span></td><td class="mc d1" title="集创赛 · 7 月 · 分赛区决赛">
+      <b></b><span class="sr">分赛区决赛</span></td><td class="mc d1 is-main" title="集创赛 · 8 月 · 全国总决赛">
+      <b></b><span class="sr">全国总决赛</span></td>
+    <td class="mm">2027-08<span class="bz c">惯例</span></td>
+  </tr><tr id="r-T10">
+    <th scope="row" class="en"><a href="c/T10.html">光电赛</a><i>T10</i></th>
+    <td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d1" title="光电赛 · 3 月 · 校内选拔">
+      <b></b><span class="sr">校内选拔</span></td><td class="mc d1" title="光电赛 · 4 月 · 校内选拔">
+      <b></b><span class="sr">校内选拔</span></td><td class="mc d2" title="光电赛 · 5 月 · 校内选拔、分区赛（七大区）">
+      <b>2</b><span class="sr">校内选拔、分区赛（七大区）</span></td><td class="mc d2 is-main" title="光电赛 · 6 月 · 分区赛（七大区）、全国总决赛">
+      <b>2</b><span class="sr">分区赛（七大区）、全国总决赛</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td>
+    <td class="mm">2027-06<span class="bz c">惯例</span></td>
+  </tr><tr id="r-T11">
+    <th scope="row" class="en"><a href="c/T11.html">信安赛 · CISCN</a><i>T11</i></th>
+    <td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d1" title="信安赛 · CISCN · 5 月 · 报名">
+      <b></b><span class="sr">报名</span></td><td class="mc d1" title="信安赛 · CISCN · 6 月 · 报名">
+      <b></b><span class="sr">报名</span></td><td class="mc d2" title="信安赛 · CISCN · 7 月 · 报名、线上初赛 / 分赛区半决赛">
+      <b>2</b><span class="sr">报名、线上初赛 / 分赛区半决赛</span></td><td class="mc d2 is-main" title="信安赛 · CISCN · 8 月 · 线上初赛 / 分赛区半决赛、全国总决赛">
+      <b>2</b><span class="sr">线上初赛 / 分赛区半决赛、全国总决赛</span></td>
+    <td class="mm">2027-08<span class="bz c">惯例</span></td>
+  </tr><tr id="r-T12">
+    <th scope="row" class="en"><a href="c/T12.html">iGEM</a><i>T12</i></th>
+    <td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d1 is-main" title="iGEM · 11 月 · Grand Jamboree（现场决赛）">
+      <b></b><span class="sr">Grand Jamboree（现场决赛）</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d1" title="iGEM · 1 月 · 队伍注册">
+      <b></b><span class="sr">队伍注册</span></td><td class="mc d1" title="iGEM · 2 月 · 队伍注册">
+      <b></b><span class="sr">队伍注册</span></td><td class="mc d1" title="iGEM · 3 月 · 队伍注册">
+      <b></b><span class="sr">队伍注册</span></td><td class="mc d1" title="iGEM · 4 月 · 队伍注册">
+      <b></b><span class="sr">队伍注册</span></td><td class="mc d1" title="iGEM · 5 月 · 队伍注册">
+      <b></b><span class="sr">队伍注册</span></td><td class="mc d1" title="iGEM · 6 月 · 队伍注册">
+      <b></b><span class="sr">队伍注册</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td>
+    <td class="mm">2027-11<span class="bz c">惯例</span></td>
+  </tr><tr id="r-T13">
+    <th scope="row" class="en"><a href="c/T13.html">4C</a><i>T13</i></th>
+    <td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d1" title="4C · 3 月 · 校级赛 / 省级赛">
+      <b></b><span class="sr">校级赛 / 省级赛</span></td><td class="mc d1" title="4C · 4 月 · 校级赛 / 省级赛">
+      <b></b><span class="sr">校级赛 / 省级赛</span></td><td class="mc d1" title="4C · 5 月 · 校级赛 / 省级赛">
+      <b></b><span class="sr">校级赛 / 省级赛</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d1 is-main" title="4C · 7 月 · 国赛决赛（六赛区）">
+      <b></b><span class="sr">国赛决赛（六赛区）</span></td><td class="mc d1" title="4C · 8 月 · 国赛决赛（六赛区）">
+      <b></b><span class="sr">国赛决赛（六赛区）</span></td>
+    <td class="mm">2027-07<span class="bz c">惯例</span></td>
+  </tr><tr id="r-T14">
+    <th scope="row" class="en"><a href="c/T14.html">嵌入式大赛</a><i>T14</i></th>
+    <td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d1" title="嵌入式大赛 · 2 月 · 发布通知 / 报名">
+      <b></b><span class="sr">发布通知 / 报名</span></td><td class="mc d1" title="嵌入式大赛 · 3 月 · 发布通知 / 报名">
+      <b></b><span class="sr">发布通知 / 报名</span></td><td class="mc d1" title="嵌入式大赛 · 4 月 · 发布通知 / 报名">
+      <b></b><span class="sr">发布通知 / 报名</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d2" title="嵌入式大赛 · 7 月 · 作品提交、分赛区初赛与复赛">
+      <b>2</b><span class="sr">作品提交、分赛区初赛与复赛</span></td><td class="mc d1 is-main" title="嵌入式大赛 · 8 月 · 全国总决赛">
+      <b></b><span class="sr">全国总决赛</span></td>
+    <td class="mm">2027-08<span class="bz c">惯例</span></td>
+  </tr><tr id="r-T15">
+    <th scope="row" class="en"><a href="c/T15.html">信科赛 · 原「大唐杯」</a><i>T15</i></th>
+    <td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d1" title="信科赛 · 原「大唐杯」 · 12 月 · 报名">
+      <b></b><span class="sr">报名</span></td><td class="mc d1" title="信科赛 · 原「大唐杯」 · 1 月 · 报名">
+      <b></b><span class="sr">报名</span></td><td class="mc d1" title="信科赛 · 原「大唐杯」 · 2 月 · 报名">
+      <b></b><span class="sr">报名</span></td><td class="mc d2" title="信科赛 · 原「大唐杯」 · 3 月 · 报名、校赛">
+      <b>2</b><span class="sr">报名、校赛</span></td><td class="mc d1" title="信科赛 · 原「大唐杯」 · 4 月 · 省赛（选拔赛）">
+      <b></b><span class="sr">省赛（选拔赛）</span></td><td class="mc d1" title="信科赛 · 原「大唐杯」 · 5 月 · 省赛（选拔赛）">
+      <b></b><span class="sr">省赛（选拔赛）</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d1 is-main" title="信科赛 · 原「大唐杯」 · 7 月 · 全国总决赛">
+      <b></b><span class="sr">全国总决赛</span></td><td class="mc d0"><span class="sr">无</span></td>
+    <td class="mm">2027-07<span class="bz c">惯例</span></td>
+  </tr><tr id="r-T16">
+    <th scope="row" class="en"><a href="c/T16.html">华为 ICT</a><i>T16</i></th>
+    <td class="mc d1" title="华为 ICT · 9 月 · 报名">
+      <b></b><span class="sr">报名</span></td><td class="mc d1" title="华为 ICT · 10 月 · 报名">
+      <b></b><span class="sr">报名</span></td><td class="mc d2" title="华为 ICT · 11 月 · 报名、校赛 / 省赛">
+      <b>2</b><span class="sr">报名、校赛 / 省赛</span></td><td class="mc d1" title="华为 ICT · 12 月 · 校赛 / 省赛">
+      <b></b><span class="sr">校赛 / 省赛</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d1" title="华为 ICT · 3 月 · 中国总决赛">
+      <b></b><span class="sr">中国总决赛</span></td><td class="mc d1" title="华为 ICT · 4 月 · 中国总决赛">
+      <b></b><span class="sr">中国总决赛</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d1 is-main" title="华为 ICT · 6 月 · 全球总决赛">
+      <b></b><span class="sr">全球总决赛</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td>
+    <td class="mm">2027-06<span class="bz c">惯例</span></td>
+  </tr><tr id="r-T17">
+    <th scope="row" class="en"><a href="c/T17.html">机械创新 · UMIC</a><i>T17</i></th>
+    <td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d1" title="机械创新 · UMIC · 5 月 · 省级预赛">
+      <b></b><span class="sr">省级预赛</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d1 is-main" title="机械创新 · UMIC · 7 月 · 全国决赛">
+      <b></b><span class="sr">全国决赛</span></td><td class="mc d0"><span class="sr">无</span></td>
+    <td class="mm">2028-07<span class="bz c">惯例</span></td>
+  </tr><tr id="r-T18">
+    <th scope="row" class="en"><a href="c/T18.html">RoboMaster</a><i>T18</i></th>
+    <td class="mc d0"><span class="sr">无</span></td><td class="mc d1" title="RoboMaster · 10 月 · 报名">
+      <b></b><span class="sr">报名</span></td><td class="mc d1" title="RoboMaster · 11 月 · 报名">
+      <b></b><span class="sr">报名</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d0"><span class="sr">无</span></td><td class="mc d1" title="RoboMaster · 5 月 · 区域赛">
+      <b></b><span class="sr">区域赛</span></td><td class="mc d1" title="RoboMaster · 6 月 · 区域赛">
+      <b></b><span class="sr">区域赛</span></td><td class="mc d1" title="RoboMaster · 7 月 · 复活赛">
+      <b></b><span class="sr">复活赛</span></td><td class="mc d2 is-main" title="RoboMaster · 8 月 · 复活赛、全国赛">
+      <b>2</b><span class="sr">复活赛、全国赛</span></td>
+    <td class="mm">2027-08<span class="bz c">惯例</span></td>
+  </tr></tbody>
+    <tfoot><tr><th class="en fn" scope="row">当月事项</th><td>4</td><td>6</td><td>7</td><td>4</td><td>4</td><td>5</td><td>7</td><td>8</td><td>12</td><td>10</td><td>11</td><td>9</td><td class="mm"></td></tr></tfoot>
+  </table>
+  </div>
+  <div class="legend">
+    <span><i style="background:#fcfcfa;box-shadow:inset 0 0 0 1px var(--line)"></i>0 项</span>
+    <span><i style="background:#eaf1fa"></i>1 项</span>
+    <span><i style="background:#cfe0f3"></i>2—3 项</span>
+    <span><i style="background:#a9c6e8"></i>4 项以上</span>
+    <span><i class="lm" style="background:#fff"></i>主赛段所在月</span>
+  </div>
+  <p class="muted">最挤的是 <b>5 月、7 月、6 月</b>（分别 12 项 / 11 项 / 10 项）。这张表<b>不区分原文与惯例</b>，颜色只用来说「几件事」；每条到底是原文还是推算，见 §02 逐条标注。</p>
+
+  <div class="today" id="today" hidden></div>
+
+  <h2 id="s02"><span class="n">02</span>逐月清单：这个月有哪些事</h2>
+  <p class="lede">点开任意一个月，看该月落在其中的阶段原文。<b>标签「原文」＝官网已发布 2027 赛程并写明月，「惯例」＝2027 未发布、按上一届推算</b>。两者用途不同：原文可以据此排计划，惯例只适合用来判断「大概在什么季节」。</p>
+  <div class="mcards"><details class="mcard" data-m="9">
+    <summary><span class="sh">
+      <span class="arw" aria-hidden="true"></span>
+      <span class="mt2">9 月</span>
+      <span class="mc2">4 项赛事 · 5 个阶段</span>
+      <span class="mbar" aria-hidden="true"><i style="width:33%"></i></span>
+    </span></summary>
+    <ul class="mlist"><li class="mrow">
+        <a class="mn" href="c/T01.html" title="中国国际大学生创新大赛（原「互联网+」）">创新大赛</a>
+        <span class="ms">报名</span>
+        <span class="mt">8 月中旬—9 月下旬（2026 年系统 8 月 10 日开放、9 月 25 日 12 时截止）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T01.html" title="中国国际大学生创新大赛（原「互联网+」）">创新大赛</a>
+        <span class="ms">校级初赛 / 省级复赛</span>
+        <span class="mt">8—10 月（省复赛 10 月 25 日前完成）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T03.html" title="全国大学生数学建模竞赛">国赛数模</a>
+        <span class="ms">竞赛</span>
+        <span class="mt">9 月中下旬，连续 3 天</span>
+        <span class="bz o">原文</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T07.html" title="ACM-ICPC 国际大学生程序设计竞赛">ICPC</a>
+        <span class="ms">网络预选赛</span>
+        <span class="mt">9 月上旬与中旬（两场）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T16.html" title="华为 ICT 大赛">华为 ICT</a>
+        <span class="ms">报名</span>
+        <span class="mt">9—11 月（2026 届：实践赛、挑战赛 10 月 31 日截止，创新/编程/教学赛 11 月 30 日）</span>
+        <span class="bz c">惯例</span>
+      </li></ul>
+  </details><details class="mcard" data-m="10" open>
+    <summary><span class="sh">
+      <span class="arw" aria-hidden="true"></span>
+      <span class="mt2">10 月</span>
+      <span class="mc2">6 项赛事 · 6 个阶段</span>
+      <span class="mbar" aria-hidden="true"><i style="width:50%"></i></span>
+    </span></summary>
+    <ul class="mlist"><li class="mrow">
+        <a class="mn" href="c/T01.html" title="中国国际大学生创新大赛（原「互联网+」）">创新大赛</a>
+        <span class="ms">校级初赛 / 省级复赛</span>
+        <span class="mt">8—10 月（省复赛 10 月 25 日前完成）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T02.html" title="「挑战杯」系列（课外学术科技作品竞赛 / 创业计划竞赛）">挑战杯</a>
+        <span class="ms">全国终审决赛</span>
+        <span class="mt">10 月底—11 月初（2026 年为 10 月 30 日—11 月 2 日）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T07.html" title="ACM-ICPC 国际大学生程序设计竞赛">ICPC</a>
+        <span class="ms">亚洲区域赛</span>
+        <span class="mt">10 月中旬—12 月中旬（八站）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T08.html" title="蓝桥杯全国大学生软件和信息技术大赛">蓝桥杯</a>
+        <span class="ms">报名</span>
+        <span class="mt">10 月下旬—12 月中旬</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T16.html" title="华为 ICT 大赛">华为 ICT</a>
+        <span class="ms">报名</span>
+        <span class="mt">9—11 月（2026 届：实践赛、挑战赛 10 月 31 日截止，创新/编程/教学赛 11 月 30 日）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T18.html" title="全国大学生机器人大赛（RoboMaster / RoboCon）">RoboMaster</a>
+        <span class="ms">报名</span>
+        <span class="mt">10 月底—11 月上旬（约 1 周）</span>
+        <span class="bz c">惯例</span>
+      </li></ul>
+  </details><details class="mcard" data-m="11">
+    <summary><span class="sh">
+      <span class="arw" aria-hidden="true"></span>
+      <span class="mt2">11 月</span>
+      <span class="mc2">7 项赛事 · 8 个阶段</span>
+      <span class="mbar" aria-hidden="true"><i style="width:58%"></i></span>
+    </span></summary>
+    <ul class="mlist"><li class="mrow">
+        <a class="mn" href="c/T01.html" title="中国国际大学生创新大赛（原「互联网+」）">创新大赛</a>
+        <span class="ms">全国总决赛</span>
+        <span class="mt">11 月</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T02.html" title="「挑战杯」系列（课外学术科技作品竞赛 / 创业计划竞赛）">挑战杯</a>
+        <span class="ms">全国终审决赛</span>
+        <span class="mt">10 月底—11 月初（2026 年为 10 月 30 日—11 月 2 日）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T07.html" title="ACM-ICPC 国际大学生程序设计竞赛">ICPC</a>
+        <span class="ms">亚洲区域赛</span>
+        <span class="mt">10 月中旬—12 月中旬（八站）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T08.html" title="蓝桥杯全国大学生软件和信息技术大赛">蓝桥杯</a>
+        <span class="ms">报名</span>
+        <span class="mt">10 月下旬—12 月中旬</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T12.html" title="国际遗传工程机器设计大赛（iGEM）">iGEM</a>
+        <span class="ms">Grand Jamboree（现场决赛）</span>
+        <span class="mt">11 月（2026 年为 11 月 13—16 日，巴黎）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T16.html" title="华为 ICT 大赛">华为 ICT</a>
+        <span class="ms">报名</span>
+        <span class="mt">9—11 月（2026 届：实践赛、挑战赛 10 月 31 日截止，创新/编程/教学赛 11 月 30 日）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T16.html" title="华为 ICT 大赛">华为 ICT</a>
+        <span class="ms">校赛 / 省赛</span>
+        <span class="mt">11—12 月</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T18.html" title="全国大学生机器人大赛（RoboMaster / RoboCon）">RoboMaster</a>
+        <span class="ms">报名</span>
+        <span class="mt">10 月底—11 月上旬（约 1 周）</span>
+        <span class="bz c">惯例</span>
+      </li></ul>
+  </details><details class="mcard" data-m="12">
+    <summary><span class="sh">
+      <span class="arw" aria-hidden="true"></span>
+      <span class="mt2">12 月</span>
+      <span class="mc2">4 项赛事 · 4 个阶段</span>
+      <span class="mbar" aria-hidden="true"><i style="width:33%"></i></span>
+    </span></summary>
+    <ul class="mlist"><li class="mrow">
+        <a class="mn" href="c/T07.html" title="ACM-ICPC 国际大学生程序设计竞赛">ICPC</a>
+        <span class="ms">亚洲区域赛</span>
+        <span class="mt">10 月中旬—12 月中旬（八站）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T08.html" title="蓝桥杯全国大学生软件和信息技术大赛">蓝桥杯</a>
+        <span class="ms">报名</span>
+        <span class="mt">10 月下旬—12 月中旬</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T15.html" title="大学生新一代信息通信科技大赛">信科赛</a>
+        <span class="ms">报名</span>
+        <span class="mt">12 月下旬—3 月上旬（3 月 10 日截止）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T16.html" title="华为 ICT 大赛">华为 ICT</a>
+        <span class="ms">校赛 / 省赛</span>
+        <span class="mt">11—12 月</span>
+        <span class="bz c">惯例</span>
+      </li></ul>
+  </details><details class="mcard" data-m="1">
+    <summary><span class="sh">
+      <span class="arw" aria-hidden="true"></span>
+      <span class="mt2">1 月</span>
+      <span class="mc2">4 项赛事 · 5 个阶段</span>
+      <span class="mbar" aria-hidden="true"><i style="width:33%"></i></span>
+    </span></summary>
+    <ul class="mlist"><li class="mrow">
+        <a class="mn" href="c/T04.html" title="美国大学生数学建模竞赛（MCM/ICM）">美赛</a>
+        <span class="ms">报名（顾问注册）</span>
+        <span class="mt">至 2027 年 1 月 28 日 15:00（美东）</span>
+        <span class="bz o">原文</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T04.html" title="美国大学生数学建模竞赛（MCM/ICM）">美赛</a>
+        <span class="ms">正式赛（四天窗口）</span>
+        <span class="mt">2027 年 1 月 28 日 17:00 起，至 2 月 1 日 20:00 止（美东）</span>
+        <span class="bz o">原文</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T09.html" title="全国大学生集成电路创新创业大赛">集创赛</a>
+        <span class="ms">报名</span>
+        <span class="mt">1—3 月（3 月 31 日截止）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T12.html" title="国际遗传工程机器设计大赛（iGEM）">iGEM</a>
+        <span class="ms">队伍注册</span>
+        <span class="mt">1—6 月（2026 年晚注册截止 6 月 4 日）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T15.html" title="大学生新一代信息通信科技大赛">信科赛</a>
+        <span class="ms">报名</span>
+        <span class="mt">12 月下旬—3 月上旬（3 月 10 日截止）</span>
+        <span class="bz c">惯例</span>
+      </li></ul>
+  </details><details class="mcard" data-m="2">
+    <summary><span class="sh">
+      <span class="arw" aria-hidden="true"></span>
+      <span class="mt2">2 月</span>
+      <span class="mc2">5 项赛事 · 5 个阶段</span>
+      <span class="mbar" aria-hidden="true"><i style="width:42%"></i></span>
+    </span></summary>
+    <ul class="mlist"><li class="mrow">
+        <a class="mn" href="c/T04.html" title="美国大学生数学建模竞赛（MCM/ICM）">美赛</a>
+        <span class="ms">正式赛（四天窗口）</span>
+        <span class="mt">2027 年 1 月 28 日 17:00 起，至 2 月 1 日 20:00 止（美东）</span>
+        <span class="bz o">原文</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T09.html" title="全国大学生集成电路创新创业大赛">集创赛</a>
+        <span class="ms">报名</span>
+        <span class="mt">1—3 月（3 月 31 日截止）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T12.html" title="国际遗传工程机器设计大赛（iGEM）">iGEM</a>
+        <span class="ms">队伍注册</span>
+        <span class="mt">1—6 月（2026 年晚注册截止 6 月 4 日）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T14.html" title="全国大学生嵌入式芯片与系统设计竞赛">嵌入式大赛</a>
+        <span class="ms">发布通知 / 报名</span>
+        <span class="mt">2 月上旬发布，报名截止 4 月下旬</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T15.html" title="大学生新一代信息通信科技大赛">信科赛</a>
+        <span class="ms">报名</span>
+        <span class="mt">12 月下旬—3 月上旬（3 月 10 日截止）</span>
+        <span class="bz c">惯例</span>
+      </li></ul>
+  </details><details class="mcard" data-m="3">
+    <summary><span class="sh">
+      <span class="arw" aria-hidden="true"></span>
+      <span class="mt2">3 月</span>
+      <span class="mc2">7 项赛事 · 8 个阶段</span>
+      <span class="mbar" aria-hidden="true"><i style="width:58%"></i></span>
+    </span></summary>
+    <ul class="mlist"><li class="mrow">
+        <a class="mn" href="c/T09.html" title="全国大学生集成电路创新创业大赛">集创赛</a>
+        <span class="ms">报名</span>
+        <span class="mt">1—3 月（3 月 31 日截止）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T10.html" title="全国大学生光电设计竞赛">光电赛</a>
+        <span class="ms">校内选拔</span>
+        <span class="mt">3—5 月</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T12.html" title="国际遗传工程机器设计大赛（iGEM）">iGEM</a>
+        <span class="ms">队伍注册</span>
+        <span class="mt">1—6 月（2026 年晚注册截止 6 月 4 日）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T13.html" title="中国大学生计算机设计大赛">4C</a>
+        <span class="ms">校级赛 / 省级赛</span>
+        <span class="mt">3—5 月（上推国赛截止 5 月底）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T14.html" title="全国大学生嵌入式芯片与系统设计竞赛">嵌入式大赛</a>
+        <span class="ms">发布通知 / 报名</span>
+        <span class="mt">2 月上旬发布，报名截止 4 月下旬</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T15.html" title="大学生新一代信息通信科技大赛">信科赛</a>
+        <span class="ms">报名</span>
+        <span class="mt">12 月下旬—3 月上旬（3 月 10 日截止）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T15.html" title="大学生新一代信息通信科技大赛">信科赛</a>
+        <span class="ms">校赛</span>
+        <span class="mt">3 月下旬</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T16.html" title="华为 ICT 大赛">华为 ICT</a>
+        <span class="ms">中国总决赛</span>
+        <span class="mt">次年 3—4 月</span>
+        <span class="bz c">惯例</span>
+      </li></ul>
+  </details><details class="mcard" data-m="4">
+    <summary><span class="sh">
+      <span class="arw" aria-hidden="true"></span>
+      <span class="mt2">4 月</span>
+      <span class="mc2">8 项赛事 · 8 个阶段</span>
+      <span class="mbar" aria-hidden="true"><i style="width:67%"></i></span>
+    </span></summary>
+    <ul class="mlist"><li class="mrow">
+        <a class="mn" href="c/T06.html" title="全国大学生智能汽车竞赛">智能车</a>
+        <span class="ms">校内赛 / 省赛</span>
+        <span class="mt">4—6 月</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T08.html" title="蓝桥杯全国大学生软件和信息技术大赛">蓝桥杯</a>
+        <span class="ms">省赛</span>
+        <span class="mt">4 月中下旬（软件赛 4/11—12，电子赛 4/12 与 4/25）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T10.html" title="全国大学生光电设计竞赛">光电赛</a>
+        <span class="ms">校内选拔</span>
+        <span class="mt">3—5 月</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T12.html" title="国际遗传工程机器设计大赛（iGEM）">iGEM</a>
+        <span class="ms">队伍注册</span>
+        <span class="mt">1—6 月（2026 年晚注册截止 6 月 4 日）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T13.html" title="中国大学生计算机设计大赛">4C</a>
+        <span class="ms">校级赛 / 省级赛</span>
+        <span class="mt">3—5 月（上推国赛截止 5 月底）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T14.html" title="全国大学生嵌入式芯片与系统设计竞赛">嵌入式大赛</a>
+        <span class="ms">发布通知 / 报名</span>
+        <span class="mt">2 月上旬发布，报名截止 4 月下旬</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T15.html" title="大学生新一代信息通信科技大赛">信科赛</a>
+        <span class="ms">省赛（选拔赛）</span>
+        <span class="mt">4—5 月</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T16.html" title="华为 ICT 大赛">华为 ICT</a>
+        <span class="ms">中国总决赛</span>
+        <span class="mt">次年 3—4 月</span>
+        <span class="bz c">惯例</span>
+      </li></ul>
+  </details><details class="mcard" data-m="5" open>
+    <summary><span class="sh">
+      <span class="arw" aria-hidden="true"></span>
+      <span class="mt2">5 月</span>
+      <span class="mc2">12 项赛事 · 14 个阶段</span>
+      <span class="mbar" aria-hidden="true"><i style="width:100%"></i></span>
+    </span></summary>
+    <ul class="mlist"><li class="mrow">
+        <a class="mn" href="c/T02.html" title="「挑战杯」系列（课外学术科技作品竞赛 / 创业计划竞赛）">挑战杯</a>
+        <span class="ms">校级初赛</span>
+        <span class="mt">5 月底前</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T03.html" title="全国大学生数学建模竞赛">国赛数模</a>
+        <span class="ms">报名（各校统一组织）</span>
+        <span class="mt">5—8 月</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T06.html" title="全国大学生智能汽车竞赛">智能车</a>
+        <span class="ms">校内赛 / 省赛</span>
+        <span class="mt">4—6 月</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T08.html" title="蓝桥杯全国大学生软件和信息技术大赛">蓝桥杯</a>
+        <span class="ms">全国总决赛</span>
+        <span class="mt">5 月底—6 月上旬（5/30 与 6/6 两批）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T09.html" title="全国大学生集成电路创新创业大赛">集创赛</a>
+        <span class="ms">校内选拔（可选）</span>
+        <span class="mt">5 月上旬前</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T09.html" title="全国大学生集成电路创新创业大赛">集创赛</a>
+        <span class="ms">初赛作品提交 / 评审</span>
+        <span class="mt">5 月上旬提交（5/7），5 月评审</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T10.html" title="全国大学生光电设计竞赛">光电赛</a>
+        <span class="ms">校内选拔</span>
+        <span class="mt">3—5 月</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T10.html" title="全国大学生光电设计竞赛">光电赛</a>
+        <span class="ms">分区赛（七大区）</span>
+        <span class="mt">5 月底—6 月初</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T11.html" title="全国大学生信息安全竞赛">信安赛</a>
+        <span class="ms">报名</span>
+        <span class="mt">5 月底—7 月初（2026 年作品赛 5 月 29 日—7 月 5 日）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T12.html" title="国际遗传工程机器设计大赛（iGEM）">iGEM</a>
+        <span class="ms">队伍注册</span>
+        <span class="mt">1—6 月（2026 年晚注册截止 6 月 4 日）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T13.html" title="中国大学生计算机设计大赛">4C</a>
+        <span class="ms">校级赛 / 省级赛</span>
+        <span class="mt">3—5 月（上推国赛截止 5 月底）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T15.html" title="大学生新一代信息通信科技大赛">信科赛</a>
+        <span class="ms">省赛（选拔赛）</span>
+        <span class="mt">4—5 月</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T17.html" title="全国大学生机械创新设计大赛">机械创新</a>
+        <span class="ms">省级预赛</span>
+        <span class="mt">5 月前（2026 年各赛区预赛预计 5 月前完成）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T18.html" title="全国大学生机器人大赛（RoboMaster / RoboCon）">RoboMaster</a>
+        <span class="ms">区域赛</span>
+        <span class="mt">5—6 月</span>
+        <span class="bz c">惯例</span>
+      </li></ul>
+  </details><details class="mcard" data-m="6">
+    <summary><span class="sh">
+      <span class="arw" aria-hidden="true"></span>
+      <span class="mt2">6 月</span>
+      <span class="mc2">10 项赛事 · 11 个阶段</span>
+      <span class="mbar" aria-hidden="true"><i style="width:83%"></i></span>
+    </span></summary>
+    <ul class="mlist"><li class="mrow">
+        <a class="mn" href="c/T02.html" title="「挑战杯」系列（课外学术科技作品竞赛 / 创业计划竞赛）">挑战杯</a>
+        <span class="ms">省级复赛</span>
+        <span class="mt">6 月底前</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T03.html" title="全国大学生数学建模竞赛">国赛数模</a>
+        <span class="ms">报名（各校统一组织）</span>
+        <span class="mt">5—8 月</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T06.html" title="全国大学生智能汽车竞赛">智能车</a>
+        <span class="ms">校内赛 / 省赛</span>
+        <span class="mt">4—6 月</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T08.html" title="蓝桥杯全国大学生软件和信息技术大赛">蓝桥杯</a>
+        <span class="ms">全国总决赛</span>
+        <span class="mt">5 月底—6 月上旬（5/30 与 6/6 两批）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T09.html" title="全国大学生集成电路创新创业大赛">集创赛</a>
+        <span class="ms">分赛区决赛</span>
+        <span class="mt">6—7 月</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T10.html" title="全国大学生光电设计竞赛">光电赛</a>
+        <span class="ms">分区赛（七大区）</span>
+        <span class="mt">5 月底—6 月初</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T10.html" title="全国大学生光电设计竞赛">光电赛</a>
+        <span class="ms">全国总决赛</span>
+        <span class="mt">6 月中下旬（2 天）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T11.html" title="全国大学生信息安全竞赛">信安赛</a>
+        <span class="ms">报名</span>
+        <span class="mt">5 月底—7 月初（2026 年作品赛 5 月 29 日—7 月 5 日）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T12.html" title="国际遗传工程机器设计大赛（iGEM）">iGEM</a>
+        <span class="ms">队伍注册</span>
+        <span class="mt">1—6 月（2026 年晚注册截止 6 月 4 日）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T16.html" title="华为 ICT 大赛">华为 ICT</a>
+        <span class="ms">全球总决赛</span>
+        <span class="mt">次年 6 月（2026 年 6 月 2—5 日，深圳）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T18.html" title="全国大学生机器人大赛（RoboMaster / RoboCon）">RoboMaster</a>
+        <span class="ms">区域赛</span>
+        <span class="mt">5—6 月</span>
+        <span class="bz c">惯例</span>
+      </li></ul>
+  </details><details class="mcard" data-m="7">
+    <summary><span class="sh">
+      <span class="arw" aria-hidden="true"></span>
+      <span class="mt2">7 月</span>
+      <span class="mc2">11 项赛事 · 13 个阶段</span>
+      <span class="mbar" aria-hidden="true"><i style="width:92%"></i></span>
+    </span></summary>
+    <ul class="mlist"><li class="mrow">
+        <a class="mn" href="c/T03.html" title="全国大学生数学建模竞赛">国赛数模</a>
+        <span class="ms">报名（各校统一组织）</span>
+        <span class="mt">5—8 月</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T05.html" title="全国大学生电子设计竞赛">电赛</a>
+        <span class="ms">赛区测评 / 全国赛</span>
+        <span class="mt">7 月下旬—8 月</span>
+        <span class="bz o">原文</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T06.html" title="全国大学生智能汽车竞赛">智能车</a>
+        <span class="ms">分区赛</span>
+        <span class="mt">7 月中下旬（各赛区 7/15—8/2）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T08.html" title="蓝桥杯全国大学生软件和信息技术大赛">蓝桥杯</a>
+        <span class="ms">颁奖典礼</span>
+        <span class="mt">7 月中旬</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T09.html" title="全国大学生集成电路创新创业大赛">集创赛</a>
+        <span class="ms">分赛区决赛</span>
+        <span class="mt">6—7 月</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T11.html" title="全国大学生信息安全竞赛">信安赛</a>
+        <span class="ms">报名</span>
+        <span class="mt">5 月底—7 月初（2026 年作品赛 5 月 29 日—7 月 5 日）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T11.html" title="全国大学生信息安全竞赛">信安赛</a>
+        <span class="ms">线上初赛 / 分赛区半决赛</span>
+        <span class="mt">7—8 月上旬（作品赛线上初评 7 月 11—25 日）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T13.html" title="中国大学生计算机设计大赛">4C</a>
+        <span class="ms">国赛决赛（六赛区）</span>
+        <span class="mt">7 月中旬—8 月中旬</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T14.html" title="全国大学生嵌入式芯片与系统设计竞赛">嵌入式大赛</a>
+        <span class="ms">作品提交</span>
+        <span class="mt">7 月上旬</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T14.html" title="全国大学生嵌入式芯片与系统设计竞赛">嵌入式大赛</a>
+        <span class="ms">分赛区初赛与复赛</span>
+        <span class="mt">7 月</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T15.html" title="大学生新一代信息通信科技大赛">信科赛</a>
+        <span class="ms">全国总决赛</span>
+        <span class="mt">7 月中旬（5 天）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T17.html" title="全国大学生机械创新设计大赛">机械创新</a>
+        <span class="ms">全国决赛</span>
+        <span class="mt">7 月（2026 年决赛 7 月）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T18.html" title="全国大学生机器人大赛（RoboMaster / RoboCon）">RoboMaster</a>
+        <span class="ms">复活赛</span>
+        <span class="mt">7—8 月</span>
+        <span class="bz c">惯例</span>
+      </li></ul>
+  </details><details class="mcard" data-m="8">
+    <summary><span class="sh">
+      <span class="arw" aria-hidden="true"></span>
+      <span class="mt2">8 月</span>
+      <span class="mc2">9 项赛事 · 12 个阶段</span>
+      <span class="mbar" aria-hidden="true"><i style="width:75%"></i></span>
+    </span></summary>
+    <ul class="mlist"><li class="mrow">
+        <a class="mn" href="c/T01.html" title="中国国际大学生创新大赛（原「互联网+」）">创新大赛</a>
+        <span class="ms">报名</span>
+        <span class="mt">8 月中旬—9 月下旬（2026 年系统 8 月 10 日开放、9 月 25 日 12 时截止）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T01.html" title="中国国际大学生创新大赛（原「互联网+」）">创新大赛</a>
+        <span class="ms">校级初赛 / 省级复赛</span>
+        <span class="mt">8—10 月（省复赛 10 月 25 日前完成）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T03.html" title="全国大学生数学建模竞赛">国赛数模</a>
+        <span class="ms">报名（各校统一组织）</span>
+        <span class="mt">5—8 月</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T05.html" title="全国大学生电子设计竞赛">电赛</a>
+        <span class="ms">赛区测评 / 全国赛</span>
+        <span class="mt">7 月下旬—8 月</span>
+        <span class="bz o">原文</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T06.html" title="全国大学生智能汽车竞赛">智能车</a>
+        <span class="ms">全国总决赛</span>
+        <span class="mt">8 月下旬（3 天）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T09.html" title="全国大学生集成电路创新创业大赛">集创赛</a>
+        <span class="ms">全国总决赛</span>
+        <span class="mt">8 月下旬</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T11.html" title="全国大学生信息安全竞赛">信安赛</a>
+        <span class="ms">线上初赛 / 分赛区半决赛</span>
+        <span class="mt">7—8 月上旬（作品赛线上初评 7 月 11—25 日）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T11.html" title="全国大学生信息安全竞赛">信安赛</a>
+        <span class="ms">全国总决赛</span>
+        <span class="mt">8 月中下旬（2026 年作品赛 8 月中旬、创新实践能力赛 8 月 29—30 日）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T13.html" title="中国大学生计算机设计大赛">4C</a>
+        <span class="ms">国赛决赛（六赛区）</span>
+        <span class="mt">7 月中旬—8 月中旬</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T14.html" title="全国大学生嵌入式芯片与系统设计竞赛">嵌入式大赛</a>
+        <span class="ms">全国总决赛</span>
+        <span class="mt">8 月中旬（4 天）</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T18.html" title="全国大学生机器人大赛（RoboMaster / RoboCon）">RoboMaster</a>
+        <span class="ms">复活赛</span>
+        <span class="mt">7—8 月</span>
+        <span class="bz c">惯例</span>
+      </li><li class="mrow">
+        <a class="mn" href="c/T18.html" title="全国大学生机器人大赛（RoboMaster / RoboCon）">RoboMaster</a>
+        <span class="ms">全国赛</span>
+        <span class="mt">8 月上旬（约 6 天）</span>
+        <span class="bz c">惯例</span>
+      </li></ul>
+  </details></div>
+
+  <h2 id="s03"><span class="n">03</span>口径、缺口与来源</h2>
+  <p><b>18 项里 3 项有 2027 官方原文、15 项按上一届推算。</b>这不是采集不力，而是 2027 的日程本来就还没发布——按项目一贯的算法，惯例值单独标出、不与原文值混排，也不拿它冒充确定信息。另有 4 个阶段没有画进矩阵（T05 校内选拔 → 集训队、T07 东亚区决赛、T12 项目执行与 Wiki 提交、T17 校级选拔）：它们要么各校时间不统一，要么不是能按月定位的选拔赛段（跨学年、属于工作期、或是洲际赛而非全国决赛），按项目纪律不硬填。</p>
+  <p>月份是从阶段的文字描述里解析出来的（「8 月中旬—9 月下旬」→ 8、9 月），解析规则与首页年度密度图<b>共用同一份实现</b>，所以两页不会互相打架。解析只按月，不按日：所有「中旬」「底」都折叠成整月，这一页不承担「哪天截止」的判断。</p>
+  <p><b>这一页不推算备赛周期。</b>数据里没有「准备一项需要几个月」这个字段，所以这里不写「提前 3 个月开始」这类话——那是编的。它只把月份摆在这里，什么时候开始是你自己的判断；真要落到单赛道，<a href="path.html">17 节点的路径图</a>里给了电赛从报名到国赛的完整闸门。</p>
+  <details class="derive">
+    <summary>18 项赛事的来源清单（33 条）</summary>
+    <div class="srcbody"><div class="srcg">
+    <h4>T01 中国国际大学生创新大赛（原「互联网+」）<span class="bz c">惯例</span></h4>
+    <p class="srcmet">主赛段 2027-11 · 全国总决赛（2026 年在南京） · 按 2026 届推算</p>
+    <ul class="srcl"><li>教育部关于举办中国国际大学生创新大赛（2026）的通知（赛程安排：报名、初赛复赛、总决赛） · <a href="https://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html" target="_blank" rel="noopener">www.moe.gov.cn/srcsite/A08/s5672/202607/t2026073</a></li><li>全国大学生创业服务网（报名时间与赛道设置） · <a href="https://cy.ncss.cn/" target="_blank" rel="noopener">cy.ncss.cn/</a></li></ul>
+  </div><div class="srcg">
+    <h4>T02 「挑战杯」系列（课外学术科技作品竞赛 / 创业计划竞赛）<span class="bz c">惯例</span></h4>
+    <p class="srcmet">主赛段 2027-11 · 全国终审决赛（承办校待定） · 按 2026 届推算</p>
+    <ul class="srcl"><li>关于举办第十五届「挑战杯」中国大学生创业计划竞赛的通知（校级初赛 5 月底前、省级复赛 6 月底前、全国决赛 11 月前） · <a href="https://2026.tiaozhanbei.net/d51/article/727/" target="_blank" rel="noopener">2026.tiaozhanbei.net/d51/article/727/</a></li><li>大连理工大学：第十五届「挑战杯」终审决赛日程（10 月 30 日—11 月 2 日） · <a href="https://www.thepaper.cn/newsDetail_forward_34348315" target="_blank" rel="noopener">www.thepaper.cn/newsDetail_forward_34348315</a></li><li>84 项竞赛目录（西藏民族大学教务处转载） · <a href="https://www3.xzmu.edu.cn/jwc/getcontent?id=101858&amp;url=show" target="_blank" rel="noopener">www3.xzmu.edu.cn/jwc/getcontent?id=101858&amp;url=sh</a></li></ul>
+  </div><div class="srcg">
+    <h4>T03 全国大学生数学建模竞赛<span class="bz o">原文</span></h4>
+    <p class="srcmet">主赛段 2027-09 · 全国赛（3 天）</p>
+    <ul class="srcl"><li>竞赛官网（每年 9 月固定举行；2026 年赛题 9 月 10 日 18:00 发布、9 月 13 日 20:00 结束） · <a href="https://www.mcm.edu.cn/" target="_blank" rel="noopener">www.mcm.edu.cn/</a></li></ul>
+  </div><div class="srcg">
+    <h4>T04 美国大学生数学建模竞赛（MCM/ICM）<span class="bz o">原文</span></h4>
+    <p class="srcmet">主赛段 2027-01 · 正式赛（四天窗口，1 月 28 日—2 月 1 日）</p>
+    <ul class="srcl"><li>COMAP 赛事主页：Upcoming Contest Dates — January 28 – February 1, 2027 · <a href="https://www.comap.com/contests/mcm-icm" target="_blank" rel="noopener">www.comap.com/contests/mcm-icm</a></li><li>COMAP 2026 赛事说明材料（历届规模与四天窗口的具体时点） · <a href="https://www.comap.com/images/blog/MCM-ICM_InfoSession_1-2026.pdf" target="_blank" rel="noopener">www.comap.com/images/blog/MCM-ICM_InfoSession_1-</a></li></ul>
+  </div><div class="srcg">
+    <h4>T05 全国大学生电子设计竞赛<span class="bz o">原文</span></h4>
+    <p class="srcmet">主赛段 2027-07 · 全国赛（四天三夜）</p>
+    <ul class="srcl"><li>西安交通大学 2027 年电赛招募通知（原文写「预计 7 月下旬至 8 月」） · <a href="https://ee.xjtu.edu.cn/info/1382/15736.htm" target="_blank" rel="noopener">ee.xjtu.edu.cn/info/1382/15736.htm</a></li></ul>
+  </div><div class="srcg">
+    <h4>T06 全国大学生智能汽车竞赛<span class="bz c">惯例</span></h4>
+    <p class="srcmet">主赛段 2027-08 · 全国总决赛 · 按 2026 届推算</p>
+    <ul class="srcl"><li>华东理工大学：华东区赛 2026-07-31—08-02、全国总决赛 2026-08-21—23（安徽大学） · <a href="https://cise.ecust.edu.cn/2026/0903/c7691a193018/page.htm" target="_blank" rel="noopener">cise.ecust.edu.cn/2026/0903/c7691a193018/page.ht</a></li><li>安徽省教育厅：第二十一届国赛 8 月 21—23 日于安徽大学 · <a href="https://jyt.ah.gov.cn/xwzx/gdjy/40799132.html" target="_blank" rel="noopener">jyt.ah.gov.cn/xwzx/gdjy/40799132.html</a></li></ul>
+  </div><div class="srcg">
+    <h4>T07 ACM-ICPC 国际大学生程序设计竞赛<span class="bz c">惯例</span></h4>
+    <p class="srcmet">主赛段 2027-10 · 亚洲区域赛（首站） · 按 2026 届推算</p>
+    <ul class="srcl"><li>ICPC 北京总部：2026 Asia EC 网络预选赛 9/6、9/12 举办 · <a href="https://icpc.pku.edu.cn/tzgg/12450f30353743ccaa302be16a7a1d85.htm" target="_blank" rel="noopener">icpc.pku.edu.cn/tzgg/12450f30353743ccaa302be16a7</a></li><li>第 51 届 ICPC 区域赛日程（西安 10/17 起、南昌 12/19，东亚区决赛 2027/1/26—28 杭州） · <a href="https://lus-jlu.github.io/xcpc" target="_blank" rel="noopener">lus-jlu.github.io/xcpc</a></li></ul>
+  </div><div class="srcg">
+    <h4>T08 蓝桥杯全国大学生软件和信息技术大赛<span class="bz c">惯例</span></h4>
+    <p class="srcmet">主赛段 2027-06 · 全国总决赛 · 按 2026 届推算</p>
+    <ul class="srcl"><li>第十七届蓝桥杯省赛比赛时间通知（软件赛 2026-04-11/12，电子赛 04-12/25） · <a href="https://dasai.lanqiao.cn/notices/1831/" target="_blank" rel="noopener">dasai.lanqiao.cn/notices/1831/</a></li><li>第十七届蓝桥杯全国总决赛及颁奖典礼整体安排（2026-05-30、06-06、07-12） · <a href="https://x-static.lanqiao.cn/upload/202605/courseimg/b974db67-fdad-4c6a-a3f1-47238ae4e3d5.pdf" target="_blank" rel="noopener">x-static.lanqiao.cn/upload/202605/courseimg/b974</a></li></ul>
+  </div><div class="srcg">
+    <h4>T09 全国大学生集成电路创新创业大赛<span class="bz c">惯例</span></h4>
+    <p class="srcmet">主赛段 2027-08 · 全国总决赛 · 按 2026 届推算</p>
+    <ul class="srcl"><li>第十届集创赛赛程（官网：报名 1—3 月、初赛 5/7、分赛区 6—7 月、总决赛 8 月下旬） · <a href="https://univ.ciciec.com/col.jsp?id=123" target="_blank" rel="noopener">univ.ciciec.com/col.jsp?id=123</a></li><li>第十届集创赛初赛通知 · <a href="https://www.ciciec.com/nd.jsp?id=1049" target="_blank" rel="noopener">www.ciciec.com/nd.jsp?id=1049</a></li></ul>
+  </div><div class="srcg">
+    <h4>T10 全国大学生光电设计竞赛<span class="bz c">惯例</span></h4>
+    <p class="srcmet">主赛段 2027-06 · 全国总决赛 · 按 2026 届推算</p>
+    <ul class="srcl"><li>河北工业大学：华北区赛 2026-05-30/31、全国总决赛 2026-06-20/21（长春理工） · <a href="https://eie.hebut.edu.cn/xwgg/xyxw/689aa62b0cf843b58fbe409cc55516dd.htm" target="_blank" rel="noopener">eie.hebut.edu.cn/xwgg/xyxw/689aa62b0cf843b58fbe4</a></li><li>南昌航空大学：中部区赛 5/30、国赛 6/20 · <a href="https://cgxy.nchu.edu.cn/xyxw/content_192902" target="_blank" rel="noopener">cgxy.nchu.edu.cn/xyxw/content_192902</a></li></ul>
+  </div><div class="srcg">
+    <h4>T11 全国大学生信息安全竞赛<span class="bz c">惯例</span></h4>
+    <p class="srcmet">主赛段 2027-08 · 全国总决赛（作品赛会评 + 创新实践能力赛） · 按 2026 届推算</p>
+    <ul class="srcl"><li>第十九届全国大学生信息安全竞赛创新实践能力赛总决赛通知（8 月 29—30 日、804 校 4150 队） · <a href="http://www.ciscn.cn/announcement/view/417" target="_blank" rel="noopener">www.ciscn.cn/announcement/view/417</a></li><li>中国地质大学（北京）教务处：作品赛赛程（报名 5/29—7/5、初评 7/11—7/25、决赛 8 月中旬） · <a href="https://jwc.cugb.edu.cn/c/2026-07-04/853192.shtml" target="_blank" rel="noopener">jwc.cugb.edu.cn/c/2026-07-04/853192.shtml</a></li></ul>
+  </div><div class="srcg">
+    <h4>T12 国际遗传工程机器设计大赛（iGEM）<span class="bz c">惯例</span></h4>
+    <p class="srcmet">主赛段 2027-11 · Grand Jamboree（现场决赛） · 按 2026 届推算</p>
+    <ul class="srcl"><li>iGEM 竞赛主页：2026 队伍注册开放，晚注册截止 6 月 4 日 · <a href="https://competition.igem.org/" target="_blank" rel="noopener">competition.igem.org/</a></li><li>iGEM Grand Jamboree 2026：11 月 13—16 日，巴黎会议中心 · <a href="https://jamboree.igem.org/2026/tickets" target="_blank" rel="noopener">jamboree.igem.org/2026/tickets</a></li></ul>
+  </div><div class="srcg">
+    <h4>T13 中国大学生计算机设计大赛<span class="bz c">惯例</span></h4>
+    <p class="srcmet">主赛段 2027-07 · 国赛决赛（首场） · 按 2026 届推算</p>
+    <ul class="srcl"><li>大赛官网：2026 第 19 届六个国赛决赛区 7/17—8/20 依次举行 · <a href="https://jsjds.blcu.edu.cn/info/1045/2013.htm" target="_blank" rel="noopener">jsjds.blcu.edu.cn/info/1045/2013.htm</a></li></ul>
+  </div><div class="srcg">
+    <h4>T14 全国大学生嵌入式芯片与系统设计竞赛<span class="bz c">惯例</span></h4>
+    <p class="srcmet">主赛段 2027-08 · 全国总决赛 · 按 2026 届推算</p>
+    <ul class="srcl"><li>竞赛官网芯片应用赛道参赛流程（2026 第九届：报名截止 4/20、作品提交 7/9、分赛区 7 月、总决赛 8 月） · <a href="http://devise.socchina.net/home" target="_blank" rel="noopener">devise.socchina.net/home</a></li></ul>
+  </div><div class="srcg">
+    <h4>T15 大学生新一代信息通信科技大赛<span class="bz c">惯例</span></h4>
+    <p class="srcmet">主赛段 2027-07 · 全国总决赛 · 按 2026 届推算</p>
+    <ul class="srcl"><li>桂林信息科技学院：报名 2025-12-25—2026-03-10、校赛 3/28、省赛 4 月、总决赛 7 月 · <a href="https://www.guit.edu.cn/cxcy/info/1051/1419.htm" target="_blank" rel="noopener">www.guit.edu.cn/cxcy/info/1051/1419.htm</a></li><li>山东师范大学：第十三届总决赛 2026-07-14—18 于武汉科技大学 · <a href="http://ischool.sdnu.edu.cn/info/1784/25005.htm" target="_blank" rel="noopener">ischool.sdnu.edu.cn/info/1784/25005.htm</a></li></ul>
+  </div><div class="srcg">
+    <h4>T16 华为 ICT 大赛<span class="bz c">惯例</span></h4>
+    <p class="srcmet">主赛段 2027-06 · 全球总决赛（2026 年在深圳） · 按 2026 届推算</p>
+    <ul class="srcl"><li>华为：2025—2026 全球总决赛指导书（6 月 2—5 日深圳、六大赛道、22 万余名学生） · <a href="https://e.huawei.com/cn/talent/news/#/details?consultationId=4912" target="_blank" rel="noopener">e.huawei.com/cn/talent/news/#/details?consultati</a></li><li>天津科技大学：第十届华为 ICT 大赛中国赛通知（报名 9/10—10/31、省赛 11—12 月、中国总决赛次年 3 月） · <a href="http://jw.tust.edu.cn/docs//2025-10/443bb7aef9e549f3953c3e67dcb09541.pdf" target="_blank" rel="noopener">jw.tust.edu.cn/docs//2025-10/443bb7aef9e549f3953</a></li></ul>
+  </div><div class="srcg">
+    <h4>T17 全国大学生机械创新设计大赛<span class="bz c">惯例</span></h4>
+    <p class="srcmet">主赛段 2028-07 · 全国决赛会评（2026 年为 7 月） · 按 2026 届推算</p>
+    <ul class="srcl"><li>黄河交通学院：第十二届全国大学生机械创新设计大赛校内选拔通知（每两年一届、省赛 2026 年 5 月前、全国决赛 7 月） · <a href="https://dw.zjtu.edu.cn/content/tzgs/202601/2339.html" target="_blank" rel="noopener">dw.zjtu.edu.cn/content/tzgs/202601/2339.html</a></li><li>江西机电职业技术学院：第十一届决赛 2024-07-18 闭幕（730 校 6386 项参赛） · <a href="https://www.jxjdxy.edu.cn/info/1071/42571.htm" target="_blank" rel="noopener">www.jxjdxy.edu.cn/info/1071/42571.htm</a></li></ul>
+  </div><div class="srcg">
+    <h4>T18 全国大学生机器人大赛（RoboMaster / RoboCon）<span class="bz c">惯例</span></h4>
+    <p class="srcmet">主赛段 2027-08 · 全国赛（深圳） · 按 2026 届推算</p>
+    <ul class="srcl"><li>RoboMaster 官网赛季日程（RMUC 2026：报名 2025-10-29—11-06，区域赛 5—6 月，复活赛 7—8 月，全国赛 7—8 月） · <a href="https://www.robomaster.com/zh-CN/robo/rm" target="_blank" rel="noopener">www.robomaster.com/zh-CN/robo/rm</a></li><li>RoboMaster 官方新闻：2026 全国总决赛 8 月 9 日于深圳收官 · <a href="https://robomaster.com/zh-CN/resource/news" target="_blank" rel="noopener">robomaster.com/zh-CN/resource/news</a></li></ul>
+  </div></div>
+  </details>
+
+  </main>
+  <footer>
+    18 项赛事 · 12 月学年轴 · 本页数据截止 <b>2026-10-31</b>（赛程与官网补录 2026-10-31）<br>
+  </footer>
+</div></div>
+<script src="assets/ui.js"></script>
+<script>
+/* 今天只用来定位：标出当前月份、列出这个月的事、给出最近一个主赛段还有几个月。
+   三条纪律：① 不推算备赛周期；② 数据过期就不装作还准；③ 脚本不跑时页面照常可读。 */
+(function(){
+  var D={"axis":[9,10,11,12,1,2,3,4,5,6,7,8],"monthItems":{"1":4,"2":5,"3":7,"4":8,"5":12,"6":10,"7":11,"8":9,"9":4,"10":6,"11":7,"12":4},"mains":[{"t":"T01","s":"internetplus","n":"创新大赛 · 原「互联网+」","y":2027,"m":11,"b":"惯例"},{"t":"T02","s":"tiaozhanbei","n":"挑战杯","y":2027,"m":11,"b":"惯例"},{"t":"T03","s":"cumcm","n":"国赛数模 · CUMCM","y":2027,"m":9,"b":"原文"},{"t":"T04","s":"mcm_icm","n":"美赛 · MCM/ICM","y":2027,"m":1,"b":"原文"},{"t":"T05","s":"nuedc","n":"电赛 · NUEDC","y":2027,"m":7,"b":"原文"},{"t":"T06","s":"smartcar","n":"智能车","y":2027,"m":8,"b":"惯例"},{"t":"T07","s":"icpc","n":"ICPC","y":2027,"m":10,"b":"惯例"},{"t":"T08","s":"lanqiao","n":"蓝桥杯 · 原「软件和信息技术专业人才大赛」","y":2027,"m":6,"b":"惯例"},{"t":"T09","s":"cichip","n":"集创赛","y":2027,"m":8,"b":"惯例"},{"t":"T10","s":"gd","n":"光电赛","y":2027,"m":6,"b":"惯例"},{"t":"T11","s":"ciscn","n":"信安赛 · CISCN","y":2027,"m":8,"b":"惯例"},{"t":"T12","s":"igem","n":"iGEM","y":2027,"m":11,"b":"惯例"},{"t":"T13","s":"4c","n":"4C","y":2027,"m":7,"b":"惯例"},{"t":"T14","s":"socchina","n":"嵌入式大赛","y":2027,"m":8,"b":"惯例"},{"t":"T15","s":"ict","n":"信科赛 · 原「大唐杯」","y":2027,"m":7,"b":"惯例"},{"t":"T16","s":"huawei_ict","n":"华为 ICT","y":2027,"m":6,"b":"惯例"},{"t":"T17","s":"umic","n":"机械创新 · UMIC","y":2028,"m":7,"b":"惯例"},{"t":"T18","s":"robomaster","n":"RoboMaster","y":2027,"m":8,"b":"惯例"}],"cutoff":"2026-10-31"};
+  var box=document.getElementById('today');
+  if(!box) return;
+  var now=new Date();
+  var m=now.getMonth()+1;
+  var cut=new Date(D.cutoff+'T00:00:00');
+  var stale=(now-cut)/86400000 > 365;
+
+  function idx(mo){ return D.axis.indexOf(mo); }
+  var n=D.monthItems[m]||0;
+
+  /* 最近一次主赛段：先算月差，取最小的正数 */
+  var best=null;
+  for(var i=0;i<D.mains.length;i++){
+    var x=D.mains[i];
+    var d=(x.y*12+x.m)-(now.getFullYear()*12+m);
+    if(d>=0 && (!best || d<best.d)) best={d:d,t:x};
+  }
+  var next=best
+    ? '距离最近的一次主赛段是 <b>'+best.t.n+'（'+best.t.y+'-'+String(best.t.m).padStart(2,'0')+'）</b>，还有 <span class="tnum">'+best.d+'</span> 个月'
+    : '按现有数据，所有已建档赛事的主赛段都已经过去';
+
+  if(stale){
+    box.hidden=false;
+    box.innerHTML='<b>这份赛程数据已经超过一年没有更新。</b>它记录的仍是截止 '+D.cutoff+' 时的状态，<b>不要再按它排今年或明年的计划</b>，只能当作「这类赛事大致在什么季节」的结构参考。要确认当下安排，请直接查各赛事官网。';
+    return;
+  }
+
+  box.hidden=false;
+  box.innerHTML='按你打开这一页的日期：<b>现在是 '+(now.getMonth()+1)+' 月</b>，'
+    +'这个月有 <span class="tnum">'+n+'</span> 项赛事的某个阶段落在其中'
+    +(best?('，'+next):'')+'。'
+    +'<br><span style="font-size:12px;color:var(--ink3)">数据截止 '+D.cutoff+'，之后官网若调整日程，这里不会跟着变。下面的月份卡按数据生成，不是按今天生成的。</span>';
+
+  /* 把今天所在的月卡自动展开，并轻推一下矩阵的列高亮 */
+  var card=document.querySelector('.mcard[data-m="'+m+'"]');
+  if(card) card.open=true;
+  var cells=document.querySelectorAll('.mx .mc');
+  for(var j=0;j<cells.length;j++){ cells[j].classList.remove('cur'); }
+  var ths=document.querySelectorAll('.mx .mh');
+  if(ths.length===D.axis.length && idx(m)>=0){
+    ths[idx(m)].style.background='var(--accent-bg)';
+  }
+})();
+</script>
+</body>
+</html>

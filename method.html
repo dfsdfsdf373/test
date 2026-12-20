@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>方法 · 口径是怎么归一的</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzFFNEZBOCIvPjxyZWN0IHg9IjciIHk9IjE4IiB3aWR0aD0iNSIgaGVpZ2h0PSI3IiByeD0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iMTMuNSIgeT0iMTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEyIiByeD0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc4Ii8+PHJlY3QgeD0iMjAiIHk9IjciIHdpZHRoPSI1IiBoZWlnaHQ9IjE4IiByeD0iMSIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==">
+<meta name="theme-color" content="#1E4FA8">
+<meta name="color-scheme" content="light">
+<meta name="description" content="69 所学校、191 份原文、33 种命名法：五种结构族、五条规则、50% 阈值、七维相关性自检，以及哪些判断必须由人裁决。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="竞赛认定口径对照">
+<meta property="og:title" content="方法 · 口径是怎么归一的">
+<meta property="og:description" content="69 所学校、191 份原文、33 种命名法：五种结构族、五条规则、50% 阈值、七维相关性自检，以及哪些判断必须由人裁决。">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"方法 · 口径是怎么归一的","description":"69 所学校、191 份原文、33 种命名法：五种结构族、五条规则、50% 阈值、七维相关性自检，以及哪些判断必须由人裁决。","about":{"@type":"Dataset","name":"高校竞赛认定口径对照数据集","description":"多所高校将同一批竞赛认定为不同档位的口径对照，覆盖原始认定文件的逐条抽取与相对位置映射。","variableMeasured":["认定档位","专业对口度","最高档占比","通道记录"]}}</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .slink{color:var(--link-ink);text-decoration:none;font-weight:600;}
+  .fam{border:1px solid var(--line);border-radius:8px;margin:12px 0;padding:14px 16px;background:var(--bg2);}
+  .fam-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
+  .fam-hd b{font-size:14px;}
+  .fam-hd .code{font-size:11px;color:#fff;background:var(--ink);border-radius:3px;padding:1px 7px;font-weight:600;}
+  .fam-hd em{font-style:normal;font-size:11.5px;color:var(--ink3);margin-left:auto;}
+  .fam p{font-size:12.5px;color:var(--ink2);margin:6px 0;}
+  .fam .eg{font-size:12px;color:var(--ink3);background:#fff;border:1px solid var(--line);border-radius:5px;padding:6px 10px;margin:8px 0;}
+  .fam .risk{font-size:12px;color:#7a2222;background:var(--bad-bg);border-left:2px solid var(--bad-line);padding:6px 10px;margin-top:8px;}
+  .rule{border-left:3px solid var(--accent-line);padding:2px 0 2px 14px;margin:16px 0;}
+  .rule b{font-size:13.5px;}
+  .rule .rid{font-size:11px;color:#fff;background:var(--accent);border-radius:3px;padding:1px 6px;margin-right:7px;font-weight:600;}
+  .rule p{font-size:12.5px;color:var(--ink2);margin:5px 0;}
+  .rule .why{color:var(--ink3);}
+  .who td:first-child{font-weight:600;width:190px;}
+  .who td:nth-child(2){width:96px;}
+  .tagm{font-size:11px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);background:#fff;color:var(--ink2);white-space:nowrap;}
+  .tagm.ai{background:var(--accent-bg);border-color:var(--accent-line);color:var(--accent);}
+  .tagm.hm{background:var(--mid-bg);border-color:var(--mid-line);color:var(--mid);}
+  .tagm.both{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok);}
+  td.num{width:78px;text-align:right;font-variant-numeric:tabular-nums;}
+  .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0;}
+  .mini div{border:1px solid var(--line);border-radius:8px;padding:11px 14px;background:var(--bg2);}
+  .mini b{display:block;font-size:20px;font-variant-numeric:tabular-nums;}
+  .mini span{font-size:11.5px;color:var(--ink3);}
+  .fix{border:1px solid var(--line);border-radius:8px;padding:12px 15px;margin:10px 0;background:var(--bg2);font-size:12.5px;color:var(--ink2);}
+  .fix b{color:var(--ink);}
+  .fix .x{color:var(--bad);} .fix .v{color:var(--ok);}
+  @media (max-width:760px){ .mini{grid-template-columns:1fr 1fr;} .who td:first-child{width:auto;} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="wrap"><div class="sheet">
+  <nav class="nav"><a href="index.html">首页</a><span class="sp">/</span><a href="explore.html">全部学校</a><span class="sp">/</span><a href="c/index.html">赛事索引</a><span class="sp">/</span><a href="compare.html">跨校对比</a><span class="sp">/</span><a href="decide.html">决策工作表</a><span class="sp">/</span><span aria-current="page">方法</span><span class="sp">/</span><a href="quality.html">数据质量</a><span class="sp">/</span><a href="map.html">站点地图</a></nav><nav class="subnav" aria-label="证据与细节"><a href="list84.html">84 名单</a><span class="sp">·</span><a href="naming.html">命名法</a><span class="sp">·</span><a href="labels.html">标签对照</a><span class="sp">·</span><a href="pair.html">两校对照</a><span class="sp">·</span><a href="schedule.html">赛程节奏</a><span class="sp">·</span><a href="path.html">单赛道</a><span class="sp">·</span><a href="about.html">关于</a><span class="secnow" id="secnow"></span></nav>
+  <header>
+    <div class="kicker">方法说明</div>
+    <h1>口径是怎么归一的，以及哪些地方故意没归</h1>
+    <p class="sub">这一页不做结论，只交底：用了什么规则、阈值定在哪、哪些判断是人做的、哪些做不到。</p>
+    <div class="meta">
+      <span class="chip">69 所学校</span>
+      <span class="chip">191 份文件</span>
+      <span class="chip">18 项赛事</span>
+      <span class="chip">数据截止 <b>2026-10-14 / 10-27</b></span>
+    </div>
+  </header>
+<main id="main">
+
+  <div class="toc"><span class="toclb">章节</span><a href="#s01">01 问题出在哪</a><a href="#s02">02 五种结构族：先决定"能不能比"</a><a href="#s03">03 五条规则</a><a href="#s04">04 归一化结果：18 项赛事</a><a href="#s05">05 七个维度，以及哪些是重复的</a><a href="#s06">06 谁做了什么</a><a href="#s07">07 术语速查</a><a href="#s08">08 这套方法的局限</a></div>
+  <h2 id="s01"><span class="n">01</span>问题出在哪</h2>
+  <p class="lede">不是"信息找不到"，是<b>找到了也不能直接比</b>。同一批赛事，69 所学校用了 33 种<button type="button" class="term" data-t="命名法">命名法</button>、14 种分值量纲，最宽与最窄相差 333 倍（0.3—100 分）。</p>
+  <div class="kpi">
+    <div class="hi"><b>33</b><span>种命名法（N01—N33）</span></div>
+    <div class="hi"><b>14</b><span>种分值量纲</span></div>
+    <div class="warn"><b>30 倍</b><span>同一所学校内部的最大差</span></div>
+    <div><b>5</b><span>个可比粒度不同的结构族</span></div>
+  </div>
+  <figure class="figbox"><div class="figin"><svg viewBox="0 0 680 264" width="100%" role="img" aria-labelledby="fgt1" style="font-family:inherit">
+  <title id="fgt1">14 种分值量纲的跨度</title>
+  <desc>从 0.3 分制 的 0.3 到 100 分制 的 100，共 14 种量纲，按对数长度排列，两端相差 333 倍。</desc>
+  <text x="40" y="24" font-size="11.5" fill="#7a7a7a">14 种量纲，按分值从小到大 · 最细 0.3 分制，最粗 100 分制 · 跨度 333 倍</text>
+  <g>
+    <text x="40" y="57" font-size="11.5" fill="#4a4a4a">0.3 分制</text>
+    <rect x="102" y="49" width="4" height="9" rx="1.5" fill="#cfdcee"/>
+    <text x="256" y="57" font-size="11" fill="#7a7a7a">0.3</text>
+  </g><g>
+    <text x="40" y="87" font-size="11.5" fill="#4a4a4a">2 分制</text>
+    <rect x="102" y="79" width="48.33307739734817" height="9" rx="1.5" fill="#cfdcee"/>
+    <text x="256" y="87" font-size="11" fill="#7a7a7a">2</text>
+  </g><g>
+    <text x="40" y="117" font-size="11.5" fill="#4a4a4a">3 分制</text>
+    <rect x="102" y="109" width="58.66314434527234" height="9" rx="1.5" fill="#7fa3d4"/>
+    <text x="256" y="117" font-size="11" fill="#7a7a7a">3</text>
+  </g><g>
+    <text x="40" y="147" font-size="11.5" fill="#4a4a4a">4 分制</text>
+    <rect x="102" y="139" width="65.992443485241" height="9" rx="1.5" fill="#7fa3d4"/>
+    <text x="256" y="147" font-size="11" fill="#7a7a7a">4</text>
+  </g><g>
+    <text x="40" y="177" font-size="11.5" fill="#4a4a4a">5 分制</text>
+    <rect x="102" y="169" width="71.67748956683485" height="9" rx="1.5" fill="#7fa3d4"/>
+    <text x="256" y="177" font-size="11" fill="#7a7a7a">5</text>
+  </g><g>
+    <text x="40" y="207" font-size="11.5" fill="#4a4a4a">6 分制</text>
+    <rect x="102" y="199" width="76.32251043316518" height="9" rx="1.5" fill="#7fa3d4"/>
+    <text x="256" y="207" font-size="11" fill="#7a7a7a">6</text>
+  </g><g>
+    <text x="40" y="237" font-size="11.5" fill="#4a4a4a">10 分制</text>
+    <rect x="102" y="229" width="89.33685565472767" height="9" rx="1.5" fill="#7fa3d4"/>
+    <text x="256" y="237" font-size="11" fill="#7a7a7a">10</text>
+  </g><g>
+    <text x="350" y="57" font-size="11.5" fill="#4a4a4a">16 分制</text>
+    <rect x="412" y="49" width="101.31117566102668" height="9" rx="1.5" fill="#7fa3d4"/>
+    <text x="566" y="57" font-size="11" fill="#7a7a7a">16</text>
+  </g><g>
+    <text x="350" y="87" font-size="11.5" fill="#4a4a4a">25 分制</text>
+    <rect x="412" y="79" width="112.68126782421436" height="9" rx="1.5" fill="#1E4FA8"/>
+    <text x="566" y="87" font-size="11" fill="#7a7a7a">25</text>
+  </g><g>
+    <text x="350" y="117" font-size="11.5" fill="#4a4a4a">30 分制</text>
+    <rect x="412" y="109" width="117.32628869054469" height="9" rx="1.5" fill="#1E4FA8"/>
+    <text x="566" y="117" font-size="11" fill="#7a7a7a">30</text>
+  </g><g>
+    <text x="350" y="147" font-size="11.5" fill="#4a4a4a">35 分制</text>
+    <rect x="412" y="139" width="121.25359787409792" height="9" rx="1.5" fill="#1E4FA8"/>
+    <text x="566" y="147" font-size="11" fill="#7a7a7a">35</text>
+  </g><g>
+    <text x="350" y="177" font-size="11.5" fill="#4a4a4a">40 分制</text>
+    <rect x="412" y="169" width="124.65558783051334" height="9" rx="1.5" fill="#1E4FA8"/>
+    <text x="566" y="177" font-size="11" fill="#7a7a7a">40</text>
+  </g><g>
+    <text x="350" y="207" font-size="11.5" fill="#4a4a4a">60 分制</text>
+    <rect x="412" y="199" width="134.98565477843752" height="9" rx="1.5" fill="#1E4FA8"/>
+    <text x="566" y="207" font-size="11" fill="#7a7a7a">60</text>
+  </g><g>
+    <text x="350" y="237" font-size="11.5" fill="#4a4a4a">100 分制</text>
+    <rect x="412" y="229" width="148" height="9" rx="1.5" fill="#1E4FA8"/>
+    <text x="566" y="237" font-size="11" fill="#7a7a7a">100</text>
+  </g>
+</svg></div>
+    <figcaption>14 种分值量纲按<b>对数长度</b>排列（线性比例下左端七种会挤成一根线）。<b>两端相差 333 倍</b>：同一次获奖，在这套算法里记 0.3 分，在那套里记 100 分。所以「这个比赛值多少分」只能在本校内部成立。</figcaption>
+  </figure>
+  <div class="box warn">
+    <b>最能说明问题的一组对照：</b>成都信息工程大学的"B1 类"指团体程序设计天梯赛；电子科技大学的"B1 类"指电赛、数模、美赛、智能车、ICPC。
+    <b>同一个标签，一所在说"入门级"，一所在说"顶格"。</b>所以标签本身不能作为映射键——这是下面所有规则的起点。这类对照全站有 273 格、每格附原文引句，见 <a href="labels.html">标签对照</a>。
+  </div>
+
+  <h2 id="s02"><span class="n">02</span>五种结构族：先决定"能不能比"</h2>
+  <p class="lede">把 33 种命名法按<b>结构</b>聚类，得到 5 族。族的划分依据不是名字像不像，而是<b>这套体系最多能表达多细的差别</b>。这一页只给结论；<b>每一种写法长什么样、哪几所学校在用、原文在哪一页</b>，都在 <a href="naming.html">命名法总表</a>里，可逐条核，也能导出 CSV。</p>
+  
+  <div class="fam">
+    <div class="fam-hd"><span class="code">F1</span><b>二分制（只有高低两档）</b><em>5 种命名法 · 可比较粒度 2 档</em></div>
+    <div class="eg">A / B；超级 / 一级；超一流 / 一流；一类 / 二类；（第二轮）A类赛事／排行榜（非A类）·B类·校立项</div>
+    <p>这 5 种体系只能表达「在不在顶尖」。用它做跨校比较时，只能取「是否最高档」这一个比特，任何更细的排序都是伪造精度。</p>
+    <div class="risk">风险：把二分制的学校与四分制的学校混算「平均档位」，会系统性低估二分制学校对赛事的区分能力。</div>
+  </div>
+  <div class="fam">
+    <div class="fam-hd"><span class="code">F2</span><b>字母序多档制（同轴 3—7 档）</b><em>12 种命名法 · 可比较粒度 7 档</em></div>
+    <div class="eg">A类/B1/B2/B3/其他；B1/B2/B3；A+/A/B/C；A1/A2/A3；A/B/C/D；A/B/C；（第二轮）七星—一星；三大赛／A／B；一类—四类；T／A+／A／B／C／D／E；A+／A／A—／B／B—／C；A—F</div>
+    <p>同一根轴上排 3—7 档，可直接按相对位置映射到 L 档（最高档→L0/L1 区间、第二档→L2、其余→L3）。这是本次样本中数量最多、也最容易归一的一族。</p>
+    <div class="risk">风险：档位数量不一（3 档 vs 7 档）时，同一个「第二档」在 3 档制里是中间、在 7 档制里是偏上。必须先各自归一为「第 n 档 ÷ 总档数」的相对分位再比较。第二轮又来了两种 7 档写法（东北大学星级、长江大学 T/A+/A/…/E），说明「档数本身」也是不可比的一项。</div>
+  </div>
+  <div class="fam">
+    <div class="fam-hd"><span class="code">F3</span><b>两层制（先按级别分层，层内再细分）</b><em>6 种命名法 · 可比较粒度 6 档</em></div>
+    <div class="eg">国家级 A 类甲等 / A 类乙等 / B 类甲等；国家级 S/A+/A + 省部级 B+/B；Ⅰ/Ⅱ/Ⅲ 级 × 甲/乙 等；（第二轮）A1／A2／B1／B2／C；国家级／省级 × 获奖等级；类别 × 认定级别</div>
+    <p>第一层（国家级 / 省部级）可直接对应 L 档的大层级，第二层（等次）只能作为同档内的排序依据，不能跨档使用。这两层必须分别存储，合并成一个数就会丢失级别信息。</p>
+    <div class="risk">风险：本族是唯一真正做到了「级别 + 等次」二维的体系。若归一化时压成一维，会丢掉它比其他学校多的那一维信息——这是「不能削峰填谷」的具体例子。</div>
+  </div>
+  <div class="fam">
+    <div class="fam-hd"><span class="code">F4</span><b>级别制（只按主办层级单维分档）</b><em>5 种命名法 · 可比较粒度 4 档</em></div>
+    <div class="eg">国际级 / 国家级 / 省部级 / 校级；国家级A类/B类/C类（按主办发文单位层级）；国家级B类 / 其他（引省级目录）；（第二轮）国家级／省部级／市厅级／校级；国家级一级／二级／三级</div>
+    <p>这一族的分档依据是「谁发的文」，不是「赛事难度」。归一时必须先判断该校是否能直接映射到 L 档——能，但要注明其依据是发文层级，与按难度分档的学校不同源。</p>
+    <div class="risk">风险：同一赛事可能因主办单位层级变化而在不同年份落到不同档（如省赛与国赛分属两级）；且「国家级」在部分学校只是「国家级主办」，不等于国家级质量。</div>
+  </div>
+  <div class="fam">
+    <div class="fam-hd"><span class="code">F5</span><b>性质／范围／机制制（不以等级为轴）</b><em>5 种命名法 · 可比较粒度 无</em></div>
+    <div class="eg">I类/II类/III类（按学科相关度与是否纯考试类）；指定国家级竞赛（单一档）；指标单列 / 奖励加分；观察目录内 / 观察目录外；（第二轮）未分级（项目库 + 等级认定目录，全篇无等级标签）</div>
+    <p>这一族根本不产出「档位」。N09 产出的是「学科相关度」和「是否考试类」两个性质；N15 是「只认某一批」的范围声明；N18 是「资格通道 vs 加分通道」的机制二分；N19 是「是否在观察目录内」的范围二分。它们不能映射到 L 阶梯，只能作为**附加维度**平行输出。</p>
+    <div class="risk">风险：若强行给这一族塞一个 L 档，等于凭空造数据。本族是 B2 最需要人工裁决的地方之一（见 open_questions Q4）。</div>
+  </div>
+  <div class="box">
+    <b>另有一类不能归入这 5 族：</b>以下 5 校在校级公开文件中不使用任何等级命名法。它们不属于上述 20 种命名法，也不能靠「标签映射」归一——必须先做一层「认定范围判定」，再谈档位。这是本次聚类发现的第 7 类口径。
+    <ul class="tight"><li><b>重庆邮电大学</b>：引用外部榜单作为认定范围（以是否在中国高等教育学会当年发布的排行榜内为边界）；另设按成果类别的加分结构（学术竞赛类 10 分 / 文艺类 / 体育类 / 社会工作类各 5 分）</li><li><b>西安邮电大学</b>：引用外部目录（教育部认可的《全国普通高校大学生竞赛分析报告》竞赛目录）</li><li><b>哈尔滨理工大学</b>：学院自定：校级文件不给等级命名，由各学院在「认定项目目录」中自行分级</li><li><b>山东科技大学</b>：加权结构制：特殊学术专长绩点 = 科研论文 × 50% + 科研竞赛 × 50%；不设赛事等级</li><li><b>天津理工大学</b>：不设等级，仅按获奖等次：国家级一等奖及以上 25 分 / 二等奖 15 分 / 三等奖 5 分；另由各学院自行制定并报教务处备案</li></ul>
+  </div>
+
+  <h2 id="s03"><span class="n">03</span>五条规则</h2>
+  <p class="lede">规则不是从方法论书上抄的，是<b>被数据逼出来的</b>——每条后面都跟着一个具体的反例。</p>
+  
+  <div class="rule">
+    <div><span class="rid">R1</span><b>不做「标签映射」，只做「相对位置映射」。</b></div>
+    <p class="why">为什么：20 种体系的档位数从 1 档到 5 档不等。「A 类」在不同学校分别可能是最高档、第二档或类别标签。把标签直接映射到 L 档，等于假设各校档位刻度相同，而实测证明刻度不同。</p>
+    <p>怎么做：先算每项赛事在每所学校的「相对分位」＝ 第 n 档 ÷ 该校总档数，再据此落 L 档。</p>
+  </div>
+  <div class="rule">
+    <div><span class="rid">R2</span><b>相对位置 → L 档的映射草案（待 B2 裁决）。</b></div>
+    
+    
+  </div>
+  <div class="rule">
+    <div><span class="rid">R3</span><b>「资格型」「单列／提权」不进入 L 阶梯，单独作为「通道属性」输出。</b></div>
+    <p class="why">为什么：西电的电赛国一国二是直接给推免资格、华科是最高奖可指标单列、湖北工业与上海大学是明文突破加分上限。它们影响的是「能不能保研」，不是「加几分」。用 L 档描述它们会失真。</p>
+    <p>怎么做：每条记录增加一个平行字段 channel ∈ {加分, 资格, 单列, 提权, 降档, 无}。同一赛事可以同时具有加分档位与通道属性。</p>
+  </div>
+  <div class="rule">
+    <div><span class="rid">R4</span><b>仅有「不在最高档」的反证时，记区间不记点值。</b></div>
+    <p class="why">为什么：成电对蓝桥杯/集创赛/4C/嵌入式/信科赛只给出了「不含在 B1 类」这一反证，未给出它们具体在哪一档。把这种情况写成具体档位就是推测。</p>
+    <p>怎么做：记作「≥第二档」，并在产品中标注为区间；区间项不参与档位均值计算。</p>
+  </div>
+  <div class="rule">
+    <div><span class="rid">R5</span><b>同校内多档并存时，按「发布主体」分行输出，不做校内平均。</b></div>
+    <p class="why">为什么：合肥工业大学的美赛在汽车学院参照 A 类、机械学院参照 B 类；郑州大学四学院竞赛满分 60/40/25/2 分。校内平均会产出任何学院都不适用的中间值。</p>
+    <p>怎么做：records 表的 scope 字段（全校 / 本学院 / 本专业）作为强制分组键；产品默认展示校级口径，院级口径折叠但可展开。</p>
+  </div>
+
+  <h2 id="s04"><span class="n">04</span>归一化结果：18 项赛事</h2>
+  <p class="lede">规则机械套用的结果。<b>L 档可以质疑，但它不是拍出来的</b>——每一格都能追到"最高档校数 ÷ 明确给档校数"这个分数。</p>
+  <figure class="figbox"><div class="figin"><svg viewBox="0 0 680 110" width="100%" role="img" aria-labelledby="fgt4">
+  <title id="fgt4">L0 2 项，L1 8 项，L2 5 项，L3 2 项，拒绝定档 1 项</title>
+  <desc>L 阶梯自左向右递减：L0 是被各校放在最高档且无一校置于第二档的赛事，L3 是从未进入任何学校最高档的赛事。拒绝定档不在这条序列上。</desc>
+  <g>
+    <text x="40" y="26" font-size="13" font-weight="600" fill="#1a1a1a">L0</text>
+    
+    <rect x="40" y="44" width="11" height="11" rx="1.5" fill="#1E4FA8" opacity="1"/><rect x="54" y="44" width="11" height="11" rx="1.5" fill="#1E4FA8" opacity="1"/>
+    <text x="40" y="74" font-size="11.5" fill="#7a7a7a">2 项</text>
+    <text x="40" y="91" font-size="11" fill="#4a4a4a">综合性顶级</text>
+  </g><g>
+    <text x="160" y="26" font-size="13" font-weight="600" fill="#1a1a1a">L1</text>
+    
+    <rect x="160" y="44" width="11" height="11" rx="1.5" fill="#1E4FA8" opacity="1"/><rect x="174" y="44" width="11" height="11" rx="1.5" fill="#1E4FA8" opacity="1"/><rect x="188" y="44" width="11" height="11" rx="1.5" fill="#1E4FA8" opacity="1"/><rect x="202" y="44" width="11" height="11" rx="1.5" fill="#1E4FA8" opacity="1"/><rect x="216" y="44" width="11" height="11" rx="1.5" fill="#1E4FA8" opacity="1"/><rect x="230" y="44" width="11" height="11" rx="1.5" fill="#1E4FA8" opacity="1"/><rect x="244" y="44" width="11" height="11" rx="1.5" fill="#1E4FA8" opacity="1"/><rect x="258" y="44" width="11" height="11" rx="1.5" fill="#1E4FA8" opacity="1"/>
+    <text x="160" y="74" font-size="11.5" fill="#7a7a7a">8 项</text>
+    <text x="160" y="91" font-size="11" fill="#4a4a4a">本专业顶格</text>
+  </g><g>
+    <text x="280" y="26" font-size="13" font-weight="600" fill="#1a1a1a">L2</text>
+    
+    <rect x="280" y="44" width="11" height="11" rx="1.5" fill="#1E4FA8" opacity="1"/><rect x="294" y="44" width="11" height="11" rx="1.5" fill="#1E4FA8" opacity="1"/><rect x="308" y="44" width="11" height="11" rx="1.5" fill="#1E4FA8" opacity="1"/><rect x="322" y="44" width="11" height="11" rx="1.5" fill="#1E4FA8" opacity="1"/><rect x="336" y="44" width="11" height="11" rx="1.5" fill="#1E4FA8" opacity="1"/>
+    <text x="280" y="74" font-size="11.5" fill="#7a7a7a">5 项</text>
+    <text x="280" y="91" font-size="11" fill="#4a4a4a">重要学科赛事</text>
+  </g><g>
+    <text x="400" y="26" font-size="13" font-weight="600" fill="#1a1a1a">L3</text>
+    
+    <rect x="400" y="44" width="11" height="11" rx="1.5" fill="#1E4FA8" opacity="1"/><rect x="414" y="44" width="11" height="11" rx="1.5" fill="#1E4FA8" opacity="1"/>
+    <text x="400" y="74" font-size="11.5" fill="#7a7a7a">2 项</text>
+    <text x="400" y="91" font-size="11" fill="#4a4a4a">一般学科赛事</text>
+  </g><g>
+    <text x="520" y="26" font-size="13" font-weight="600" fill="#1a1a1a">拒绝定档</text>
+    <line x1="515" y1="12" x2="515" y2="96" stroke="#c9c9c3" stroke-width="1" stroke-dasharray="3 3"/>
+    <rect x="520" y="44" width="11" height="11" rx="1.5" fill="#c9c9c3" opacity="0.75"/>
+    <text x="520" y="74" font-size="11.5" fill="#7a7a7a">1 项</text>
+    <text x="520" y="91" font-size="11" fill="#4a4a4a">证据不足，不定档</text>
+  </g>
+</svg></div>
+    <figcaption>一个方块是一项赛事。<b>这条阶梯不是均匀的</b>：8 项挤在 L1，L0 只有 2 项，L3 只有 2 项。左端 L0 是各校都放最高档、且<b>没有任何一所把它放进第二档及以下</b>的赛事；右端 L3 是<b>从未进入任何学校最高档</b>的。最右侧的「拒绝定档」用虚线框单独放：它不是更低的档，而是证据不足、按纪律不归档。</figcaption>
+  </figure>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>档位</th><th>赛事（括号内为最高档校数 / 证据校数）</th><th>项数</th></tr></thead>
+    <tbody>
+  <tr>
+    <td class="lv"><span class="lv-b l0">L0</span></td>
+    <td><a href="c/T01.html" class="slink">中国国际大学生创新大赛（原「互联网+」）</a><span class="muted">（最高档 4/8）</span><br><a href="c/T02.html" class="slink">「挑战杯」系列（课外学术科技作品竞赛 / 创业计划竞赛）</a><span class="muted">（最高档 6/12）</span></td>
+    <td class="num">2</td>
+  </tr>
+  <tr>
+    <td class="lv"><span class="lv-b l1">L1</span></td>
+    <td><a href="c/T03.html" class="slink">全国大学生数学建模竞赛</a><span class="muted">（最高档 4/8）</span><br><a href="c/T04.html" class="slink">美国大学生数学建模竞赛（MCM/ICM）</a><span class="muted">（最高档 1/2）</span><br><a href="c/T05.html" class="slink">全国大学生电子设计竞赛（NUEDC）</a><span class="muted">（最高档 3/7）</span><br><a href="c/T07.html" class="slink">ACM-ICPC / CCPC 系列程序设计竞赛</a><span class="muted">（最高档 1/3）</span><br><a href="c/T11.html" class="slink">全国大学生信息安全竞赛</a><span class="muted">（最高档 1/3）</span><br><a href="c/T12.html" class="slink">国际遗传工程机器设计大赛（iGEM）</a><span class="muted">（最高档 1/1）</span><br><a href="c/T17.html" class="slink">全国大学生机械创新设计大赛</a><span class="muted">（最高档 1/3）</span><br><a href="c/T18.html" class="slink">全国大学生机器人大赛（RoboMaster / RoboCon / RoboCup 系列）</a><span class="muted">（最高档 1/3）</span></td>
+    <td class="num">8</td>
+  </tr>
+  <tr>
+    <td class="lv"><span class="lv-b l2">L2</span></td>
+    <td><a href="c/T06.html" class="slink">全国大学生智能汽车竞赛</a><span class="muted">（最高档 1/4）</span><br><a href="c/T08.html" class="slink">蓝桥杯全国大学生软件和信息技术大赛</a><span class="muted">（最高档 0/6）</span><br><a href="c/T09.html" class="slink">全国大学生集成电路创新创业大赛</a><span class="muted">（最高档 0/6）</span><br><a href="c/T10.html" class="slink">全国大学生光电设计竞赛</a><span class="muted">（最高档 1/5）</span><br><a href="c/T14.html" class="slink">全国大学生嵌入式芯片与系统设计竞赛</a><span class="muted">（最高档 0/4）</span></td>
+    <td class="num">5</td>
+  </tr>
+  <tr>
+    <td class="lv"><span class="lv-b l3">L3</span></td>
+    <td><a href="c/T15.html" class="slink">大学生新一代信息通信科技大赛（原「大唐杯」）</a><span class="muted">（最高档 0/3）</span><br><a href="c/T16.html" class="slink">华为 ICT 大赛</a><span class="muted">（最高档 0/1）</span></td>
+    <td class="num">2</td>
+  </tr>
+  <tr>
+    <td class="lv"><span class="lv-b lx">拒绝定档</span></td>
+    <td><a href="c/T13.html" class="slink">中国大学生计算机设计大赛（4C）</a><span class="muted">（最高档 0/3）</span></td>
+    <td class="num">1</td>
+  </tr></tbody>
+  </table>
+  </div>
+  <p class="muted">阈值：最高档占比 ≥50% 记 L1；L0 为两项综合性顶级赛事，按预定规则置顶；只有反证、无正向落位的记"拒绝定档"，不强行归档。规则 按「是否出现在多数学校最高档」划；阈值＝不少于一半（≥50%，见 followup F1）</p>
+
+  <h2 id="s05"><span class="n">05</span>七个维度，以及哪些是重复的</h2>
+  <p class="lede">七维是给维度不给结论：<b>不输出综合分</b>。但"多维度"很容易变成凑数，所以做了一次相关性自检。</p>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>维度对</th><th>Pearson r</th><th>n</th><th>读法</th></tr></thead>
+    <tbody><tr>
+  <td>①×⑤</td>
+  <td class="num">0.409</td>
+  <td class="num">17</td>
+  <td>相关性不高：①的增量信息成立（学校确实在自行筛选，而非照抄官方名单）</td>
+</tr><tr>
+  <td>①×档位</td>
+  <td class="num">-0.485</td>
+  <td class="num">—</td>
+  <td>相关性不高：广度与档位提供了不同信息</td>
+</tr><tr>
+  <td>⑤×档位</td>
+  <td class="num">0.191</td>
+  <td class="num">16</td>
+  <td>相关性不高：入选官方名单 ≠ 一定在高档，两者提供不同信息</td>
+</tr></tbody>
+  </table>
+  </div>
+  <div class="box blue">
+    <b>结论：</b>三组相关系数都低于 0.6，说明"认定广度"确实提供了官方名单之外的增量信息，不是把同一个东西换个名字再数一遍。
+    <b>真正独立的只有三维：</b>① 认定广度（唯一数据源）、② 认定层级（避开口径混算）、⑦ 专业对口度（只有本专业能判）。其余四维要么可由数据推出，要么只作背景。
+  </div>
+
+  <h2 id="s06"><span class="n">06</span>谁做了什么</h2>
+  <p class="lede">这一节是给自己留的证据：<b>哪些环节 AI 能做，哪些必须人签字。</b>把这条边界写出来，比多做一个功能更能说明工作方式。</p>
+  <div class="tbl-wrap">
+  <table class="who">
+    <thead><tr><th>环节</th><th>谁</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>检索与抓取</td><td><span class="tagm ai">AI</span></td><td>统一检索式逐校检索，只认校方域名或校方 PDF；第三方教育网站仅作线索，不作依据。</td></tr>
+      <tr><td>命中判定</td><td><span class="tagm both">AI + 人</span></td><td>AI 判"是否校方原文"，人抽检。西安邮电被判"部分命中"就是因为只找到目录存在的证据、没拿到原文。</td></tr>
+      <tr><td>字段抽取</td><td><span class="tagm ai">AI</span></td><td>18 项 × 7 维 + 191 份文件的 11 个字段；未读到的一律留空，不推测。</td></tr>
+      <tr><td>口径边界裁决</td><td><span class="tagm hm">人</span></td><td>L0 与 L1 是否同档、二分制学校按 50% 阈值还是别的阈值、"拒绝定档"要不要保留一个空档——这三件是判断，不是计算。</td></tr>
+      <tr><td>归一化规则</td><td><span class="tagm both">AI 起草 + 人裁决</span></td><td>R1—R5 由 AI 从反例里归纳，最终口径由人定，AI 不改写入库答案。</td></tr>
+      <tr><td>来源核验</td><td><span class="tagm both">AI + 人</span></td><td>三层：首轮 curl → 重试分流 → 真实 Chromium 复核。换浏览器也打不开的条目，才计"未判定"。</td></tr>
+      <tr><td>一手经验</td><td><span class="tagm hm">人</span></td><td>路径图里的 4 个锚点（校内选拔时间、进队流程、宣传强度、错过选拔的原因）只有本校学生知道，AI 只录入、不改写。</td></tr>
+      <tr><td>结论与担责</td><td><span class="tagm hm">人</span></td><td>页面给位置与依据，不给"哪项值得打"。这句话本身就是责任边界：结论由读者结合本校文件自己下。</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="s07"><span class="n">07</span>术语速查</h2>
+  <p class="lede">这些词在站内反复出现，且都带有本站的特定含义。<b>正文里带虚线的词可以直接点开看同一条解释</b>，这里给一份完整的、能一次读完的版本。</p>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:104px;">术语</th><th>一句话解释</th><th style="width:96px;">出处</th></tr></thead>
+    <tbody><tr><td><b>L 档</b></td><td>跨校比对用的抽象层，把「这项赛事在本校属于第几档」落到 L0—L3。判据：把该赛放在最高档的校数 ÷ 给出明确档位的校数 ≥ 50% 记 L1；T01 互联网+、T02 挑战杯预定 L0。低证据项照样标档，但打「低置信」。</td><td class="muted">方法页 §03</td></tr><tr><td><b>落位</b></td><td>某校文件里这项赛事被放在第几档。记的是相对位置，不是分数，也不是含金量。19 所学校共 82 格。</td><td class="muted">方法页 §02</td></tr><tr><td><b>位置标签</b></td><td>落位分 10 种：最高档／第二档／第三档及以下／不在最高档／单列提权／降档另设通道／资格型／校内分歧／仅院级目录／已登记未给档。不能压成「给了档／没给档」两类——「单列」「提权」是另一套规则，不是没给档。</td><td class="muted">方法页 §05</td></tr><tr><td><b>原始标签</b></td><td>学校自己的写法：「B1 类」「一级甲等」「A 类」。同一个标签在不同学校指的不是同一批赛事，所以本站只在原文引句里保留它，不拿它做跨校比较。</td><td class="muted">方法页 §01</td></tr><tr><td><b>命名法</b></td><td>学校给档位起名字的体系，归成 5 个结构族：二分制、字母序、两层制、级别制、性质制。69 所里共 33 种，扩样后仍在出新，没有收敛。</td><td class="muted">质量页 §03</td></tr><tr><td><b>采集池</b></td><td>本轮检索到的学校总数（69 所／191 份文件）。它不是「完成档位判定的学校数」——后者只有 19 所。两个数字不能混着说。</td><td class="muted">质量页 §01</td></tr><tr><td><b>相对分位</b></td><td>该校档位序列里的位置 ÷ 档数，取值 0—1。第三档以下统一折叠为 3 ÷ 档数。这是唯一能跨校比的「位置」数字，只看同一所学校内部的相对高低。</td><td class="muted">跨校对比页 §02</td></tr><tr><td><b>拒绝定档</b></td><td>样本里只有反证、没有一条正向落位的赛事，不给 L 档。当前是 T13 计算机设计大赛。这一判定在扩样后会翻转（西工大把它放在 A1），所以它同时是一个敏感性样本。</td><td class="muted">质量页 §08</td></tr></tbody>
+  </table>
+  </div>
+  <p class="muted">术语表只复述正文已经写过的定义，不新增判断。若两处不一致，以正文该方法所在的小节为准。</p>
+
+  <h2 id="s08"><span class="n">08</span>这套方法的局限</h2>
+  <ul class="tight">
+    <li><b>相对位置映射假设了"各校档位刻度可换算"</b>。这个假设只在族内成立：F1 二分制只能给一个比特，和 F3 两层制放在一起比，精度是假的。所以第 02 节把族单独列出来。</li>
+    <li><b>L 档是统计出来的，不是评出来的。</b>它回答"多数学校把它放在哪"，不回答"它值不值得打"。<b>而且这个结论对样本量高度敏感</b>——把已完成抽取但尚未判档的 9 所并进去（+139 格），有 10 项赛事会变档，其中 T13 会从「拒绝定档」变成 L2。<b>三倍样本就能推翻一项结论，说明 82 格只是"当前样本下的档位"</b>，不是赛事属性。逐条见<a href="quality.html" class="slink">数据质量 · 第 08 节</a>。</li>
+    <li><b>低证据项照样给了档位，但打了标</b>：T04、T12、T16 的证据校数不足 3 所，够不上"普遍如此"。</li>
+    <li><b>院级口径没有做校内平均</b>（规则 R5）。校内有分歧时分行输出，宁可多一行，不给一个哪个学院都不适用的中间值。</li>
+    <li><b>只覆盖 69 所。</b>方法可以推广，样本不能。覆盖率与缺口见<a href="quality.html" class="slink">数据质量</a>。</li>
+  </ul>
+
+  </main>
+  <footer>
+    方法与规则来源：<code>data/b1_families.json</code> · <code>data/normalization_final.json</code> · <code>data/ratings.json</code><br>
+    数据截止 2026-10-14 / 10-27（两轮采集：第一轮 37 校、第二轮 32 校） · 赛程与官网补录 2026-10-31 · 路径图 2026-10-21（单独采集） · 来源核验 2026-11-01
+  </footer>
+</div></div>
+<script>window.__TERMS={"L 档":{"d":"跨校比对用的抽象层，把「这项赛事在本校属于第几档」落到 L0—L3。判据：把该赛放在最高档的校数 ÷ 给出明确档位的校数 ≥ 50% 记 L1；T01 互联网+、T02 挑战杯预定 L0。低证据项照样标档，但打「低置信」。","s":"方法页 §03"},"落位":{"d":"某校文件里这项赛事被放在第几档。记的是相对位置，不是分数，也不是含金量。19 所学校共 82 格。","s":"方法页 §02"},"位置标签":{"d":"落位分 10 种：最高档／第二档／第三档及以下／不在最高档／单列提权／降档另设通道／资格型／校内分歧／仅院级目录／已登记未给档。不能压成「给了档／没给档」两类——「单列」「提权」是另一套规则，不是没给档。","s":"方法页 §05"},"原始标签":{"d":"学校自己的写法：「B1 类」「一级甲等」「A 类」。同一个标签在不同学校指的不是同一批赛事，所以本站只在原文引句里保留它，不拿它做跨校比较。","s":"方法页 §01"},"命名法":{"d":"学校给档位起名字的体系，归成 5 个结构族：二分制、字母序、两层制、级别制、性质制。69 所里共 33 种，扩样后仍在出新，没有收敛。","s":"质量页 §03"},"采集池":{"d":"本轮检索到的学校总数（69 所／191 份文件）。它不是「完成档位判定的学校数」——后者只有 19 所。两个数字不能混着说。","s":"质量页 §01"},"相对分位":{"d":"该校档位序列里的位置 ÷ 档数，取值 0—1。第三档以下统一折叠为 3 ÷ 档数。这是唯一能跨校比的「位置」数字，只看同一所学校内部的相对高低。","s":"跨校对比页 §02"},"拒绝定档":{"d":"样本里只有反证、没有一条正向落位的赛事，不给 L 档。当前是 T13 计算机设计大赛。这一判定在扩样后会翻转（西工大把它放在 A1），所以它同时是一个敏感性样本。","s":"质量页 §08"}};</script>
+<script src="assets/ui.js"></script>
+</body>
+</html>

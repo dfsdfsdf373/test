@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>竞赛认定口径 · 查本校怎么算</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzFFNEZBOCIvPjxyZWN0IHg9IjciIHk9IjE4IiB3aWR0aD0iNSIgaGVpZ2h0PSI3IiByeD0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iMTMuNSIgeT0iMTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEyIiByeD0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc4Ii8+PHJlY3QgeD0iMjAiIHk9IjciIHdpZHRoPSI1IiBoZWlnaHQ9IjE4IiByeD0iMSIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==">
+<meta name="theme-color" content="#1E4FA8">
+<meta name="color-scheme" content="light">
+<meta name="description" content="69 所高校、191 份原文，逐条对照同一项竞赛在各校被放在第几档。19 所完成档位判定、82 格落位，每条能点回出处。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="竞赛认定口径对照">
+<meta property="og:title" content="竞赛认定口径对照 · 查本校怎么算">
+<meta property="og:description" content="69 所高校、191 份原文，逐条对照同一项竞赛在各校被放在第几档。19 所完成档位判定、82 格落位，每条能点回出处。">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"竞赛认定口径对照 · 查本校怎么算","description":"69 所高校、191 份原文，逐条对照同一项竞赛在各校被放在第几档。19 所完成档位判定、82 格落位，每条能点回出处。","about":{"@type":"Dataset","name":"高校竞赛认定口径对照数据集","description":"多所高校将同一批竞赛认定为不同档位的口径对照，覆盖原始认定文件的逐条抽取与相对位置映射。","variableMeasured":["认定档位","专业对口度","最高档占比","通道记录"]}}</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .search{width:100%;font-size:16px;padding:12px 15px 12px 41px;border:1px solid var(--line);border-radius:8px;background-color:var(--bg2);
+    font-family:inherit;color:var(--ink);margin:18px 0 6px;}
+  .search:focus{outline:none;border-color:var(--accent-line);background-color:#fff;}
+  /* 16px 是给 iOS 的：小于 16px 时聚焦会自动放大整页。桌面上回到 15px，不破坏字阶。 */
+  @media (min-width:761px){.search{font-size:15px;}}
+  .hint{font-size:12px;color:var(--ink3);margin:0 0 4px;}
+  .list{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:14px 0;}
+  .row{display:flex;align-items:center;gap:12px;padding:11px 15px;border-bottom:1px solid var(--line);font-size:13.5px;
+    transition:background-color var(--t-fast) var(--ease);}
+  /* 整行可点：一行就是一个目标，命中区应该覆盖整行，而不是只有校名那几个字
+     用 stretched link 把链接的 ::after 撑满行盒，点行的任何位置都进得去 */
+  .row{position:relative;}
+  .row:hover{background:#f6f5f2;cursor:pointer;}
+  .row .nm a::after{content://;position:absolute;inset:0;}
+  .row:last-child{border-bottom:0;}
+  .row .nm{flex:1;font-weight:600;}
+  .row .nm a{color:var(--link-plain);text-decoration:none;background:none;padding:0;margin:0;}
+  .row .nm a:hover{color:#000;}
+  .row .t{font-size:11.5px;color:var(--ink3);width:72px;}
+  .row .p{font-size:11.5px;color:var(--ink2);width:106px;text-align:right;font-variant-numeric:tabular-nums;}
+  .row.off{color:var(--ink3);background:var(--bg2);}
+  .row.off .nm{font-weight:400;color:var(--ink3);}
+  .empty{padding:22px 15px;text-align:center;color:var(--ink3);font-size:13px;display:none;}
+  .evl{margin:12px 0 4px;border-color:var(--accent-line);}
+  .evhd{font-size:11.5px;color:var(--accent);background:var(--accent-bg);padding:7px 15px;
+    border-bottom:1px solid var(--accent-line);font-weight:600;}
+  .ways{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0 4px;}
+  .ways a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg2);
+    text-decoration:none;color:var(--ink);transition:border-color .15s;min-height:120px;box-sizing:border-box;}
+  .ways a:hover{border-color:var(--accent-line);background:var(--accent-bg);}
+  /* 卡片标题与数字不再用饱和蓝：整张卡已经是链接（有边框、有悬停），
+     标题再涂一遍蓝，一行五张就是十块蓝。数字回到墨色，标题用链接墨蓝。 */
+  .ways b{display:block;font-size:13px;color:var(--link-ink);margin-bottom:3px;}
+  .ways span{display:block;font-size:11.5px;color:var(--ink3);line-height:1.6;}
+  .ways .wn{display:block;font-size:20px;font-weight:600;color:var(--ink);line-height:1.1;
+    font-variant-numeric:tabular-nums;margin-bottom:5px;}
+  .ways .wn em{font-size:11.5px;font-weight:400;color:var(--ink3);font-style:normal;margin-left:3px;}
+  /* 覆盖数字与学校页/赛事页的数据卡同一套：不装框，一根竖线，28px 数字 */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:16px 0 6px;}
+  .stats div{border:0;border-left:1px solid var(--line);border-radius:0;padding:6px 16px 10px;background:none;}
+  .stats div:first-child{border-left:0;padding-left:0;}
+  .stats b{display:block;font-size:28px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2;}
+  .stats span{display:block;font-size:13px;color:var(--ink3);margin-top:2px;}
+  .finds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 6px;}
+  .finds .fd{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;
+    padding:12px 14px;background:var(--bg2);display:flex;flex-direction:column;}
+  /* 左侧 3px 色带已经在说「这条重要」，标题再涂蓝就是同一句话说两遍 */
+  .finds .fk{font-size:12px;color:var(--ink);font-weight:600;letter-spacing:.02em;margin-bottom:5px;}
+  .finds p{margin:0 0 9px;font-size:13px;line-height:1.7;color:var(--ink2);flex:1;}
+  .finds a{font-size:11.5px;color:var(--link-ink);text-decoration:none;font-weight:600;
+    align-self:flex-start;}
+  .finds a:hover{color:#000;}
+  @media (max-width:900px){ .ways{grid-template-columns:repeat(3,1fr);} .finds{grid-template-columns:1fr;} }
+  @media (max-width:760px){ .row .t{display:none;} .row .p{width:78px;} .ways{grid-template-columns:1fr 1fr;}
+    .stats{grid-template-columns:1fr 1fr;} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="wrap"><div class="sheet">
+  <nav class="nav"><a href="index.html">首页</a><span class="sp">/</span><span aria-current="page">全部学校</span><span class="sp">/</span><a href="c/index.html">赛事索引</a><span class="sp">/</span><a href="compare.html">跨校对比</a><span class="sp">/</span><a href="decide.html">决策工作表</a><span class="sp">/</span><a href="method.html">方法</a><span class="sp">/</span><a href="quality.html">数据质量</a><span class="sp">/</span><a href="map.html">站点地图</a></nav><nav class="subnav" aria-label="证据与细节"><a href="list84.html">84 名单</a><span class="sp">·</span><a href="naming.html">命名法</a><span class="sp">·</span><a href="labels.html">标签对照</a><span class="sp">·</span><a href="pair.html">两校对照</a><span class="sp">·</span><a href="schedule.html">赛程节奏</a><span class="sp">·</span><a href="path.html">单赛道</a><span class="sp">·</span><a href="about.html">关于</a><span class="secnow" id="secnow"></span></nav>
+
+  <header>
+    <div class="kicker">竞赛认定口径对照 · 69 所学校</div>
+    <h1>这项比赛，你们学校算第几档</h1>
+    <p class="sub">同一个赛事名，各校放在不同档；同一个档位标签，各校指的也不是同一批赛事。这里把 191 份原文的写法摊开对照，每条落位都能点回出处。</p>
+    <div class="meta">
+      <span class="chip">有档位落位 <b>19</b> 所</span>
+      <span class="chip">只有清单核对 <b>29</b> 所</span>
+      <span class="chip">仅文件层 <b>20</b> 所</span>
+      <span class="chip">未取得原文 <b>1</b> 所</span>
+      <span class="chip">数据截止 <b>2026-10-14 / 10-27</b></span>
+    </div>
+  </header>
+<main id="main">
+
+  <p class="muted" style="margin:16px 0 0;">69 所学校按采到的证据深度分——<b>这是证据深度不同，不是完成度不同</b>：</p>
+  <div class="sbar" role="img" aria-label="有档位落位 19 所，读到名单 29 所，仅文件层 20 所，未取得原文 1 所">
+    <i class="sb1" style="flex:19"></i>
+    <i class="sb2" style="flex:29"></i>
+    <i class="sb4" style="flex:20"></i>
+    <i class="sb5" style="flex:1"></i>
+  </div>
+  <ul class="sleg">
+    <li><i class="sb1"></i>有档位落位 <b>19</b></li>
+    <li><i class="sb2"></i>读到名单、未判档 <b>29</b></li>
+    <li><i class="sb4"></i>仅文件层 <b>20</b></li>
+    <li><i class="sb5"></i>未取得原文 <b>1</b></li>
+  </ul>
+
+  <input id="q" class="search" type="search" placeholder="输入校名或赛事名，如 电子科技 / 电子设计 / T05" autocomplete="off">
+  <p class="hint" id="hint">输入即筛选：校名、赛事名、编号（T05）都可以，按 <kbd>/</kbd> 或 <kbd>Ctrl</kbd>+<kbd>K</kbd> 直接跳到搜索框。暂不支持「成电」这类昵称简称——它没有可核对的来源，不猜。</p>
+
+  <div class="list evl" id="evres" style="display:none;">
+    <div class="evhd" id="evhd">赛事匹配</div>
+    <div class="row ev" data-k="T01 中国国际大学生创新大赛（原「互联网+」） L0">
+      <span class="nm"><a href="c/T01.html">T01 · 中国国际大学生创新大赛（原「互联网+」）</a></span>
+      <span class="t"><span class="lv-b l0">L0</span></span>
+      <span class="p">8 校有落位</span>
+    </div><div class="row ev" data-k="T02 「挑战杯」系列（课外学术科技作品竞赛 / 创业计划竞赛） L0">
+      <span class="nm"><a href="c/T02.html">T02 · 「挑战杯」系列（课外学术科技作品竞赛 / 创业计划竞赛）</a></span>
+      <span class="t"><span class="lv-b l0">L0</span></span>
+      <span class="p">12 校有落位</span>
+    </div><div class="row ev" data-k="T03 全国大学生数学建模竞赛 L1">
+      <span class="nm"><a href="c/T03.html">T03 · 全国大学生数学建模竞赛</a></span>
+      <span class="t"><span class="lv-b l1">L1</span></span>
+      <span class="p">8 校有落位</span>
+    </div><div class="row ev" data-k="T04 美国大学生数学建模竞赛（MCM/ICM） L1">
+      <span class="nm"><a href="c/T04.html">T04 · 美国大学生数学建模竞赛（MCM/ICM）</a></span>
+      <span class="t"><span class="lv-b l1">L1</span></span>
+      <span class="p">2 校有落位</span>
+    </div><div class="row ev" data-k="T05 全国大学生电子设计竞赛（NUEDC） L1">
+      <span class="nm"><a href="c/T05.html">T05 · 全国大学生电子设计竞赛（NUEDC）</a></span>
+      <span class="t"><span class="lv-b l1">L1</span></span>
+      <span class="p">7 校有落位</span>
+    </div><div class="row ev" data-k="T06 全国大学生智能汽车竞赛 L2">
+      <span class="nm"><a href="c/T06.html">T06 · 全国大学生智能汽车竞赛</a></span>
+      <span class="t"><span class="lv-b l2">L2</span></span>
+      <span class="p">4 校有落位</span>
+    </div><div class="row ev" data-k="T07 ACM-ICPC / CCPC 系列程序设计竞赛 L1">
+      <span class="nm"><a href="c/T07.html">T07 · ACM-ICPC / CCPC 系列程序设计竞赛</a></span>
+      <span class="t"><span class="lv-b l1">L1</span></span>
+      <span class="p">3 校有落位</span>
+    </div><div class="row ev" data-k="T08 蓝桥杯全国大学生软件和信息技术大赛 L2">
+      <span class="nm"><a href="c/T08.html">T08 · 蓝桥杯全国大学生软件和信息技术大赛</a></span>
+      <span class="t"><span class="lv-b l2">L2</span></span>
+      <span class="p">6 校有落位</span>
+    </div><div class="row ev" data-k="T09 全国大学生集成电路创新创业大赛 L2">
+      <span class="nm"><a href="c/T09.html">T09 · 全国大学生集成电路创新创业大赛</a></span>
+      <span class="t"><span class="lv-b l2">L2</span></span>
+      <span class="p">6 校有落位</span>
+    </div><div class="row ev" data-k="T10 全国大学生光电设计竞赛 L2">
+      <span class="nm"><a href="c/T10.html">T10 · 全国大学生光电设计竞赛</a></span>
+      <span class="t"><span class="lv-b l2">L2</span></span>
+      <span class="p">5 校有落位</span>
+    </div><div class="row ev" data-k="T11 全国大学生信息安全竞赛 L1">
+      <span class="nm"><a href="c/T11.html">T11 · 全国大学生信息安全竞赛</a></span>
+      <span class="t"><span class="lv-b l1">L1</span></span>
+      <span class="p">3 校有落位</span>
+    </div><div class="row ev" data-k="T12 国际遗传工程机器设计大赛（iGEM） L1">
+      <span class="nm"><a href="c/T12.html">T12 · 国际遗传工程机器设计大赛（iGEM）</a></span>
+      <span class="t"><span class="lv-b l1">L1</span></span>
+      <span class="p">1 校有落位</span>
+    </div><div class="row ev" data-k="T13 中国大学生计算机设计大赛（4C） 拒绝定档">
+      <span class="nm"><a href="c/T13.html">T13 · 中国大学生计算机设计大赛（4C）</a></span>
+      <span class="t"><span class="lv-b lx">—</span></span>
+      <span class="p">3 校有落位</span>
+    </div><div class="row ev" data-k="T14 全国大学生嵌入式芯片与系统设计竞赛 L2">
+      <span class="nm"><a href="c/T14.html">T14 · 全国大学生嵌入式芯片与系统设计竞赛</a></span>
+      <span class="t"><span class="lv-b l2">L2</span></span>
+      <span class="p">4 校有落位</span>
+    </div><div class="row ev" data-k="T15 大学生新一代信息通信科技大赛（原「大唐杯」） L3">
+      <span class="nm"><a href="c/T15.html">T15 · 大学生新一代信息通信科技大赛（原「大唐杯」）</a></span>
+      <span class="t"><span class="lv-b l3">L3</span></span>
+      <span class="p">3 校有落位</span>
+    </div><div class="row ev" data-k="T16 华为 ICT 大赛 L3">
+      <span class="nm"><a href="c/T16.html">T16 · 华为 ICT 大赛</a></span>
+      <span class="t"><span class="lv-b l3">L3</span></span>
+      <span class="p">1 校有落位</span>
+    </div><div class="row ev" data-k="T17 全国大学生机械创新设计大赛 L1">
+      <span class="nm"><a href="c/T17.html">T17 · 全国大学生机械创新设计大赛</a></span>
+      <span class="t"><span class="lv-b l1">L1</span></span>
+      <span class="p">3 校有落位</span>
+    </div><div class="row ev" data-k="T18 全国大学生机器人大赛（RoboMaster / RoboCon / RoboCup 系列） L1">
+      <span class="nm"><a href="c/T18.html">T18 · 全国大学生机器人大赛（RoboMaster / RoboCon / RoboCup 系列）</a></span>
+      <span class="t"><span class="lv-b l1">L1</span></span>
+      <span class="p">3 校有落位</span>
+    </div>
+    <div class="empty" id="evempty">没有匹配的赛事。</div>
+  </div>
+
+  <div class="toc"><span class="toclb">章节</span><a href="#s01">01 从哪里进</a><a href="#s02">02 先看三个已经确认的结论</a><a href="#s03">03 覆盖到什么程度</a><a href="#s04">04 有档位落位 · 19 所</a><a href="#s05">05 有清单核对、未做档位判定 · 29 所</a><a href="#s06">06 仅文件层 · 21 所</a></div>
+  <h2 id="s01"><span class="n">01</span>从哪里进</h2>
+  <div class="ways">
+    <a href="c/index.html"><span class="wn">18<em>项</em></span><b>按赛事看</b><span>同一项比赛，各校分别放在哪一档</span><svg class="ico i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    <a href="compare.html"><span class="wn">19<em>校</em></span><b>跨校对比</b><span>82 格落位铺成一张矩阵</span><svg class="ico i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    <a href="pair.html"><span class="wn">2<em>校</em></span><b>两校对照</b><span>任选两校逐项并排，看标签对不对得齐</span><svg class="ico i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    <a href="path.html"><span class="wn">1<em>条</em></span><b>走一遍赛道</b><span>从校内选拔到推免落位的时间轴</span><svg class="ico i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    <a href="quality.html"><span class="wn">108<em>份</em></span><b>数据质量</b><span>有名单的原文、核验状态、未核实项</span><svg class="ico i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+  </div>
+
+  <h2 id="s02"><span class="n">02</span>先看三个已经确认的结论</h2>
+  <p class="lede">这三条不用看完全站就能成立，每一条都能跳到证据所在的那一页。</p>
+  <div class="finds">
+    <div class="fd">
+      <div class="fk">同名不同义</div>
+      <p>成都信息工程大学的<button type="button" class="term" data-t="原始标签">「B1 类」</button>指团体程序设计天梯赛；电子科技大学的「B1 类」指电赛、数模、美赛、智能车、ICPC。同一个标签，一所在说入门级，一所在说顶格。</p>
+      <a href="method.html">看完整对照</a>
+    </div>
+    <div class="fd">
+      <div class="fk">校内自己也不统一</div>
+      <p>同一所学校的加分表里，最高与最低相差 <b>30 倍</b>。郑州大学：材料学院科创素质满分 60 分 vs 国际学院竞赛满分 2 分。</p>
+      <a href="method.html">怎么发现的</a>
+    </div>
+    <div class="fd">
+      <div class="fk">有一项拒绝定档</div>
+      <p>18 项赛事里，中国大学生计算机设计大赛（4C）是唯一<button type="button" class="term" data-t="拒绝定档">拒绝定档</button>的一项：当前样本里只有反证，没有一条正向落位。</p>
+      <a href="c/T13.html">为什么不给</a>
+    </div>
+  </div>
+
+  <h2 id="s03"><span class="n">03</span>覆盖到什么程度</h2>
+  <div class="stats">
+    <div><b>69</b><span><button type="button" class="term" data-t="采集池">采集池学校</button></span></div>
+    <div><b>191</b><span>份原文文件</span></div>
+    <div><b>33</b><span><button type="button" class="term" data-t="命名法">种命名法</button></span></div>
+    <div><b>82</b><span><button type="button" class="term" data-t="落位">格已完成落位</button></span></div>
+  </div>
+  <p class="muted" style="margin:-2px 0 0;">这 33 种命名法逐种列出：<a href="naming.html"><b>命名法总表</b></a> 给出每一种的原始标签、使用学校、原文位置，以及归入的 5 个结构族。另一页 <a href="labels.html"><b>标签对照</b></a> 把 273 个带原始标签的格子逐格摊开：同一个标签在别校装了哪几项，也能反过来查一项赛事在各校叫什么。</p>
+  <p class="lede"><button type="button" class="term" data-t="落位">落位</button>覆盖 19 所。其余 50 所不是「没数据」：29 所读到赛事名单但未做档位判定，20 所只到文件层（没有 18 项赛事逐项记录），1 所未取得原文。</p>
+
+  
+  <h2 id="s04"><span class="n">04</span>有档位落位 · 19 所</h2>
+  <p class="lede">这 <b>19</b> 所既读到了赛事名单，也完成了「这项赛事在本校属于第几档」的判定。点进去能看到 18 项赛事逐项的档位、原文依据与来源核验状态。</p>
+  <div class="list" id="g1"><div class="row" data-k="电子科技大学 uestc">
+      <span class="nm"><a href="s/uestc.html">电子科技大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">16 项有落位</span>
+    </div><div class="row" data-k="成都信息工程大学 cuit">
+      <span class="nm"><a href="s/cuit.html">成都信息工程大学</a></span>
+      <span class="t">对口强校</span>
+      <span class="p">3 项有落位</span>
+    </div><div class="row" data-k="西安电子科技大学 xidian">
+      <span class="nm"><a href="s/xidian.html">西安电子科技大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">1 项有落位</span>
+    </div><div class="row" data-k="北京邮电大学 bupt">
+      <span class="nm"><a href="s/bupt.html">北京邮电大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">6 项有落位</span>
+    </div><div class="row" data-k="南京邮电大学 njupt">
+      <span class="nm"><a href="s/njupt.html">南京邮电大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">12 项有落位</span>
+    </div><div class="row" data-k="重庆邮电大学 cqupt">
+      <span class="nm"><a href="s/cqupt.html">重庆邮电大学</a></span>
+      <span class="t">对口强校</span>
+      <span class="p">1 项有落位</span>
+    </div><div class="row" data-k="西安邮电大学 xupt">
+      <span class="nm"><a href="s/xupt.html">西安邮电大学</a></span>
+      <span class="t">对口强校</span>
+      <span class="p">2 项有落位</span>
+    </div><div class="row" data-k="桂林电子科技大学 guet">
+      <span class="nm"><a href="s/guet.html">桂林电子科技大学</a></span>
+      <span class="t">对口强校</span>
+      <span class="p">3 项有落位</span>
+    </div><div class="row" data-k="东南大学 seu">
+      <span class="nm"><a href="s/seu.html">东南大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">3 项有落位</span>
+    </div><div class="row" data-k="华中科技大学 hust">
+      <span class="nm"><a href="s/hust.html">华中科技大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">5 项有落位</span>
+    </div><div class="row" data-k="中北大学 nuc">
+      <span class="nm"><a href="s/nuc.html">中北大学</a></span>
+      <span class="t">对口强校</span>
+      <span class="p">3 项有落位</span>
+    </div><div class="row" data-k="长春理工大学 cust">
+      <span class="nm"><a href="s/cust.html">长春理工大学</a></span>
+      <span class="t">对口强校</span>
+      <span class="p">7 项有落位</span>
+    </div><div class="row" data-k="南昌航空大学 nchu">
+      <span class="nm"><a href="s/nchu.html">南昌航空大学</a></span>
+      <span class="t">对口强校</span>
+      <span class="p">2 项有落位</span>
+    </div><div class="row" data-k="天津理工大学 tjut">
+      <span class="nm"><a href="s/tjut.html">天津理工大学</a></span>
+      <span class="t">对口强校</span>
+      <span class="p">4 项有落位</span>
+    </div><div class="row" data-k="湖北工业大学 hbut">
+      <span class="nm"><a href="s/hbut.html">湖北工业大学</a></span>
+      <span class="t">对口强校</span>
+      <span class="p">2 项有落位</span>
+    </div><div class="row" data-k="北京交通大学 bjtu">
+      <span class="nm"><a href="s/bjtu.html">北京交通大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">1 项有落位</span>
+    </div><div class="row" data-k="上海大学 shu">
+      <span class="nm"><a href="s/shu.html">上海大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">6 项有落位</span>
+    </div><div class="row" data-k="郑州大学 zzu">
+      <span class="nm"><a href="s/zzu.html">郑州大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">2 项有落位</span>
+    </div><div class="row" data-k="合肥工业大学 hfut">
+      <span class="nm"><a href="s/hfut.html">合肥工业大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">3 项有落位</span>
+    </div>
+    <div class="empty">没有匹配的学校。</div>
+  </div>
+  <h2 id="s05"><span class="n">05</span>有清单核对、未做档位判定 · 29 所</h2>
+  <p class="lede">这 <b>29</b> 所读到本校赛事名单，能回答「这项赛事在不在本校清单里」，但<b>没有</b>做「在第几档」的判定，因此页面只给三态。<b>这是判定深度不同，不是数据缺失。</b></p>
+  <div class="list" id="g2"><div class="row" data-k="东北大学 neu">
+      <span class="nm"><a href="s/neu.html">东北大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">列出 15/18</span>
+    </div><div class="row" data-k="中国矿业大学 cumt">
+      <span class="nm"><a href="s/cumt.html">中国矿业大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">列出 17/18</span>
+    </div><div class="row" data-k="浙江工业大学 zjut">
+      <span class="nm"><a href="s/zjut.html">浙江工业大学</a></span>
+      <span class="t">其他</span>
+      <span class="p">列出 13/18</span>
+    </div><div class="row" data-k="中国石油大学（华东） upc">
+      <span class="nm"><a href="s/upc.html">中国石油大学（华东）</a></span>
+      <span class="t">双一流</span>
+      <span class="p">列出 17/18</span>
+    </div><div class="row" data-k="成都理工大学 cdut">
+      <span class="nm"><a href="s/cdut.html">成都理工大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">列出 16/18</span>
+    </div><div class="row" data-k="江西师范大学 jxnu">
+      <span class="nm"><a href="s/jxnu.html">江西师范大学</a></span>
+      <span class="t">其他</span>
+      <span class="p">列出 5/18</span>
+    </div><div class="row" data-k="常州大学 cczu">
+      <span class="nm"><a href="s/cczu.html">常州大学</a></span>
+      <span class="t">其他</span>
+      <span class="p">列出 17/18</span>
+    </div><div class="row" data-k="信阳师范大学 xynu">
+      <span class="nm"><a href="s/xynu.html">信阳师范大学</a></span>
+      <span class="t">其他</span>
+      <span class="p">列出 4/18</span>
+    </div><div class="row" data-k="青岛农业大学 qau">
+      <span class="nm"><a href="s/qau.html">青岛农业大学</a></span>
+      <span class="t">其他</span>
+      <span class="p">列出 16/18</span>
+    </div><div class="row" data-k="长江大学 yangtzeu">
+      <span class="nm"><a href="s/yangtzeu.html">长江大学</a></span>
+      <span class="t">其他</span>
+      <span class="p">列出 17/18</span>
+    </div><div class="row" data-k="西北工业大学 nwpu">
+      <span class="nm"><a href="s/nwpu.html">西北工业大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">列出 15/18</span>
+    </div><div class="row" data-k="四川大学 scu">
+      <span class="nm"><a href="s/scu.html">四川大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">列出 4/18</span>
+    </div><div class="row" data-k="苏州大学 suda">
+      <span class="nm"><a href="s/suda.html">苏州大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">列出 4/18</span>
+    </div><div class="row" data-k="同济大学 tongji">
+      <span class="nm"><a href="s/tongji.html">同济大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">列出 14/18</span>
+    </div><div class="row" data-k="天津工业大学 tiangong">
+      <span class="nm"><a href="s/tiangong.html">天津工业大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">列出 16/18</span>
+    </div><div class="row" data-k="中国石油大学（北京） cup">
+      <span class="nm"><a href="s/cup.html">中国石油大学（北京）</a></span>
+      <span class="t">双一流</span>
+      <span class="p">列出 5/18</span>
+    </div><div class="row" data-k="汕头大学 stu">
+      <span class="nm"><a href="s/stu.html">汕头大学</a></span>
+      <span class="t">其他</span>
+      <span class="p">列出 2/18</span>
+    </div><div class="row" data-k="华南师范大学 scnu">
+      <span class="nm"><a href="s/scnu.html">华南师范大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">列出 14/18</span>
+    </div><div class="row" data-k="华北理工大学 ncst">
+      <span class="nm"><a href="s/ncst.html">华北理工大学</a></span>
+      <span class="t">其他</span>
+      <span class="p">列出 13/18</span>
+    </div><div class="row" data-k="东莞理工学院 dgut">
+      <span class="nm"><a href="s/dgut.html">东莞理工学院</a></span>
+      <span class="t">其他</span>
+      <span class="p">列出 12/18</span>
+    </div><div class="row" data-k="延安大学 yau">
+      <span class="nm"><a href="s/yau.html">延安大学</a></span>
+      <span class="t">其他</span>
+      <span class="p">列出 4/18</span>
+    </div><div class="row" data-k="安徽工业大学 ahut">
+      <span class="nm"><a href="s/ahut.html">安徽工业大学</a></span>
+      <span class="t">其他</span>
+      <span class="p">列出 5/18</span>
+    </div><div class="row" data-k="广西民族大学 gxmzu">
+      <span class="nm"><a href="s/gxmzu.html">广西民族大学</a></span>
+      <span class="t">其他</span>
+      <span class="p">列出 2/18</span>
+    </div><div class="row" data-k="湖南工商大学 hutb">
+      <span class="nm"><a href="s/hutb.html">湖南工商大学</a></span>
+      <span class="t">其他</span>
+      <span class="p">列出 1/18</span>
+    </div><div class="row" data-k="梧州学院 gxuwz">
+      <span class="nm"><a href="s/gxuwz.html">梧州学院</a></span>
+      <span class="t">其他</span>
+      <span class="p">列出 4/18</span>
+    </div><div class="row" data-k="成都大学 cdu">
+      <span class="nm"><a href="s/cdu.html">成都大学</a></span>
+      <span class="t">其他</span>
+      <span class="p">列出 6/18</span>
+    </div><div class="row" data-k="山东工商学院 sdtbu">
+      <span class="nm"><a href="s/sdtbu.html">山东工商学院</a></span>
+      <span class="t">其他</span>
+      <span class="p">列出 1/18</span>
+    </div><div class="row" data-k="苏州工学院 szut">
+      <span class="nm"><a href="s/szut.html">苏州工学院</a></span>
+      <span class="t">其他</span>
+      <span class="p">列出 6/18</span>
+    </div><div class="row" data-k="金陵科技学院 jit">
+      <span class="nm"><a href="s/jit.html">金陵科技学院</a></span>
+      <span class="t">其他</span>
+      <span class="p">列出 8/18</span>
+    </div>
+    <div class="empty">没有匹配的学校。</div>
+  </div>
+  <h2 id="s06"><span class="n">06</span>仅文件层 · 21 所</h2>
+  <p class="lede">这 <b>21</b> 所没有 18 项赛事的逐项记录，只到文件层。其中 <b>17</b> 所的文件附有赛事清单（校级 13 所、仅院级 4 所），清单内容没有逐项对照到这 18 项上；<b>2</b> 所属第二轮，核对过 18 项、全部判不了（文件没有逐项名单）；<b>1</b> 所文件里也没有名单；另有 <b>1</b> 所检索未取得原文。页面仍列出其文件与分级标签——「有规则、没有逐项记录」本身是结果之一。</p>
+  <div class="list" id="g3"><div class="row" data-k="杭州电子科技大学 hdu">
+      <span class="nm"><a href="s/hdu.html">杭州电子科技大学</a></span>
+      <span class="t">对口强校</span>
+      <span class="p">3 份文件</span>
+    </div><div class="row" data-k="北京理工大学 bit">
+      <span class="nm"><a href="s/bit.html">北京理工大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">4 份文件</span>
+    </div><div class="row" data-k="哈尔滨理工大学 hrbust">
+      <span class="nm"><a href="s/hrbust.html">哈尔滨理工大学</a></span>
+      <span class="t">对口强校</span>
+      <span class="p">3 份文件</span>
+    </div><div class="row" data-k="燕山大学 ysu">
+      <span class="nm"><a href="s/ysu.html">燕山大学</a></span>
+      <span class="t">对口强校</span>
+      <span class="p">2 份文件</span>
+    </div><div class="row" data-k="沈阳航空航天大学 sau">
+      <span class="nm"><a href="s/sau.html">沈阳航空航天大学</a></span>
+      <span class="t">对口强校</span>
+      <span class="p">2 份文件</span>
+    </div><div class="row" data-k="山东科技大学 sdust">
+      <span class="nm"><a href="s/sdust.html">山东科技大学</a></span>
+      <span class="t">对口强校</span>
+      <span class="p">3 份文件</span>
+    </div><div class="row" data-k="浙江理工大学 zstu">
+      <span class="nm"><a href="s/zstu.html">浙江理工大学</a></span>
+      <span class="t">对口强校</span>
+      <span class="p">3 份文件</span>
+    </div><div class="row" data-k="江苏科技大学 just">
+      <span class="nm"><a href="s/just.html">江苏科技大学</a></span>
+      <span class="t">对口强校</span>
+      <span class="p">3 份文件</span>
+    </div><div class="row" data-k="上海理工大学 usst">
+      <span class="nm"><a href="s/usst.html">上海理工大学</a></span>
+      <span class="t">对口强校</span>
+      <span class="p">3 份文件</span>
+    </div><div class="row" data-k="昆明理工大学 kust">
+      <span class="nm"><a href="s/kust.html">昆明理工大学</a></span>
+      <span class="t">对口强校</span>
+      <span class="p">2 份文件</span>
+    </div><div class="row" data-k="兰州交通大学 lzjtu">
+      <span class="nm"><a href="s/lzjtu.html">兰州交通大学</a></span>
+      <span class="t">对口强校</span>
+      <span class="p">2 份文件</span>
+    </div><div class="row" data-k="西安理工大学 xaut">
+      <span class="nm"><a href="s/xaut.html">西安理工大学</a></span>
+      <span class="t">对口强校</span>
+      <span class="p">3 份文件</span>
+    </div><div class="row" data-k="南京航空航天大学 nuaa">
+      <span class="nm"><a href="s/nuaa.html">南京航空航天大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">3 份文件</span>
+    </div><div class="row" data-k="南京理工大学 njust">
+      <span class="nm"><a href="s/njust.html">南京理工大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">3 份文件</span>
+    </div><div class="row" data-k="哈尔滨工程大学 hrbeu">
+      <span class="nm"><a href="s/hrbeu.html">哈尔滨工程大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">2 份文件</span>
+    </div><div class="row" data-k="西南交通大学 swjtu">
+      <span class="nm"><a href="s/swjtu.html">西南交通大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">3 份文件</span>
+    </div><div class="row" data-k="北京工业大学 bjut">
+      <span class="nm"><a href="s/bjut.html">北京工业大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">2 份文件</span>
+    </div><div class="row" data-k="北京建筑大学 bucea">
+      <span class="nm"><a href="s/bucea.html">北京建筑大学</a></span>
+      <span class="t">其他</span>
+      <span class="p">3 份文件</span>
+    </div><div class="row" data-k="中国科学技术大学 ustc">
+      <span class="nm"><a href="s/ustc.html">中国科学技术大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">2 份文件</span>
+    </div><div class="row" data-k="太原科技大学 tyust">
+      <span class="nm"><a href="s/tyust.html">太原科技大学</a></span>
+      <span class="t">其他</span>
+      <span class="p">未取得原文</span>
+    </div><div class="row" data-k="长安大学 chd">
+      <span class="nm"><a href="s/chd.html">长安大学</a></span>
+      <span class="t">双一流</span>
+      <span class="p">2 份文件</span>
+    </div>
+    <div class="empty">没有匹配的学校。</div>
+  </div>
+
+  </main>
+  <footer>
+    共 69 所 · 数据截止 2026-10-14 / 10-27（两轮采集：第一轮 37 校、第二轮 32 校） · 来源核验 2026-11-01<br>
+    本页是口径对照工具，不构成推免或评奖依据，以本校教务处文件为准。
+  </footer>
+</div></div>
+<script>window.__TERMS={"采集池":{"d":"本轮检索到的学校总数（69 所／191 份文件）。它不是「完成档位判定的学校数」——后者只有 19 所。两个数字不能混着说。","s":"质量页 §01"},"命名法":{"d":"学校给档位起名字的体系，归成 5 个结构族：二分制、字母序、两层制、级别制、性质制。69 所里共 33 种，扩样后仍在出新，没有收敛。","s":"质量页 §03"},"落位":{"d":"某校文件里这项赛事被放在第几档。记的是相对位置，不是分数，也不是含金量。19 所学校共 82 格。","s":"方法页 §02"},"原始标签":{"d":"学校自己的写法：「B1 类」「一级甲等」「A 类」。同一个标签在不同学校指的不是同一批赛事，所以本站只在原文引句里保留它，不拿它做跨校比较。","s":"方法页 §01"},"拒绝定档":{"d":"样本里只有反证、没有一条正向落位的赛事，不给 L 档。当前是 T13 计算机设计大赛。这一判定在扩样后会翻转（西工大把它放在 A1），所以它同时是一个敏感性样本。","s":"质量页 §08"}};</script>
+<script>
+(function(){
+  var q=document.getElementById('q'), hint=document.getElementById('hint');
+  var rows=[].slice.call(document.querySelectorAll('#g1 .row, #g2 .row, #g3 .row'));
+  var boxes=['g1','g2','g3'].map(function(id){return document.getElementById(id);}).filter(Boolean);
+  var evs=[].slice.call(document.querySelectorAll('#evres .row'));
+  var evBox=document.getElementById('evres'), evHd=document.getElementById('evhd'), evEmpty=document.getElementById('evempty');
+  var EMPTY='输入即筛选：校名、赛事名、编号（T05）都可以，按 / 或 Ctrl+K 直接跳到搜索框。暂不支持「成电」这类昵称简称——它没有可核对的来源，不猜。';
+  /* 键盘：/ 与 Ctrl(⌘)+K 聚焦；Esc 清空并退出。
+     只在焦点不在输入框内时抢键，否则打字打不出斜杠。 */
+  document.addEventListener('keydown',function(e){
+    var tag=(document.activeElement&&document.activeElement.tagName)||'';
+    if((e.key==='/'&&tag!=='INPUT'&&tag!=='TEXTAREA')||((e.key==='k'||e.key==='K')&&(e.metaKey||e.ctrlKey))){
+      e.preventDefault(); q.focus(); q.select(); return;
+    }
+    if(e.key==='Escape'&&document.activeElement===q){
+      q.value=''; q.dispatchEvent(new Event('input')); q.blur();
+    }
+  });
+  function count(list){
+    return list.filter(function(r){return r.style.display!=='none';}).length;
+  }
+  /* 回车直接进第一项：69 所学校的列表里，输完「电子科技」再回头找鼠标是多余的一步。 */
+  var firstHref=null;
+  q.addEventListener('keydown',function(e){
+    if(e.key==='Enter'&&firstHref){ e.preventDefault(); location.href=firstHref; }
+  });
+  q.addEventListener('input',function(){
+    var s=q.value.trim().toLowerCase(), evn=0;
+    firstHref=null;
+    rows.forEach(function(r){
+      var k=(r.getAttribute('data-k')||'').toLowerCase();
+      r.style.display=(!s||k.indexOf(s)>-1)?'':'none';
+    });
+    boxes.forEach(function(b){
+      b.querySelector('.empty').style.display=count([].slice.call(b.querySelectorAll('.row')))?'none':'block';
+    });
+    evs.forEach(function(r){
+      var k=(r.getAttribute('data-k')||'').toLowerCase();
+      var hit=!!s&&k.indexOf(s)>-1;
+      r.style.display=hit?'':'none';
+      if(hit) evn++;
+    });
+    evBox.style.display=evn?'block':'none';
+    evEmpty.style.display=evn?'none':'block';
+    evHd.textContent='赛事匹配 · '+evn+' 项';
+    /* 第一命中项：学校组按页面顺序优先，学校没有再看赛事 */
+    var first=rows.filter(function(r){return r.style.display!=='none';})[0]
+           || evs.filter(function(r){return r.style.display!=='none';})[0];
+    if(s&&first){ var a=first.querySelector('a[href]'); if(a) firstHref=a.getAttribute('href'); }
+    hint.textContent=s
+      ? '筛选：“'+q.value.trim()+'” · 学校 '+count(rows)+' 所 · 赛事 '+evn+' 项'
+        +(firstHref?' · 按 Enter 打开第一项':'')
+      : EMPTY;
+  });
+})();
+</script>
+<script src="assets/ui.js"></script>
+</body>
+</html>

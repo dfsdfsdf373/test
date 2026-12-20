@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>站点地图 · 103 页怎么组织</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzFFNEZBOCIvPjxyZWN0IHg9IjciIHk9IjE4IiB3aWR0aD0iNSIgaGVpZ2h0PSI3IiByeD0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iMTMuNSIgeT0iMTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEyIiByeD0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc4Ii8+PHJlY3QgeD0iMjAiIHk9IjciIHdpZHRoPSI1IiBoZWlnaHQ9IjE4IiByeD0iMSIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==">
+<meta name="theme-color" content="#1E4FA8">
+<meta name="color-scheme" content="light">
+<meta name="description" content="这个站是 103 个页面，不是一篇文章：69 个学校页、18 个赛事页、矩阵、两校对照、路径图、方法页与质量页。这里给一张全图。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="竞赛认定口径对照">
+<meta property="og:title" content="站点地图 · 103 页怎么组织">
+<meta property="og:description" content="这个站是 103 个页面，不是一篇文章：69 个学校页、18 个赛事页、矩阵、两校对照、路径图、方法页与质量页。这里给一张全图。">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"站点地图 · 103 页怎么组织","description":"这个站是 103 个页面，不是一篇文章：69 个学校页、18 个赛事页、矩阵、两校对照、路径图、方法页与质量页。这里给一张全图。","about":{"@type":"Dataset","name":"高校竞赛认定口径对照数据集","description":"多所高校将同一批竞赛认定为不同档位的口径对照，覆盖原始认定文件的逐条抽取与相对位置映射。","variableMeasured":["认定档位","专业对口度","最高档占比","通道记录"]}}</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* 五个入口就该排成一行。原来 minmax(210px) 在 1024 宽下只放得下 4 列，
+     第五张单独掉到第二行，右边空出三格——读者会以为那儿少了一张卡。 */
+  /* 五个入口固定排一行。原来用 auto-fit/minmax(210px)，纸张正文只有 936 宽，
+     放得下 4 列，第五张单独掉到第二行、右边空出三格——读者会以为那儿缺一张卡。 */
+  .ways{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 0;}
+  @media (max-width:980px){.ways{grid-template-columns:repeat(3,minmax(0,1fr));}}
+  .ways a{display:block;border:1px solid var(--line);border-radius:9px;padding:13px 15px;background:#fff;
+    text-decoration:none;color:inherit;border-bottom:1px solid var(--line);}
+  .ways a:hover{border-color:var(--accent-line);background:var(--accent-bg);}
+  .ways b{display:block;font-size:13.5px;color:var(--link-ink);margin-bottom:3px;}
+  .ways em{display:block;font-style:normal;font-size:11px;color:var(--ink3);margin-bottom:6px;}
+  .ways span{display:block;font-size:12px;color:var(--ink2);line-height:1.7;}
+  .grp{border:1px solid var(--line);border-radius:9px;padding:14px 16px;margin:12px 0 0;background:#fff;}
+  .grp h3{margin:0 0 4px;font-size:13.5px;}
+  .grp .q{font-size:12px;color:var(--ink3);margin:0 0 9px;}
+  /* 选择器带 .wrap a 前缀：共享层的 .wrap a{padding:2px 0} 特异性 (0,1,1) 高过
+     单类 (0,1,0)，会把胶囊的 3px 8px 压成 0——69 个校名标签的左右内边距全部消失，
+     文字顶在圆角边框上。同理，hover 的 .wrap a:hover 会给胶囊加下划线、
+     把字色改成纯黑，也在这里一并压住。2026-10-31 与首页 .ecard 同批修。 */
+  .wrap a.pl{display:inline-block;font-size:12px;color:var(--ink2);text-decoration:none;padding:3px 8px;margin:2px 2px 2px 0;
+    border:1px solid var(--line);border-radius:999px;background:var(--bg2);}
+  .wrap a.pl:hover{color:var(--accent);border-color:var(--accent-line);text-decoration:none;}
+  .cnt{font-size:11.5px;color:var(--ink3);margin-left:6px;}
+  /* 深度分布迷你条：把「69 所分成四档深度」画成一条不抢戏的构成条，配合图例读比例。
+     和全站 sbar 同一套色，但不带动画——它表达的是静态结构，不是「正在发生的事」。 */
+  .depthbar{margin:14px 0 10px;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:9px;}
+  /* 页面构成：三根横条，不堆叠——三类页面不是同一整体的三段，是三种数量级 */
+  .pcomp{display:flex;flex-direction:column;gap:6px;margin:16px 0 4px;}
+  .pcomp-r{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:12px;color:var(--ink2);}
+  .pcomp-r i{display:block;height:10px;border-radius:2px;background:var(--t2);}
+  .pcomp-r.s1 i{background:var(--t3);}
+  .pcomp-r.s3 i{background:var(--t1);}
+  .pcomp-r b{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600;}
+  .depthbar .db-k{font-size:11.5px;color:var(--ink3);letter-spacing:.04em;}
+  .db-seg{display:flex;height:10px;gap:2px;margin-top:8px;border-radius:3px;overflow:hidden;background:var(--bg3);}
+  .db-seg i{display:block;height:100%;}
+  @media (max-width:760px){ .ways{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="wrap"><div class="sheet">
+  <nav class="nav"><a href="index.html">首页</a><span class="sp">/</span><a href="explore.html">全部学校</a><span class="sp">/</span><a href="c/index.html">赛事索引</a><span class="sp">/</span><a href="compare.html">跨校对比</a><span class="sp">/</span><a href="decide.html">决策工作表</a><span class="sp">/</span><a href="method.html">方法</a><span class="sp">/</span><a href="quality.html">数据质量</a><span class="sp">/</span><span aria-current="page">站点地图</span></nav><nav class="subnav" aria-label="证据与细节"><a href="list84.html">84 名单</a><span class="sp">·</span><a href="naming.html">命名法</a><span class="sp">·</span><a href="labels.html">标签对照</a><span class="sp">·</span><a href="pair.html">两校对照</a><span class="sp">·</span><a href="schedule.html">赛程节奏</a><span class="sp">·</span><a href="path.html">单赛道</a><span class="sp">·</span><a href="about.html">关于</a><span class="secnow" id="secnow"></span></nav>
+
+  <header>
+    <div class="kicker">站点地图 · 全站结构</div>
+    <h1>103 个页面，按用途分六类</h1>
+    <p class="sub">这不是一篇文章，是 103 个互相链接的页面。这一页回答两个问题：从哪进，以及每一类页面各自回答什么。</p>
+    <div class="meta">
+      <span class="chip">页面 <b>103</b></span>
+      <span class="chip">学校 <b>69</b></span>
+      <span class="chip">赛事 <b>18</b></span>
+      <span class="chip">有落位 <b>82</b> 格</span>
+      <span class="chip">数据截止 <b>2026-10-14 / 10-27</b></span>
+    </div>
+  </header>
+<main id="main">
+
+  <div class="pcomp" role="img" aria-label="页面构成：学校页 69 页，赛事页 18 页，工具与索引页 16 页">
+    <div class="pcomp-r s1"><span>学校页</span><i style="width:100%"></i><b>69</b></div>
+    <div class="pcomp-r s2"><span>赛事页</span><i style="width:26%"></i><b>18</b></div>
+    <div class="pcomp-r s3"><span>工具与索引页</span><i style="width:23%"></i><b>16</b></div>
+  </div>
+
+  <div class="toc"><span class="toclb">章节</span><a href="#s01">01 五个入口</a><a href="#s02">02 学校页 · 69 所</a><a href="#s03">03 赛事页 · 18 项</a><a href="#s04">04 原始材料 · 3 页</a><a href="#s05">05 比较类页面 · 3 个</a><a href="#s06">06 方法与质量 · 2 页</a><a href="#s07">07 不在站内的三份东西</a></div>
+  <h2 id="s01"><span class="n">01</span>五个入口</h2>
+  <p class="lede">首页给了这五张卡。<b>它们不是五个功能，是同一个问题的五个门</b>：你们学校怎么算。另外两个门在第 04 节——<a href="naming.html">命名法总表</a>与<a href="labels.html">标签对照</a>，给的是原始材料而不是结论。</p>
+  <div class="ways">
+    <a href="explore.html"><b>查本校怎么算</b><em>69 所</em><span>校名索引与搜索，按落位深度分三组。一页读完这一所的分类标签、逐项落位、原文引句。</span><svg class="ico i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a><a href="c/index.html"><b>按赛事横着看</b><em>18 项</em><span>同一项赛事在各校文件里被放在第几档，以及「最高档占比」这个 L 档的原始依据。</span><svg class="ico i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a><a href="pair.html"><b>比任意两校</b><em>2 校对 2 校</em><span>逐项并排，判的是归一化后的相对位置，不是标签字面。共同覆盖不足 4 项时页面会自己刹车。</span><svg class="ico i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a><a href="compare.html"><b>看全量矩阵</b><em>82 格</em><span>19 行 × 18 列，一格一校一赛。每格可点开原文，可导出 CSV，可深链定位。</span><svg class="ico i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a><a href="path.html"><b>走一条赛道</b><em>T05 电赛</em><span>从校赛到国赛的 17 个节点，逐节点标出原文与外推，以及学校之间相差 8.4 个月的报名窗口。</span><svg class="ico i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+  </div>
+
+  <h2 id="s02"><span class="n">02</span>学校页 · 69 所</h2>
+  <p class="lede">每所学校一页。三类页面的深度完全不同，<b>因为采到的证据不同，不是完成度不同</b>：能回答「在第几档」的只有 19 所。</p>
+
+  <div class="depthbar">
+    <span class="db-k">数据深度分布 · 69 所</span>
+    <div class="db-seg"><i class="sb1" style="flex:19"></i><i class="sb2" style="flex:29"></i><i class="sb4" style="flex:20"></i><i class="sb5" style="flex:1"></i></div>
+    <ul class="sleg">
+      <li><i class="sb1"></i>有档位落位 <b>19</b></li>
+      <li><i class="sb2"></i>读到名单 <b>29</b></li>
+      <li><i class="sb4"></i>仅文件层 <b>20</b></li>
+      <li><i class="sb5"></i>未取得原文 <b>1</b></li>
+    </ul>
+  </div>
+  <input id="mq" class="search" type="search" placeholder="筛学校：输入校名，如 电子科技 / 工业 / 邮电" autocomplete="off">
+  <p class="hint" id="mqhint">输入即筛选：只留下校名含关键词的学校，不匹配的组会整组隐藏。按 <kbd>/</kbd> 可直接跳到搜索框。</p>
+
+  <div class="schools" id="schools">
+  <div class="grp">
+    <h3>有档位落位<span class="cnt">19 所 · 能回答「这项赛事在本校第几档」</span></h3>
+    <p class="q">页面结构：01 本校怎么分类 / 02 逐项落位 / 03 本校的特殊之处 / 04 和哪所学校能对上话 / 05 怎么读这一页</p>
+    <a href="s/bjtu.html" class="pl" data-name="北京交通大学">北京交通大学</a><a href="s/bupt.html" class="pl" data-name="北京邮电大学">北京邮电大学</a><a href="s/cuit.html" class="pl" data-name="成都信息工程大学">成都信息工程大学</a><a href="s/cqupt.html" class="pl" data-name="重庆邮电大学">重庆邮电大学</a><a href="s/uestc.html" class="pl" data-name="电子科技大学">电子科技大学</a><a href="s/seu.html" class="pl" data-name="东南大学">东南大学</a><a href="s/guet.html" class="pl" data-name="桂林电子科技大学">桂林电子科技大学</a><a href="s/hfut.html" class="pl" data-name="合肥工业大学">合肥工业大学</a><a href="s/hbut.html" class="pl" data-name="湖北工业大学">湖北工业大学</a><a href="s/hust.html" class="pl" data-name="华中科技大学">华中科技大学</a><a href="s/nchu.html" class="pl" data-name="南昌航空大学">南昌航空大学</a><a href="s/njupt.html" class="pl" data-name="南京邮电大学">南京邮电大学</a><a href="s/shu.html" class="pl" data-name="上海大学">上海大学</a><a href="s/tjut.html" class="pl" data-name="天津理工大学">天津理工大学</a><a href="s/xidian.html" class="pl" data-name="西安电子科技大学">西安电子科技大学</a><a href="s/xupt.html" class="pl" data-name="西安邮电大学">西安邮电大学</a><a href="s/cust.html" class="pl" data-name="长春理工大学">长春理工大学</a><a href="s/zzu.html" class="pl" data-name="郑州大学">郑州大学</a><a href="s/nuc.html" class="pl" data-name="中北大学">中北大学</a>
+  </div>
+  <div class="grp">
+    <h3>读到名单、未判档<span class="cnt">29 所 · 只能回答「这项赛事在不在清单里」</span></h3>
+    <p class="q">这一组给三态：本文列出 / 本文未列 / 无法判断。<b>「未列」不等于「不认定」</b>，页面里写明了这个区别。</p>
+    <a href="s/ahut.html" class="pl" data-name="安徽工业大学">安徽工业大学</a><a href="s/cczu.html" class="pl" data-name="常州大学">常州大学</a><a href="s/cdu.html" class="pl" data-name="成都大学">成都大学</a><a href="s/cdut.html" class="pl" data-name="成都理工大学">成都理工大学</a><a href="s/neu.html" class="pl" data-name="东北大学">东北大学</a><a href="s/dgut.html" class="pl" data-name="东莞理工学院">东莞理工学院</a><a href="s/gxmzu.html" class="pl" data-name="广西民族大学">广西民族大学</a><a href="s/hutb.html" class="pl" data-name="湖南工商大学">湖南工商大学</a><a href="s/ncst.html" class="pl" data-name="华北理工大学">华北理工大学</a><a href="s/scnu.html" class="pl" data-name="华南师范大学">华南师范大学</a><a href="s/jxnu.html" class="pl" data-name="江西师范大学">江西师范大学</a><a href="s/jit.html" class="pl" data-name="金陵科技学院">金陵科技学院</a><a href="s/qau.html" class="pl" data-name="青岛农业大学">青岛农业大学</a><a href="s/sdtbu.html" class="pl" data-name="山东工商学院">山东工商学院</a><a href="s/stu.html" class="pl" data-name="汕头大学">汕头大学</a><a href="s/scu.html" class="pl" data-name="四川大学">四川大学</a><a href="s/suda.html" class="pl" data-name="苏州大学">苏州大学</a><a href="s/szut.html" class="pl" data-name="苏州工学院">苏州工学院</a><a href="s/tiangong.html" class="pl" data-name="天津工业大学">天津工业大学</a><a href="s/tongji.html" class="pl" data-name="同济大学">同济大学</a><a href="s/gxuwz.html" class="pl" data-name="梧州学院">梧州学院</a><a href="s/nwpu.html" class="pl" data-name="西北工业大学">西北工业大学</a><a href="s/xynu.html" class="pl" data-name="信阳师范大学">信阳师范大学</a><a href="s/yau.html" class="pl" data-name="延安大学">延安大学</a><a href="s/yangtzeu.html" class="pl" data-name="长江大学">长江大学</a><a href="s/zjut.html" class="pl" data-name="浙江工业大学">浙江工业大学</a><a href="s/cumt.html" class="pl" data-name="中国矿业大学">中国矿业大学</a><a href="s/cup.html" class="pl" data-name="中国石油大学（北京）">中国石油大学（北京）</a><a href="s/upc.html" class="pl" data-name="中国石油大学（华东）">中国石油大学（华东）</a>
+  </div>
+  <div class="grp">
+    <h3>只有分级规则、无逐项名单<span class="cnt">20 所 · 只能看到档位体系本身</span></h3>
+    <p class="q">能读到「几档、每档什么条件」，但读不到哪项赛事落在哪一档。所以只有文件层，没有赛事层。</p>
+    <a href="s/bjut.html" class="pl" data-name="北京工业大学">北京工业大学</a><a href="s/bucea.html" class="pl" data-name="北京建筑大学">北京建筑大学</a><a href="s/bit.html" class="pl" data-name="北京理工大学">北京理工大学</a><a href="s/hrbeu.html" class="pl" data-name="哈尔滨工程大学">哈尔滨工程大学</a><a href="s/hrbust.html" class="pl" data-name="哈尔滨理工大学">哈尔滨理工大学</a><a href="s/hdu.html" class="pl" data-name="杭州电子科技大学">杭州电子科技大学</a><a href="s/just.html" class="pl" data-name="江苏科技大学">江苏科技大学</a><a href="s/kust.html" class="pl" data-name="昆明理工大学">昆明理工大学</a><a href="s/lzjtu.html" class="pl" data-name="兰州交通大学">兰州交通大学</a><a href="s/nuaa.html" class="pl" data-name="南京航空航天大学">南京航空航天大学</a><a href="s/njust.html" class="pl" data-name="南京理工大学">南京理工大学</a><a href="s/sdust.html" class="pl" data-name="山东科技大学">山东科技大学</a><a href="s/usst.html" class="pl" data-name="上海理工大学">上海理工大学</a><a href="s/sau.html" class="pl" data-name="沈阳航空航天大学">沈阳航空航天大学</a><a href="s/xaut.html" class="pl" data-name="西安理工大学">西安理工大学</a><a href="s/swjtu.html" class="pl" data-name="西南交通大学">西南交通大学</a><a href="s/ysu.html" class="pl" data-name="燕山大学">燕山大学</a><a href="s/chd.html" class="pl" data-name="长安大学">长安大学</a><a href="s/zstu.html" class="pl" data-name="浙江理工大学">浙江理工大学</a><a href="s/ustc.html" class="pl" data-name="中国科学技术大学">中国科学技术大学</a>
+  </div>
+  <div class="grp">
+    <h3>未取得原文<span class="cnt">1 所</span></h3>
+    <p class="q">未取得可引用的原文。<b>这不代表该校不认定竞赛</b>。</p>
+    <a href="s/tyust.html" class="pl" data-name="太原科技大学">太原科技大学</a>
+  </div>
+  </div>
+
+  <h2 id="s03"><span class="n">03</span>赛事页 · 18 项</h2>
+  <p class="lede">每项赛事一页：逐校列出落位、原文标签与来源核验状态。<b>「最高档占比」是 L 档的原始依据</b>，不是含金量分数——分母是本项给出明确档位的校数，不是全部 69 所。</p>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:64px;">编号</th><th>赛事</th><th style="width:74px;">基准 L 档</th><th style="width:74px;">有落位</th><th style="width:132px;">最高档占比</th></tr></thead>
+    <tbody><tr>
+    <td class="cid"><a href="c/T01.html">T01</a></td>
+    <td><a href="c/T01.html">中国国际大学生创新大赛（原「互联网+」）</a></td>
+    <td><span class="lv-b l0">L0</span></td>
+    <td>8 校</td>
+    <td>4/4 = 100%</td>
+  </tr><tr>
+    <td class="cid"><a href="c/T02.html">T02</a></td>
+    <td><a href="c/T02.html">「挑战杯」系列（课外学术科技作品竞赛 / 创业计划竞赛）</a></td>
+    <td><span class="lv-b l0">L0</span></td>
+    <td>12 校</td>
+    <td>6/6 = 100%</td>
+  </tr><tr>
+    <td class="cid"><a href="c/T03.html">T03</a></td>
+    <td><a href="c/T03.html">全国大学生数学建模竞赛</a></td>
+    <td><span class="lv-b l1">L1</span></td>
+    <td>8 校</td>
+    <td>4/6 = 67%</td>
+  </tr><tr>
+    <td class="cid"><a href="c/T04.html">T04</a></td>
+    <td><a href="c/T04.html">美国大学生数学建模竞赛（MCM/ICM）</a></td>
+    <td><span class="lv-b l1">L1</span></td>
+    <td>2 校</td>
+    <td>1/1 = 100%</td>
+  </tr><tr>
+    <td class="cid"><a href="c/T05.html">T05</a></td>
+    <td><a href="c/T05.html">全国大学生电子设计竞赛（NUEDC）</a></td>
+    <td><span class="lv-b l1">L1</span></td>
+    <td>7 校</td>
+    <td>3/3 = 100%</td>
+  </tr><tr>
+    <td class="cid"><a href="c/T06.html">T06</a></td>
+    <td><a href="c/T06.html">全国大学生智能汽车竞赛</a></td>
+    <td><span class="lv-b l2">L2</span></td>
+    <td>4 校</td>
+    <td>1/3 = 33%</td>
+  </tr><tr>
+    <td class="cid"><a href="c/T07.html">T07</a></td>
+    <td><a href="c/T07.html">ACM-ICPC / CCPC 系列程序设计竞赛</a></td>
+    <td><span class="lv-b l1">L1</span></td>
+    <td>3 校</td>
+    <td>1/2 = 50%</td>
+  </tr><tr>
+    <td class="cid"><a href="c/T08.html">T08</a></td>
+    <td><a href="c/T08.html">蓝桥杯全国大学生软件和信息技术大赛</a></td>
+    <td><span class="lv-b l2">L2</span></td>
+    <td>6 校</td>
+    <td>0/4 = 0%</td>
+  </tr><tr>
+    <td class="cid"><a href="c/T09.html">T09</a></td>
+    <td><a href="c/T09.html">全国大学生集成电路创新创业大赛</a></td>
+    <td><span class="lv-b l2">L2</span></td>
+    <td>6 校</td>
+    <td>0/3 = 0%</td>
+  </tr><tr>
+    <td class="cid"><a href="c/T10.html">T10</a></td>
+    <td><a href="c/T10.html">全国大学生光电设计竞赛</a></td>
+    <td><span class="lv-b l2">L2</span></td>
+    <td>5 校</td>
+    <td>1/3 = 33%</td>
+  </tr><tr>
+    <td class="cid"><a href="c/T11.html">T11</a></td>
+    <td><a href="c/T11.html">全国大学生信息安全竞赛</a></td>
+    <td><span class="lv-b l1">L1</span></td>
+    <td>3 校</td>
+    <td>1/2 = 50%</td>
+  </tr><tr>
+    <td class="cid"><a href="c/T12.html">T12</a></td>
+    <td><a href="c/T12.html">国际遗传工程机器设计大赛（iGEM）</a></td>
+    <td><span class="lv-b l1">L1</span></td>
+    <td>1 校</td>
+    <td>1/1 = 100%</td>
+  </tr><tr>
+    <td class="cid"><a href="c/T13.html">T13</a></td>
+    <td><a href="c/T13.html">中国大学生计算机设计大赛（4C）</a></td>
+    <td><span class="lv-b lx">—</span></td>
+    <td>3 校</td>
+    <td>0/1 = 0%</td>
+  </tr><tr>
+    <td class="cid"><a href="c/T14.html">T14</a></td>
+    <td><a href="c/T14.html">全国大学生嵌入式芯片与系统设计竞赛</a></td>
+    <td><span class="lv-b l2">L2</span></td>
+    <td>4 校</td>
+    <td>0/2 = 0%</td>
+  </tr><tr>
+    <td class="cid"><a href="c/T15.html">T15</a></td>
+    <td><a href="c/T15.html">大学生新一代信息通信科技大赛（原「大唐杯」）</a></td>
+    <td><span class="lv-b l3">L3</span></td>
+    <td>3 校</td>
+    <td>0/2 = 0%</td>
+  </tr><tr>
+    <td class="cid"><a href="c/T16.html">T16</a></td>
+    <td><a href="c/T16.html">华为 ICT 大赛</a></td>
+    <td><span class="lv-b l3">L3</span></td>
+    <td>1 校</td>
+    <td>0/1 = 0%</td>
+  </tr><tr>
+    <td class="cid"><a href="c/T17.html">T17</a></td>
+    <td><a href="c/T17.html">全国大学生机械创新设计大赛</a></td>
+    <td><span class="lv-b l1">L1</span></td>
+    <td>3 校</td>
+    <td>1/2 = 50%</td>
+  </tr><tr>
+    <td class="cid"><a href="c/T18.html">T18</a></td>
+    <td><a href="c/T18.html">全国大学生机器人大赛（RoboMaster / RoboCon / RoboCup 系列）</a></td>
+    <td><span class="lv-b l1">L1</span></td>
+    <td>3 校</td>
+    <td>1/2 = 50%</td>
+  </tr></tbody>
+  </table>
+  </div>
+  <p class="muted">还有一页是<b>赛事索引</b>（<a href="c/index.html">c/index.html</a>）：按最高档占比排序，用来一眼看出哪些赛事的处置最一致、哪些最分裂。</p>
+
+  <h2 id="s04"><span class="n">04</span>原始材料 · 3 页</h2>
+  <p class="lede">「各校口径不统一」这句话在站内出现很多次，但只有这几页把它拆成了可核对的东西。<b>它们给的是原文、标签与清单，不是判断</b>；其余页面给的是判断。</p>
+  <div class="grp">
+    <h3><a href="list84.html">84 项名单对照</a><span class="cnt">84 项 · 在档 17 条</span></h3>
+    <p class="q">「你们是不是只挑了对自己有利的几项」——这一页正面回答：84 项逐条列出，标出本站取了哪几条、落在名单哪一段。</p>
+    <ul class="tight">
+      <li>18 项里 <b>17 条</b>在名单内，另 2 项（美赛、iGEM）是国际赛事、不在该目录。</li>
+      <li>所取条目<b>全部落在前 43 位</b>，之后一项未取——取的是专业相关的一段，不是按名次均匀挑的。</li>
+      <li>名单本身有 <b>5 处转录错字</b>与大面积失效的报名网址，原文照录并标注，不改写。</li>
+    </ul>
+  </div>
+  <div class="grp">
+    <h3><a href="naming.html">命名法总表</a><span class="cnt">33 种 · 5 族 · 191 份文件</span></h3>
+    <p class="q">每种写法单独一行：原始标签、文件数、学校数、年份、代表学校、原文出处可展开。可导出 33 行总表与 191 行逐文件明细。</p>
+    <ul class="tight">
+      <li>五个结构族的<b>可比粒度 2—7 档不等</b>，条形图直接看出为什么不能混算「平均档位」。</li>
+      <li><b>29 所</b>在自己校内的文件之间就用了不止一套命名法（校级与院级各写各的）。</li>
+      <li><b>39 份</b>文件通篇不给等级，单独说明「第 7 类口径」是什么。</li>
+      <li>口径边界写在页尾：这是采集池里的数字，不是全国普查；扩样后又新出 13 种，没有收敛。</li>
+    </ul>
+  </div>
+  <div class="grp">
+    <h3><a href="labels.html">标签对照</a><span class="cnt">273 格 · 49 种标签 · 29 所</span></h3>
+    <p class="q">「同名不同义」的逐格证据：同一个标签在别校装了哪几项，同一项赛事在别校又叫什么。每格附原文引句，可导出 273 行明细。</p>
+    <ul class="tight">
+      <li>49 种标签里只有 <b>7 种被两所以上学校共用</b>，其余 42 种各校自造。</li>
+      <li>共用的 7 种里，<b>没有一对学校的赛事清单完全相同</b>；最像的一对也只重合三分之二。</li>
+      <li>四校并排里，同一项电赛被贴了四个不同标签，且四校清单的层级（校级／院级）也不同。</li>
+    </ul>
+  </div>
+
+  <h2 id="s05"><span class="n">05</span>比较类页面 · 3 个</h2>
+  <div class="grp">
+    <h3>它们的分工不一样，别混着用</h3>
+    <p class="q">矩阵是「看全局」，两校对照是「看一对」，路径图是「看一条」。</p>
+    <ul class="tight">
+      <li><b><a href="compare.html">跨校对比矩阵</a></b>：19 行 × 18 列 = 342 格，其中 <b>82</b> 格有落位。看的是分布的疏密，不是排名。</li>
+      <li><b><a href="pair.html">两校对照</a></b>：任选两校逐项并排。共同覆盖不足 4 项时不下「齐不齐」的判断——这一条与学校页第 04 节同一个门槛。</li>
+      <li><b><a href="path.html">单赛道路径图</a></b>：赛道只有一条（T05 电赛 2027），因为其余赛道的节点没有逐条原文可核。</li>
+    </ul>
+  </div>
+
+  <h2 id="s06"><span class="n">06</span>方法与质量 · 2 页</h2>
+  <div class="grp">
+    <h3>结论可不可信的论证都在这两页</h3>
+    <p class="q">这两页最长（各八节），页头有章节胶囊可直接跳。</p>
+    <ul class="tight">
+      <li><b><a href="method.html">方法页</a></b>：五种结构族、五条规则、50% 阈值怎么来的、七维相关性自检、哪些判断必须由人裁决，以及术语速查。</li>
+      <li><b><a href="quality.html">数据质量页</a></b>：覆盖率、三种缺值、来源链接三层核验、抽取实测，以及<b>补 9 所会推翻哪 10 项 L 档</b>的敏感性模拟。</li>
+    </ul>
+  </div>
+
+  <h2 id="s07"><span class="n">07</span>不在站内的三份东西</h2>
+  <p class="lede">下面三份在<b>提交包根目录</b>，不进站内导航——它们各自要能单独归档、单独打开。</p>
+  <ul class="tight">
+    <li><b>B4_档位判定试点.html</b>：29 所档位判定的试点与普查，结论是「不落库」。附敏感性模拟与人工抽检记录。</li>
+    <li><b>C2_单赛道路径图.html</b>：路径图的独立版，无导航，便于单独打印。</li>
+    <li><b>00_交付说明.html / 00_项目总览.html</b>：交付清单与项目总览。</li>
+  </ul>
+
+  </main>
+  <footer>
+    全站 103 页 · 数据截止 2026-10-14 / 10-27（两轮采集：第一轮 37 校、第二轮 32 校） · 赛程与官网补录 2026-10-31<br>
+    本页是口径对照工具，不构成推免或评奖依据，以本校教务处文件为准。
+  </footer>
+</div></div>
+<script>window.__TERMS={"落位":{"d":"某校文件里这项赛事被放在第几档。记的是相对位置，不是分数，也不是含金量。19 所学校共 82 格。","s":"方法页 §02"},"L 档":{"d":"跨校比对用的抽象层，把「这项赛事在本校属于第几档」落到 L0—L3。判据：把该赛放在最高档的校数 ÷ 给出明确档位的校数 ≥ 50% 记 L1；T01 互联网+、T02 挑战杯预定 L0。低证据项照样标档，但打「低置信」。","s":"方法页 §03"}};</script>
+<script>
+(function(){
+  var box=document.getElementById('mq');
+  if(!box) return;
+  var groups=[].slice.call(document.querySelectorAll('#schools .grp'));
+  function run(){
+    var v=(box.value||'').trim().toLowerCase();
+    groups.forEach(function(g){
+      var ps=[].slice.call(g.querySelectorAll('.pl'));
+      var n=0;
+      ps.forEach(function(p){
+        var hit=!v || (p.getAttribute('data-name')||'').toLowerCase().indexOf(v)>=0;
+        p.style.display=hit?'':'none'; if(hit)n++;
+      });
+      g.style.display=n?'':'none';
+    });
+    var shown=groups.filter(function(g){return g.style.display!=='none';}).length;
+    var hint=document.getElementById('mqhint');
+    if(hint) hint.textContent = v ? ('筛出 '+shown+' 组匹配（共 '+groups.length+' 组）') : '输入即筛选：只留下校名含关键词的学校，不匹配的组会整组隐藏。按 / 可直接跳到搜索框。';
+  }
+  box.addEventListener('input',run);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='/' && document.activeElement!==box){ e.preventDefault(); box.focus(); }
+  });
+})();
+</script>
+<script src="assets/ui.js"></script>
+</body>
+</html>

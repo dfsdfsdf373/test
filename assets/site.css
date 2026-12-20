@@ -1,0 +1,936 @@
+:root{
+    --ink:#1a1a1a; --ink2:#4a4a4a; --ink3:#7a7a7a;
+    --line:#e3e3e0; --bg:#fff; --bg2:#fafaf8; --bg3:#f4f3f0;
+    --accent:#1E4FA8; --accent-bg:#eff3fb; --accent-line:#c7d6ef;
+    /* 链接不用蓝、不用下划线：靠一层「字下三分之一」的暖色带做身份。
+       蓝色收回去只表示「你在这里」和当前筛选，信息量反而变大。 */
+    /* 链接字色：墨里偏冷一档，对纸 12.3:1。不是「蓝」，是同一种墨的另一种温度 */
+    /* 两种链接色：in-text 要在句子里被认出（冷灰蓝 9.6:1），
+       plain 是域名/校名这类本身就自明的，不额外着色 */
+    --link-ink:#1b3f6b; --link-plain:#14161a; --link-seen:#7a8593;
+    --ok:#1f6b45; --ok-bg:#eef7f1; --ok-line:#c6e3d2;
+    --mid:#8a5a1a; --mid-bg:#fdf6e8; --mid-line:#e8d5ae;
+    --bad:#a33; --bad-bg:#fdf2f2; --bad-line:#f0cccc;
+    /* 三档数据色阶：报名 / 省赛·分区 / 全国决赛。
+       色相固定墨蓝一族，只用深浅表达推进深度——换色相会被读成「另一类东西」。
+       首页赛段地形与赛事指纹共用这一组，改这里两处一起变。 */
+    --t1:#C7DAF2; --t2:#7FA6DB; --t3:#1E4FA8;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg3);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1080px;margin:0 auto;padding:40px 28px 80px;}
+  .sheet{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:40px 44px 48px;}
+  /* 主航：一行放完（8 项）。nowrap 是硬约束——折行会让 sticky 条从 39px 涨到 76px。
+     窄屏不折行是因为底下 @media(max-width:760px) 已把导航改成横向滑动（隐藏滚动条），
+     那里不再 sticky，滑走一行比吃掉三行首屏划算。 */
+  .nav{display:flex;align-items:center;gap:13px;font-size:13px;color:var(--ink3);
+    margin-bottom:9px;flex-wrap:nowrap;}
+  .nav a{color:var(--ink2);text-decoration:none;}
+  .nav .sp{color:var(--line);}
+  /* 副航：证据与细节层，13 项里不常用的 5 项。视觉降一级（灰、无斜杠分隔、不 sticky），
+     但位置就在主航下面——要能到，不抢第一眼。
+     选择器带 .sheet 前缀是必要的：文件后面有一条 a{color:var(--link-ink)} 泛规则，
+     同特异度、写在后面，把副航整排刷成了墨蓝——次级链接反而比主导航更亮，层级反了。 */
+  .sheet .subnav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;
+    color:var(--ink3);margin:0 0 18px;padding-top:2px;}
+  .sheet .subnav a{color:var(--ink3);text-decoration:none;transition:color var(--t-fast) var(--ease);}
+  .sheet .subnav a:hover,.sheet .subnav a:focus-visible{color:var(--ink2);text-decoration:underline;
+    text-underline-offset:3px;text-decoration-thickness:1px;}
+  .subnav .sp{color:var(--line);}
+  .sheet .subnav [aria-current="page"]{color:var(--ink2);font-weight:600;}
+  /* 副航右端的搜索入口：跟副航其它项同样安静（灰字、无边框），
+     只靠一个 kbd 提一句「/」可以唤出。不抢主航的位置。 */
+  /* 键盘近路：默认移出视口，一按 Tab 就贴在左上角。
+     不用 display:none——那会让它无法被聚焦，等于没有。
+     字色用 --link-ink 而不是 --accent：后者是 #1E4FA8，第 13 期起全站只留它表示
+     「你在这里」，不再给链接用。底色保留不透明——它要盖住正文，是控件不是内容链接。 */
+  .skip{position:absolute;left:8px;top:-60px;z-index:200;background:#fff;color:var(--link-ink);
+    border:1px solid var(--link-ink);border-radius:0 0 8px 8px;padding:9px 16px;font-size:13px;
+    text-decoration:none;transition:top .12s ease;}
+  .skip:focus{top:0;text-decoration:none;}
+  main{display:block;}
+  .sbtn{font-family:inherit;font-size:13px;line-height:1.6;color:var(--ink3);background:none;
+    border:0;padding:0;margin-left:10px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
+    transition:color var(--t-fast) var(--ease);}
+  .sbtn:hover{color:var(--ink2);}
+  .sbtn kbd{font-size:10.5px;padding:0 4px;border:1px solid var(--line);border-bottom-width:2px;
+    border-radius:3px;color:var(--ink3);background:#fff;}
+  /* 「加入对比」是按钮不是链接：它改变的是本机状态，不是跳转。
+     所以给它按钮的外观（描边、无下划线），和旁边四个静态 chip 区分开。 */
+  .cmp-add{font-family:inherit;font-size:12.5px;line-height:1.6;color:var(--ink2);background:#fff;
+    border:1px solid var(--line);border-radius:999px;padding:2px 11px;cursor:pointer;
+    transition:border-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease),background-color var(--t-fast) var(--ease);}
+  .cmp-add:hover{border-color:var(--accent-line);color:var(--accent);}
+  .cmp-add.on{background:var(--accent-bg);border-color:var(--accent-line);color:var(--accent);font-weight:600;}
+  /* 对比篮浮条：固定左下角。右下角已经有工具条（目录/打印/搜索），
+     两个胶囊都放右边会叠在一起。 */
+  .bbar{position:fixed;left:22px;bottom:22px;z-index:70;display:flex;align-items:center;gap:12px;
+    background:rgba(255,255,255,.98);border:1px solid var(--line);border-radius:999px;
+    box-shadow:0 2px 6px rgba(16,24,40,.06),0 12px 28px -14px rgba(16,24,40,.28);
+    padding:7px 8px 7px 16px;font-size:12.5px;color:var(--ink2);}
+  .bbar .bt{font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .bbar .bg{color:var(--link-ink);text-decoration:none;white-space:nowrap;padding:0 6px;}
+  .bbar .bg:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;}
+  .bbar .bg.dis{color:var(--ink3);pointer-events:none;}
+  .bbar .bc{font-family:inherit;font-size:12.5px;color:var(--ink3);background:none;border:0;
+    border-left:1px solid var(--line);padding:0 8px 0 12px;cursor:pointer;}
+  .bbar .bc:hover{color:var(--ink);}
+  .cmpnote{margin:9px 0 0;font-size:11.5px;line-height:1.7;color:var(--ink3);}
+  /* 上一页/下一页：赛事页与学校页共用一个样式，别在各自生成器里各写一份 */
+  .pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px;
+    padding-top:16px;border-top:1px solid var(--line);font-size:13px;flex-wrap:wrap;}
+  .pager a{color:var(--ink2);text-decoration:none;}
+  .pager .dis{color:var(--line);}
+  kbd{font-family:inherit;font-size:11.5px;line-height:1.7;color:var(--ink2);background:#fff;
+    border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;}
+  .nav [aria-current="page"]{color:var(--ink2);font-weight:600;}
+  .nav .where{color:var(--ink3);}
+  /* 当前所在章节：挂在副航右端（margin-left:auto），不再绝对定位吊在主航下沿。
+     主航现在只有一行，吊出去的那块正好压住副航。 */
+  .secnow{margin-left:auto;padding-left:10px;
+    font-size:11.5px;line-height:1.5;color:var(--ink3);white-space:nowrap;
+    max-width:34%;overflow:hidden;text-overflow:ellipsis;opacity:0;
+    transition:opacity var(--t) var(--ease);pointer-events:none;}
+  .secnow.on{opacity:1;}
+  @media (max-width:980px){.secnow{display:none;}}
+  /* 面包屑：主导航下一行，告诉读者「当前在第几层」。首页不画（它就是顶层）。
+     链接字色与正文链接同族（墨蓝），当前位置用墨色加重；分隔符浅线，不抢。 */
+  /* 面包屑：只画在两层深页（学校页 / 赛事页），顶层页不画——那里导航已经高亮当前项，
+     再写一行「首页 / 跨校对比」是同义反复（第 19 期去掉的正是这层重复）。
+     字色比主导航更淡：它是「你在哪」，不是「你能去哪」，不该比导航更亮。 */
+  .crumb{display:flex;align-items:center;flex-wrap:wrap;gap:7px;
+    font-size:13px;line-height:1.6;color:var(--ink3);margin:-8px 0 16px;}
+  .crumb a{color:var(--ink3);text-decoration:none;}
+  .crumb a:hover{color:var(--ink2);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;}
+  .crumb .crumb-cur{color:var(--ink2);font-weight:600;}
+  .crumb .crumb-sep{color:var(--line);}
+  /* 线性图标：内联 SVG，currentColor 上色，随父元素取墨蓝或灰。
+     只在入口卡、章节标记这类「需要一个图形锚点」的地方用；正文链接仍只用字色。 */
+  .ico{width:1.1em;height:1.1em;display:inline-block;flex:none;vertical-align:-0.18em;fill:none;stroke:currentColor;}
+  /* 入口卡可点提示：右上一个线性箭头，颜色随卡片（默认浅灰，悬停墨蓝、右移 3px）。
+     不涂底、不填色，和「字色链接」同一套语法——整张卡已经是链接，箭头只是图形化的「可进」。 */
+  .wrap .lnk a{padding-right:28px;}
+  .wrap .ways a{padding-right:32px;}
+  .lnk a .i-ar,.ways a .i-ar{position:absolute;right:12px;top:13px;width:14px;height:14px;color:var(--ink3);
+    transition:transform var(--t-fast) var(--ease),color var(--t-fast) var(--ease);}
+  .lnk a:hover .i-ar,.ways a:hover .i-ar{color:var(--link-ink);transform:translateX(3px);}
+  /* 长推导折叠：默认收起，点开看完整模拟 / 推导。边框与清单卡同一套，不抢戏。 */
+  details.derive{margin:14px 0;border:1px solid var(--line);border-radius:8px;background:var(--bg2);}
+  details.derive>summary{padding:12px 16px;font-size:13px;color:var(--link-ink);cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;}
+  details.derive>summary::-webkit-details-marker{display:none;}
+  details.derive>summary::before{content:"+";font-weight:600;color:var(--ink3);}
+  details.derive[open]>summary::before{content:"−";}
+  details.derive>.dbody{padding:0 16px 14px;}
+  /* 首页「开始探索」入口条：在 11 张入口卡之前，给一个明确起点。
+     不涂饱和蓝实底——墨蓝字 + 浅色左边线，和全站链接同一套语法。 */
+  .lnk-start{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+    border:1px solid var(--line);border-left:3px solid var(--accent-line);background:var(--bg2);
+    border-radius:8px;padding:12px 15px;margin-bottom:2px;text-decoration:none;color:var(--ink);transition:border-color var(--t-fast) var(--ease),background-color var(--t-fast) var(--ease);}
+  .lnk-start b{font-size:15px;color:var(--link-ink);font-weight:600;}
+  .lnk-start .i-ar{position:static;width:15px;height:15px;color:var(--link-ink);transform:none;margin-left:1px;}
+  .lnk-start span{font-size:12px;color:var(--ink3);}
+  .lnk-start:hover{border-color:var(--accent-line);background:var(--accent-bg);}
+  /* 长页章节胶囊：方法页/质量页/赛事页专用，编号取自正文 h2，不另编号。
+     7 个胶囊在 936px 里放不下，原来折成两行（T05 是 6+2），第二行只有两个孤零零的。
+     改成单行横滑：「章节」标签 sticky 在左，右边内容可横向滚，滚动条压成 3px 细线。
+     胶囊不允许收缩（flex:none），否则文字会被挤成两行。 */
+  .toc{display:flex;flex-wrap:nowrap;gap:7px;align-items:center;margin:16px 0 0;padding:11px 0 4px;
+    border-top:1px dashed var(--line);overflow-x:auto;overflow-y:hidden;
+    scrollbar-width:thin;scrollbar-color:var(--line) transparent;}
+  .toc::-webkit-scrollbar{height:3px;}
+  .toc::-webkit-scrollbar-track{background:transparent;}
+  .toc::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px;}
+  /* 只在真溢出时渐隐右端（UI_JS 打 .is-scroll），告诉读者「还能往右划」 */
+  .toc.is-scroll{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent);
+    mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent);}
+  .wrap .toc a{flex:none;font-size:13px;color:var(--ink2);background:var(--bg2);border:1px solid var(--line);
+    border-radius:999px;padding:4px 11px;text-decoration:none;border-bottom:1px solid var(--line);
+    white-space:nowrap;}
+  .wrap .toc a:hover{color:var(--accent);border-color:var(--accent-line);background:var(--accent-bg);}
+  .toclb{flex:none;position:sticky;left:0;z-index:1;background:var(--bg);padding-right:8px;
+    font-size:11.5px;color:var(--ink3);letter-spacing:.08em;margin-right:0;}
+  /* 固定导航会盖住锚点目标，留出让位 */
+  h2[id]{scroll-margin-top:58px;}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  header{border-bottom:2px solid var(--ink);padding-bottom:18px;}
+  .kicker{font-size:13px;letter-spacing:.18em;color:var(--ink3);margin-bottom:10px;}
+  h1{font-size:32px;line-height:1.28;margin:0 0 10px;font-weight:600;letter-spacing:-.022em;}
+  .sub{font-size:15px;color:var(--ink2);margin:0;}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;}
+  .chip{font-size:13px;color:var(--ink2);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;}
+  .chip.hit{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok);}
+  .chip.part{background:var(--mid-bg);border-color:var(--mid-line);color:var(--mid);}
+  .chip b{font-weight:600;}
+  h2{font-size:20px;font-weight:600;margin:44px 0 8px;padding-top:22px;border-top:1px solid var(--line);letter-spacing:-.012em;}
+  /* 编号占一个定宽槽位：每一节的标题都从同一条竖线起排，翻页时不会左右跳 */
+  h2 .n{display:inline-block;min-width:1.85em;color:var(--ink3);font-weight:400;
+    font-variant-numeric:tabular-nums;}
+  h3{font-size:17px;font-weight:600;margin:24px 0 7px;letter-spacing:-.008em;}
+  /* 行宽：中文一行排到 60 字以上就要回头找下一行的开头，这是"文档感"最大的来源。
+     46em ≈ 46 个汉字，落在书刊常见的 40—50 字区间；表格、卡片、单元格里的文字不受限，
+     它们的宽度由列宽决定，收窄反而会挤成一条竖缝。 */
+  p{margin:9px 0;}
+  /* text-wrap:pretty 让浏览器在前一行多担几个字，避免末行只剩一个「么。」——
+     行宽一收窄，孤字就变成常态。老浏览器忽略这条，退回普通折行，不影响可读性。 */
+  p,.lede,.sub,ul.tight>li,.miss-hd{max-width:46em;text-wrap:pretty;}
+  td p,td .note,td .miss-hd,th p,
+  /* 有些「框」本身就是一个 <p>（.box / .vline），行宽一收，底色也跟着在 46em 处断掉 */
+  p.box,p.vline,
+  .doc p,.box p,.legend p,.acard p,.miss p,.hint p,.calbox p{max-width:none;}
+  .lede{font-size:15px;color:var(--ink2);border-left:3px solid var(--accent-line);padding-left:16px;margin:18px 0;}
+  /* ---- 三种卡型（第 12 期）------------------------------------------------
+     原来全站只有一种容器：白底 + 1px 灰边 + 圆角。59 张卡连成一片就成了灰墙，
+     因为每张卡都在说「我是卡片」，等于没有一张在说「我更重要」。
+     拆成三种，各自承担一件事：
+       数据卡 .kpi      不装框，一根竖线分隔，让 28px 的数字自己站住；
+       强调卡 .acard    左侧 3px 色带承担身份（档位 / 对口度），不靠边框喊；
+       清单卡 .legend .box  整圈边框换成左侧一根线，围合感交给留白。
+     表格不在此列——表格本来就不该装箱。 */
+  .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:20px 0 6px;}
+  .kpi div{border:0;border-left:1px solid var(--line);border-radius:0;background:none;
+    padding:6px 16px 10px;}
+  .kpi div:first-child{border-left:0;padding-left:0;}
+  /* 数据强调用墨蓝（与链接同族），不用饱和蓝：饱和蓝留给「你在这里 / 当前筛选」。 */
+  .kpi .hi{border-left-color:var(--link-ink);}
+  .kpi .warn{border-left-color:var(--mid);}
+  .kpi b{display:block;font-size:28px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;}
+  /* 主指标：一格之内只有一个数说得上「这一页的结论」，给它再上一档字级（28→32，仍是八级里的值）。
+     四个数同权重时，读者得自己判断哪个重要——那是把活儿推给读者。 */
+  .kpi .pri b{font-size:32px;letter-spacing:-.02em;}
+  .kpi .pri>span{color:var(--ink2);font-weight:400;}
+  /* 只认「格子的直接子级 span」。原来写 .kpi span 会把 <b>3<span>/18</span></b> 里的
+     分母也变成块级：3 与 /18 折成两行，读起来像「3」和「/18」是两件事。 */
+  /* 数字下面的说明用 Light（300）。这一档此前全站没有用过——实测 300 是独立字形
+     （着墨 799 像素，Regular 是 1050，Bold 是 1738），而 600/700/800 三个值渲染的是同一个字形。
+     所以「加重」在中文里没有第三档可用，能腾出来的层级只有往下。 */
+  .kpi>div>span,.kpi span.t{display:block;margin-top:2px;font-size:13px;font-weight:300;color:var(--ink3);}
+  .kpi .hi b{color:var(--link-ink);}
+  .kpi .warn b{color:var(--mid);}
+  .doc{border:0;border-left:2px solid var(--line);border-radius:0;padding:15px 17px 15px 18px;background:var(--bg2);margin:12px 0;}
+  .doc-hd{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px;}
+  .doc-hd b{font-size:15px;line-height:1.5;}
+  .doc-hd em{font-style:normal;font-size:11.5px;color:var(--ink3);margin-left:auto;white-space:nowrap;}
+  /* 同族定位：把本校接回采集池的一张网。左侧一根细线，表示它是注释而不是结论 */
+  .famline{margin:16px 0 0;padding:11px 0 11px 14px;border-left:2px solid var(--line);}
+  .famline b{display:block;font-size:11.5px;color:var(--ink3);font-weight:600;margin-bottom:3px;}
+  /* 句内强调用 <strong>：<b> 在上面被设成块级（给标签用），句子里用 <b> 会断句。 */
+  .famline strong{font-weight:600;color:var(--ink);}
+  .famline p{margin:0;font-size:12.5px;line-height:1.85;color:var(--ink2);}
+  .famline a{color:var(--link-ink);text-decoration:none;}
+  .famline a:hover{text-decoration:underline;text-underline-offset:3px;}
+  .famline .fm-n{margin-top:5px;font-size:11.5px;color:var(--ink3);}
+  /* 校内闸门卡：左侧色带表示「门在校内 / 在校外」，与对接度色带同一套语法 */
+  .gate{margin:14px 0 0;padding:12px 16px 13px;background:var(--bg2);border-left:3px solid var(--ink3);}
+  .gate.yes{border-left-color:var(--mid);}
+  .gate.no{border-left-color:var(--ok);}
+  .gate.part{border-left-color:#7d9dc4;}
+  .gate.opt{border-left-color:#b9c3cf;}
+  .gate.soft{border-left-color:#cfd6de;}
+  /* 卡头用小标题专类 .gt，不要写成 .gate b：句子里还有行内 <b> 强调，
+     一写 .gate b 就把它也设成 display:block，句子会被拆成两块、句号落到行首。 */
+  .gate .gt{display:block;font-size:13.5px;line-height:1.6;}
+  .gate p b{font-weight:600;color:var(--ink);}
+  .gate p{margin:6px 0 0;font-size:12.5px;line-height:1.85;color:var(--ink2);}
+  .gate .gq{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--ink3);}
+  .gate .gq i{font-style:normal;display:inline-block;margin-right:7px;padding:0 5px;border:1px solid var(--line);
+    border-radius:3px;background:#fff;color:var(--ink3);}
+  /* 年历横向联动：悬停某个月，其余各列退到 30% 不透明度。
+     用透明度而不是描边，因为描边在 42px 的窄格上会把相邻两格挤在一起。 */
+  .cal .cc{transition:opacity 150ms ease;}
+  .cal.hovering .cc{opacity:.28;}
+  .cal.hovering .cc.on{opacity:1;}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px;}
+  .tag{font-size:11.5px;padding:2px 9px;border-radius:4px;background:#fff;border:1px solid var(--line);color:var(--ink2);}
+  .tag.g{background:var(--accent-bg);border-color:var(--accent-line);color:var(--accent);font-weight:600;}
+  .kv{font-size:13px;color:var(--ink2);}
+  .kv i{font-style:normal;color:var(--ink3);margin-right:5px;}
+  .kv span{margin-right:16px;}
+  /* ---- 表格：横线制（第 15 期）----------------------------------------------
+     原来四边都画线，每个单元格都被切成一个矩形：读一行时眼睛要穿过十几根竖线，
+     表越大越像 Excel 导出。改成书刊与数据报告通用的横线制——
+     表头上下一根线界定表头，行与行之间一根细线，左右不封口，表格自然"打开"了。
+     不画竖线还有一个好处：长文本单元格折行时不会被竖线切断词组。 */
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;font-variant-numeric:tabular-nums;}
+  th,td{border:0;border-bottom:1px solid var(--line);
+    padding:10px 12px 10px 0;text-align:left;vertical-align:top;}
+  th:first-child,td:first-child{padding-left:0;}
+  th:last-child,td:last-child{padding-right:0;}
+  /* 数值列一律右对齐 + 等宽数字：表格里最容易读错的一种排法，是个位数与三位数左对齐——
+     7 与 273 的末位对不齐，扫一眼分不出数量级。tabular-nums 让每个数字占同样宽度，
+     右对齐让末位成一列，比较才会发生在「位数」上而不是「左边留白」上。 */
+  th.num,td.num{text-align:right;white-space:nowrap;}
+  thead th{border-top:1px solid #3a3a38;border-bottom:1px solid var(--line);}
+  tbody tr:last-child td{border-bottom:1px solid #3a3a38;}
+  th{background:none;font-weight:600;font-size:11.5px;color:var(--ink3);white-space:nowrap;
+    letter-spacing:.03em;}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;}
+  .tbl-wrap table{margin:0;}
+  td.cid{width:52px;color:var(--ink3);font-variant-numeric:tabular-nums;font-size:11.5px;white-space:nowrap;padding:10px 8px 10px 0;text-align:left;}
+  td.cid a{color:var(--link-ink);text-decoration:none;}
+  td.cname{width:210px;font-weight:600;font-size:13px;line-height:1.55;}
+  td.lv{width:84px;text-align:center;}
+  .lv-b{display:inline-block;min-width:38px;padding:1px 7px;border-radius:4px;font-size:11.5px;font-weight:600;color:#fff;background:var(--ink3);white-space:nowrap;}
+  .lv-b.l0{background:#111827;}
+  .lv-b.l1{background:#1E4FA8;}
+  .lv-b.l2{background:#3D7BD9;}
+  .lv-b.l3{background:#8aa6cf;}
+  .lv-b.lx{background:#a33;}
+  td.pos{width:130px;}
+  .pos-t{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:4px;line-height:1.6;}
+  .pos-t.top{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-line);}
+  .pos-t.sec{background:var(--accent-bg);color:var(--accent);border:1px solid var(--accent-line);}
+  .pos-t.not{background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad-line);}
+  .pos-t.sp{background:var(--mid-bg);color:var(--mid);border:1px solid var(--mid-line);}
+  .pos-t.weak{background:var(--bg3);color:var(--ink3);border:1px solid var(--line);}
+  td.ev{font-size:13px;color:var(--ink2);line-height:1.7;}
+  .note{display:block;color:var(--ink2);}
+  /* 来源链接是这个站的证据入口，必须一眼看出可点——用同一套墨蓝，不额外装饰 */
+  .src{display:inline-block;font-size:13px;color:var(--link-ink);text-decoration:none;margin:4px 12px 0 0;white-space:nowrap;}
+  .src i{font-style:normal;font-size:11px;padding:0 4px;border-radius:3px;margin-left:6px;vertical-align:1px;}
+  .src i.ok{background:var(--ok-bg);color:var(--ok);}
+  .src i.mid{background:var(--mid-bg);color:var(--mid);}
+  .src i.bad{background:var(--bad-bg);color:var(--bad);}
+  .muted{color:var(--ink3);font-size:11.5px;}
+  details{margin-top:5px;}
+  details summary{font-size:11.5px;color:var(--link-ink);cursor:pointer;list-style:none;}
+  details summary::-webkit-details-marker{display:none;}
+  details summary:before{content:"+ ";font-weight:600;}
+  details[open] summary:before{content:"- ";}
+  details ul{margin:5px 0 0;padding-left:16px;}
+  details li{font-size:13px;line-height:1.8;color:var(--ink2);}
+  details li .k{color:var(--ink3);margin-right:5px;}
+  .chline{font-size:11.5px;color:var(--mid);background:var(--mid-bg);border-left:2px solid var(--mid-line);padding:4px 8px;margin-top:5px;}
+  /* 清单卡：整圈边框换左侧一根线，围合感交给留白——四面都框住会让每个块都在喊「我是卡片」 */
+  .legend{border:0;border-left:2px solid var(--line);border-radius:0;padding:12px 15px 12px 16px;margin:14px 0;background:var(--bg2);font-size:13px;color:var(--ink2);}
+  .legend b{font-size:13px;color:var(--ink);}
+  .legend ul{margin:8px 0 0;padding:0;list-style:none;}
+  .legend li{display:flex;gap:9px;align-items:baseline;margin:5px 0;}
+  .legend .lg-l{flex:1;font-size:11.5px;color:var(--ink2);line-height:1.7;}
+  .miss{border:1px dashed var(--line);border-radius:8px;padding:13px 16px;margin:14px 0 6px;background:var(--bg2);}
+  .miss-hd{font-size:13px;color:var(--ink2);margin-bottom:9px;}
+  .miss-hd b{color:var(--ink);font-size:15px;}
+  .miss-list{display:flex;flex-wrap:wrap;gap:6px;}
+  .miss-i{display:inline-flex;align-items:baseline;gap:6px;font-size:11.5px;color:var(--ink3);background:#fff;
+    border:1px solid var(--line);border-radius:5px;padding:3px 9px;line-height:1.5;}
+  .miss-i i{font-style:normal;color:var(--ink3);font-variant-numeric:tabular-nums;font-size:11.5px;}
+  .miss-i em{font-style:normal;font-size:11.5px;color:#9a9a95;border:1px solid var(--line);border-radius:3px;padding:0 4px;}
+  .box{border:0;border-left:2px solid var(--line);border-radius:0;padding:14px 16px 14px 17px;background:var(--bg2);font-size:13px;color:var(--ink2);margin:14px 0;}
+  /* 提示框里的文字是直接写在容器里的（没有 p 包着），收不到行宽上限。
+     用右内边距让折行提前，框自己仍是通栏——这样它和上面 46em 的导语不会一行长一行短。 */
+  .box{padding-right:clamp(16px,16%,180px);}
+  .box.warn{background:var(--mid-bg);border-color:var(--mid-line);color:#6b4715;}
+  .box.blue{background:var(--accent-bg);border-color:var(--accent-line);color:#22386b;}
+  .box.bad{background:var(--bad-bg);border-color:var(--bad-line);color:#7a2222;}
+  .box b{color:inherit;}
+  ul.tight{margin:8px 0;padding-left:20px;}
+  ul.tight li{font-size:15px;color:var(--ink2);margin:5px 0;}
+  .bar{display:flex;height:26px;border-radius:5px;overflow:hidden;margin:12px 0 4px;font-size:11.5px;}
+  .bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;white-space:nowrap;overflow:hidden;}
+  .bar .b1{background:var(--ok);}
+  .bar .b5{background:#3D7BD9;}
+  .bar .b2{background:var(--bad);}
+  .bar .b3{background:#b08a4a;}
+  .bar .b4{background:#cfcfca;color:#3a3a38;}
+  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink3);line-height:1.9;}
+  footer a{color:var(--ink2);text-decoration:none;}
+  code{font-size:11.5px;background:var(--bg3);padding:1px 5px;border-radius:3px;}
+  /* ---- 第 3 期 A/B 档：固定导航 · 术语 · 浮动按钮 · 深链 · 打印 ---- */
+  /* 固定导航只在宽屏开：390px 下导航会折成两三行，钉住会吃掉半屏 */
+  @media (min-width:761px){
+    .nav{position:sticky;top:0;z-index:40;background:var(--bg);padding:9px 0 7px;margin-bottom:6px;
+      box-shadow:0 1px 0 var(--line);}
+  }
+  /* 术语不是超链接（点了弹解释，不跳页），所以和链接分开：
+     链接用「面」（浅底块），术语用「点线」。两者都不再吃蓝色。 */
+  .term{font:inherit;color:var(--ink2);background:none;border:0;padding:0;cursor:help;
+    border-bottom:1px dotted #b6b6b1;}
+  .term:hover{color:#000;border-bottom-color:#6e6e69;}
+  .term:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  #gp{position:absolute;z-index:90;display:none;max-width:330px;background:#fff;
+    border:1px solid var(--accent-line);border-radius:8px;padding:10px 13px 11px;
+    box-shadow:0 8px 24px rgba(16,24,40,.12);font-size:13px;line-height:1.7;color:var(--ink2);}
+  #gp b{display:block;font-size:13px;color:var(--accent);margin-bottom:3px;}
+  #gp em{display:block;font-style:normal;font-size:11.5px;color:var(--ink3);margin-top:5px;
+    border-top:1px dashed var(--line);padding-top:4px;}
+  /* ---- 浮动工具条：一个整体，不是两张贴纸（第 15 期）----
+     原来「打印本页」与「↑」是两个各自带边框的白方块，竖着叠在右下角，
+     1200 宽时几乎贴住纸张右缘，读起来像临时补上去的控件。
+     改成一个胶囊：三格、格间一根细线、整条一起出现；滚过 300px 才有，静止时不占视线。 */
+  .fbar{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:stretch;
+    background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:999px;
+    box-shadow:0 2px 6px rgba(16,24,40,.06),0 12px 28px -14px rgba(16,24,40,.28);
+    padding:3px;opacity:0;transform:translateY(10px);pointer-events:none;
+    transition:opacity var(--t) var(--ease),transform var(--t) var(--ease);}
+  .fbar.on{opacity:1;transform:none;pointer-events:auto;}
+  .fbar button{font-family:inherit;font-size:13px;line-height:1;color:var(--ink2);background:none;
+    border:0;border-radius:999px;padding:8px 12px;cursor:pointer;white-space:nowrap;
+    transition:background-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease);}
+  .fbar button+button{position:relative;}
+  .fbar button+button::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:1px;background:var(--line);}
+  .fbar button:hover{background:var(--bg3);color:var(--ink);}
+  .fbar button:active{background:var(--bg2);}
+  .fbar button[data-act="top"]{font-size:15px;padding:8px 11px;}
+  /* ---- 全站搜索面板 ----
+     不用模态对话框的语义（role=dialog 会吃掉焦点陷阱），这里是一个「浮层 + 输入框」：
+     打开时先把焦点给输入框，Esc 关掉并把焦点还回触发按钮。
+     遮罩只压到 55% 不压到全黑：读者要能看见底下的页面，才知道自己没离开原文。 */
+  #schw{position:fixed;inset:0;z-index:90;display:none;background:rgba(24,28,36,.42);}
+  #schw.on{display:block;}
+  #schp{position:absolute;left:50%;top:12vh;transform:translateX(-50%);width:min(660px,calc(100vw - 36px));
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    box-shadow:0 18px 48px -18px rgba(16,24,40,.42);overflow:hidden;}
+  .schin{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);}
+  .schin svg{width:16px;height:16px;flex:none;color:var(--ink3);}
+  #schq{flex:1;min-width:0;border:0;outline:0;font-family:inherit;font-size:15px;color:var(--ink);background:none;}
+  #schq::placeholder{color:var(--ink3);}
+  .skbd{flex:none;font-size:11px;color:var(--ink3);border:1px solid var(--line);border-bottom-width:2px;
+    border-radius:4px;padding:1px 5px;}
+  .slist{max-height:min(56vh,440px);overflow:auto;padding:6px 0;}
+  .sgrp{font-size:11px;color:var(--ink3);letter-spacing:.06em;padding:9px 16px 4px;}
+  .sres{display:block;padding:8px 16px;text-decoration:none;color:var(--ink);border-left:2px solid transparent;}
+  .sres .st{font-size:13.5px;line-height:1.5;}
+  .sres .sh{display:block;font-size:11px;color:var(--ink3);margin-top:1px;font-variant-numeric:tabular-nums;}
+  .sres.on{background:var(--accent-bg);border-left-color:var(--accent);}
+  .sres.on .st{color:var(--accent);}
+  .sres:hover{background:var(--bg2);}
+  .semp{padding:22px 16px 26px;text-align:center;font-size:13px;color:var(--ink3);line-height:1.8;}
+  .sfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:8px 16px;border-top:1px solid var(--line);background:var(--bg2);font-size:11.5px;color:var(--ink3);}
+  .sfoot kbd{font-size:11px;}
+  .hl{background:var(--accent-bg)!important;box-shadow:inset 0 0 0 2px var(--accent)!important;}
+  /* 可引用块：一整块「原样搬走」的东西，所以给它一个盒子，和正文分开 */
+  .cite{margin:30px 0 0;padding:14px 16px 15px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;}
+  .cite .chd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:9px;}
+  .cite .chd b{font-size:12.5px;}
+  .cite .chd span{font-size:11.5px;color:var(--ink3);}
+  .cite .ctext{margin:0;padding:11px 13px;background:#fff;border:1px solid var(--line);border-radius:6px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.8;
+    color:var(--ink2);white-space:pre-wrap;word-break:break-all;max-height:200px;overflow:auto;}
+  .cite .cbtns{display:flex;align-items:center;gap:11px;margin-top:9px;flex-wrap:wrap;}
+  .cite button{font-family:inherit;font-size:12px;color:var(--ink2);background:#fff;
+    border:1px solid var(--line);border-radius:6px;padding:5px 11px;cursor:pointer;}
+  .cite button:hover{border-color:var(--ink3);color:var(--ink);}
+  .cite .cmsg{font-size:11.5px;color:var(--ok);}
+  .citesrc{margin:9px 0 0;padding:0;list-style:none;font-size:11.5px;line-height:1.95;color:var(--ink3);}
+  .citesrc li{word-break:break-all;}
+  @media print{
+    @page{margin:14mm 12mm;}
+    body{background:#fff;font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .wrap{max-width:none;padding:0;}
+    .sheet{border:0;border-radius:0;padding:0;}
+    .nav,.fbar,#gp,.noprint,.swipe,.sbtn,#schw{display:none!important;}
+    .toc{position:static!important;box-shadow:none!important;background:none!important;}
+    .term{color:#000;border-bottom:0;}
+    /* 打印态：链接必须可辨。
+       原来这里写的是 a{color:#000;text-decoration:none}——纸面上链接与正文完全一致，
+       等于把全站「每个数字都能点回原文」这个承诺在纸质稿上抹掉。
+       CSS 取不到锚文本之外的标题，只能把 href 打出来；相对地址打出来没意义，
+       所以只对 http(s) 外链加后缀，内链靠上下文。 */
+    a{color:#000;text-decoration:none;}
+    a[href^="http"]::after{content:" " attr(href);font-size:8pt;color:#666;word-break:break-all;}
+    .cite{break-inside:avoid;background:#fff;}
+    .cite .ctext{max-height:none;overflow:visible;}
+    .tbl-wrap,.matrix{overflow:visible!important;border:0;}
+    table,table.pair{min-width:0!important;font-size:9pt;}
+    .matrix table{min-width:0!important;}
+    .matrix th{position:static;}
+    .matrix .sh{position:static;}
+    thead{display:table-header-group;}
+    tr,img,.doc,.box,.legend,.kpi div,.finds .fd{break-inside:avoid;}
+    /* 指纹的入场动画用 fill-mode:both，首帧是 opacity:0。
+       打印时动画不跑，若停在首帧会印出一排空白格——这里强制回到终态。 */
+    .fpw .fp i{animation:none!important;opacity:1!important;transform:none!important;}
+    .fpw{break-inside:avoid;}
+    .scm-s i{animation:none!important;opacity:1!important;transform:none!important;}
+    .scm-r{break-inside:avoid;}
+    h2,h3{break-after:avoid;}
+    details>summary{display:none;}
+  }
+  @media (max-width:760px){
+    /* 窄屏导航项太多，折行会把首屏吃掉：改成单行横向滑动，滑动条隐藏 */
+    .nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:9px;padding-bottom:4px;
+      scrollbar-width:none;-ms-overflow-style:none;}
+    .nav::-webkit-scrollbar{display:none;}
+    .nav>*{flex:none;white-space:nowrap;}
+    .toc{gap:6px;}
+    .wrap .toc a{font-size:11.5px;padding:3px 9px;}
+    .wrap{padding:20px 12px 50px;}
+    .sheet{padding:24px 18px 30px;border-radius:0;}
+    h1{font-size:24px;}
+    .kpi{grid-template-columns:1fr 1fr;}
+    .kpi div:nth-child(odd){border-left:0;padding-left:0;}
+    table{font-size:13px;min-width:660px;}
+    th,td{padding:7px 8px;}
+    .tbl-wrap{border:1px solid var(--line);border-radius:8px;}
+    td.cname{width:180px;} td.pos{width:104px;} td.lv{width:76px;}
+    .src{white-space:normal;word-break:break-all;}
+    .doc-hd em{margin-left:0;}
+    .miss-list{gap:5px;}
+  }
+
+  /* ==========================================================================
+     体验层（2026-10-28 第 6 期）
+     目标：把"数据摊开"做成"在用的网站"。三条纪律不变——
+       ① 零外部依赖：没有字体文件、没有 CDN、没有图片；
+       ② 不改变任何内容与信息层级，只加层次、反馈与动效；
+       ③ 无障碍优先：全部动效在 prefers-reduced-motion 下自动关闭，
+          且进场动画是 JS 渐进增强——脚本不跑时内容照常完整可见。
+     ========================================================================== */
+  :root{
+    --r-sm:6px; --r:10px; --r-lg:14px;
+    --sh-1:0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.03);
+    --sh-2:0 1px 2px rgba(16,24,40,.04), 0 10px 30px -18px rgba(16,24,40,.28);
+    --sh-3:0 2px 6px rgba(16,24,40,.05), 0 18px 40px -22px rgba(30,79,168,.42);
+    /* 两条曲线，不是一条。此前全站 29 处过渡共用 --ease，
+       结果 240ms 的弹窗和 130ms 的按钮是同一种加速度，大元素看起来"太轻"。
+       --ease 快出慢收，给小控件与悬停：响应要快。
+       --ease-emph 起步更缓、收尾更长，给大面板与入场：位移越大越需要时间。 */
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --ease-emph:cubic-bezier(.16,1,.3,1);
+    --t-fast:130ms; --t:210ms; --t-slow:340ms;
+    --t-panel:300ms; --t-enter:620ms;
+  }
+
+  /* 不加 html{scroll-behavior:smooth}：它会让「点一下跳到本节」变慢，而且会把
+     程序化的 scrollIntoView 也拖成动画——脚本化点击（审计/测试）会打在滚动途中的旧坐标上。 */
+
+  /* ---- 底色：极浅的双向光晕，替代原来一整块死灰 ---- */
+  body{background:
+      radial-gradient(1100px 520px at 6% -10%, #edf3fc 0%, rgba(237,243,252,0) 60%),
+      radial-gradient(880px 460px at 102% -4%, #f7f2e9 0%, rgba(247,242,233,0) 58%),
+      var(--bg3);
+    background-attachment:fixed;}
+  ::selection{background:#d7e3f8;color:var(--ink);}
+
+  /* ---- 滚动进度：唯一一个"网站味"的全局指示器，2px，不抢戏 ---- */
+  #sp{position:fixed;top:0;left:0;height:2px;width:0;z-index:100;pointer-events:none;
+    background:linear-gradient(90deg,#5b8ee0,#1E4FA8);transition:width 80ms linear;}
+
+  /* ---- 纸张层次 ---- */
+  .sheet{box-shadow:var(--sh-2);--padx:44px;}
+  /* 页面头部做成一条通栏浅色带：现在它读起来像"标题"，不像文档标题 */
+  header{position:relative;border-bottom:0;padding-bottom:20px;
+    margin-left:calc(-1 * var(--padx));margin-right:calc(-1 * var(--padx));
+    padding-left:var(--padx);padding-right:var(--padx);
+    background:linear-gradient(168deg,#f8f8f4 0%,#fbfbf8 46%,#ffffff 100%);
+    border-bottom:1px solid var(--line);}
+  /* 报头线：左端 44px 实墨，其余是 2px 的浅线。
+     原来是左端 60px 一道饱和蓝，每一页都重复同一道，读起来像"没画完的强调"；
+     换成墨色短段之后它只交代"报头到此为止"，不抢标题。 */
+  header::after{content:"";position:absolute;left:var(--padx);right:var(--padx);bottom:-1px;height:2px;
+    background:linear-gradient(90deg,var(--ink) 0,var(--ink) 44px,var(--line) 44px,var(--line) 100%);}
+  .kicker{display:inline-flex;align-items:center;gap:9px;font-weight:300;color:var(--ink3);}
+  .kicker::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--ink3);flex:none;}
+
+  /* ---- 章节：分割线只画前四成，右侧渐隐，长页不再像一叠表格 ---- */
+  h2{position:relative;border-top:0;padding-top:24px;}
+  h2::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,var(--line) 0,var(--line) 42%,rgba(0,0,0,0) 100%);}
+  h2 .n{color:var(--ink3);font-weight:600;}
+  h2{letter-spacing:-.005em;}
+
+  /* ---- 字号节奏：标题放大、说明行放宽，正文密度不变（表格仍 12.5px） ---- */
+  h1{font-size:32px;letter-spacing:-.022em;line-height:1.28;}
+  h2{font-size:20px;}
+  .sub{font-size:15px;line-height:1.75;}
+  .lede{font-size:15px;}
+
+  /* ---- 表头：压低字重、拉开字距，比正文更"背景"，数据更靠前 ---- */
+  th{font-size:11.5px;letter-spacing:.03em;color:var(--ink3);font-weight:600;}
+  .matrix th{color:var(--ink2);}
+
+  /* ---- 导航：悬停划出下划线，当前页给一条实底 ---- */
+  .nav a{transition:color var(--t-fast) var(--ease);}
+  .nav a:hover,.nav a:focus-visible{color:#000;}
+  .nav [aria-current="page"]{position:relative;color:var(--accent);}
+  .nav [aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;
+    border-radius:2px;background:var(--accent);}
+  @media (min-width:761px){
+    .nav{background:rgba(255,255,255,.86);backdrop-filter:blur(10px) saturate(1.4);
+      -webkit-backdrop-filter:blur(10px) saturate(1.4);
+      box-shadow:0 1px 0 var(--line),0 8px 20px -18px rgba(16,24,40,.5);}
+  }
+
+  /* ---- 卡片类元素：悬停微抬 + 边框转蓝，按压给一次回弹 ---- */
+  .kpi div,.doc,.legend,.box,.miss,.wrap .toc a,.chip,.tag,.fbar button,
+  .finds .fd,.ways a,.sum div,.stop,.fam,.grp,.list,.tbl-wrap{
+    transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease),
+      border-color var(--t-fast) var(--ease),background-color var(--t-fast) var(--ease);
+  }
+  /* 数据卡没有边框可抬，改成底色微亮——位移在无框格子上会显得飘 */
+  .doc:hover,.legend:hover,.finds .fd:hover,.sum div:hover{
+    transform:translateY(-2px);box-shadow:var(--sh-3);border-color:var(--accent-line);}
+  .kpi div:hover{background:rgba(30,79,168,.035);}
+  .ways a:hover{transform:translateY(-3px);box-shadow:var(--sh-3);}
+  .ways a:active{transform:translateY(-1px) scale(.995);}
+  .wrap .toc a:hover{transform:translateY(-1px);}
+  /* 目录胶囊随滚动高亮当前节：长页不用自己数到第几节 */
+  .wrap .toc a.cur{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;}
+  .wrap .toc a.cur:hover{color:#fff;}
+  .tag:hover,.chip:hover{border-color:var(--accent-line);color:var(--accent);}
+  /* 工具条按钮接受自己的按压反馈，不再单独动画（整条已经一起淡入上浮） */
+
+  /* ---- 反馈层：补一档「按下」----
+     此前只有悬停，点击时没有任何物理回应，按钮像是"提交给别处"而不是"我按了它"。
+     只动 1px 与 1.5% 缩放，够被指尖感知，不足以让版面抖。 */
+  button:not(:disabled):active{transform:translateY(1px) scale(.985);}
+  .ways a:active,.finds a:active,.ecard:active,.lrow:active{transform:translateY(1px);}
+  .list .row:active{background:#edebe4;}
+
+  /* ---- 搜索框：放大镜 + 聚焦外发光 ----
+     图标是内联 SVG 背景，不请求文件；放在共用层，两个入口页同一个样子。
+     页面层若用 background 简写会把它清掉，那两处必须写 background-color。 */
+  .search{
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%238b8b85' stroke-width='1.7'><circle cx='8.6' cy='8.6' r='5.1'/><path d='M12.5 12.5 16.3 16.3' stroke-linecap='round'/></svg>");
+    background-repeat:no-repeat;background-position:14px 50%;background-size:15px 15px;}
+  .search::placeholder{color:#9c9c96;}
+
+  /* ---- 搜索框：聚焦时给一圈外发光，替代原来只换边框色 ---- */
+  input[type="search"]{transition:border-color var(--t-fast) var(--ease),
+      box-shadow var(--t) var(--ease),background-color var(--t-fast) var(--ease);}
+  input[type="search"]:focus{border-color:var(--accent)!important;
+    box-shadow:0 0 0 4px rgba(30,79,168,.10);background:#fff;outline:none;}
+
+  /* ---- 列表行与表格行：悬停给一层极淡的暖灰，读长表时不丢行 ----
+     不用 accent-bg 的浅蓝：蓝色已经收回给「你在哪」，行悬停是位置提示，不是状态 */
+  .list .row{transition:background-color var(--t-fast) var(--ease),padding-left var(--t) var(--ease);}
+  .list .row:hover{background:#f4f3ee;}
+  .list .row:hover .nm a{color:#000;}
+  tbody tr{transition:background-color var(--t-fast) var(--ease);}
+  tbody tr:hover td{background:#f7f6f2;}
+  .matrix tbody tr:hover td{background:#f7f6f2;}
+  .matrix .dot,.dot{transition:transform var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease);}
+  .dot:hover{transform:scale(1.22);box-shadow:0 0 0 3px rgba(30,79,168,.18);z-index:3;position:relative;}
+
+  /* ---- 点击反馈：弹层、术语气泡都有"从哪来"的方向感，不是硬切出现 ---- */
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+  @keyframes popIn{from{opacity:0;transform:translateY(-5px) scale(.985);}to{opacity:1;transform:none;}}
+  @keyframes panelIn{from{opacity:0;transform:translateY(14px) scale(.99);}to{opacity:1;transform:none;}}
+  .pmask.on{animation:fadeIn 180ms var(--ease) both;}
+  .pmask.on .panel{animation:panelIn var(--t-panel) var(--ease-emph) both;}
+  #gp{animation:popIn 150ms var(--ease) both;}
+  .panel{box-shadow:0 24px 60px -20px rgba(16,24,40,.42),0 2px 8px rgba(16,24,40,.10)!important;}
+
+  /* ---- 矩阵：空格子的小点太密会变成噪点，压到几乎看不见，让有落位的格子跳出来 ---- */
+  .matrix .dot{width:20px;height:20px;}
+  .matrix .cell.empty{background:transparent;}
+  .matrix .cell.empty:after{width:4px;height:4px;background:#ececee;}
+  .matrix .cell{transition:background-color var(--t-fast) var(--ease);}
+  .matrix .cell:not(.empty):hover{background:#f2f7ff;}
+  .dot:active{transform:scale(.94);}
+
+  /* ---- 卡片静止时也有一层极浅的阴影，鼠标移上去才抬起来：先有"面"，再有"动" ---- */
+  .kpi div,.finds .fd,.ways a,.doc,.legend{box-shadow:var(--sh-1);}
+
+  /* ---- 链接：不涂底、不划静态线、不用饱和蓝 ----
+     只用一种手段区分：字色比正文低一档亮度并偏冷（#26364a，对纸 12.3:1），
+     靠「冷 vs 暖、暗 vs 更暗」在余光里成立，不抢句子重音。
+     行内不加左右内边距——中文加 3px 就会在句子中间撑出空隙，读起来断字。
+     悬停才出现一条细下划线：它是反馈，不是装饰，静态页面里不存在。 */
+  .wrap a{
+    color:var(--link-ink);text-decoration:none;
+    padding:2px 0;                       /* 只放大纵向命中区，不影响行内排布 */
+    transition:color var(--t-fast) var(--ease);
+    -webkit-tap-highlight-color:rgba(38,54,74,.08);
+  }
+  .wrap a:hover,.wrap a:focus-visible{
+    color:#000;
+    text-decoration:underline;
+    text-decoration-color:rgba(27,63,107,.55);
+    text-decoration-thickness:1.5px;
+    text-underline-offset:4px;
+    text-decoration-skip-ink:auto;
+  }
+  .wrap a:active{color:#000;text-decoration-color:rgba(27,63,107,.9);}
+  .wrap a:visited{color:var(--link-seen);}
+  /* 外链：只多一个右上小箭头，其余语法完全相同——不给它第二套样式 */
+  .wrap a[href^="http"]::after{
+    content:"";display:inline-block;width:.3em;height:.3em;margin-left:.18em;
+    border-top:1px solid currentColor;border-right:1px solid currentColor;
+    transform:translateY(-.32em) rotate(45deg);opacity:.42;
+    transition:opacity var(--t-fast) var(--ease);
+  }
+  .wrap a[href^="http"]:hover::after{opacity:.62;}
+  .wrap a.src{display:inline-block;padding:0;}
+  .wrap a.src::after{display:none;}
+  /* 控件不是正文链接：导航、目录胶囊、入口卡本来就有自己的形状，
+     不接受行内链接的纵向内边距与字色，必须复位。这条要写在 .wrap a 之后。 */
+  .wrap .nav a{color:var(--ink2);padding:0;margin:0;}
+
+  /* ---- 折叠块：展开时内容淡入，避免整块"蹦"出来 ---- */
+  details summary{transition:color var(--t-fast) var(--ease);}
+  details summary:hover{color:#000;}
+  details[open]>*:not(summary){animation:dvIn var(--t) var(--ease) both;}
+  @keyframes dvIn{from{opacity:0;transform:translateY(-3px);}to{opacity:1;transform:none;}}
+
+  /* ---- 页面进场：整张纸轻微上浮一次，只在 load 时跑 ----
+     注意：这里不能加 animation-fill-mode（both/forwards）。一旦填充保持，
+     即使末帧是 transform:none，浏览器仍把 .sheet 当成 fixed 后代的包含块，
+     矩阵弹层（.pmask，position:fixed）就会被关进纸张里、定位到页面中部。 */
+  .sheet{animation:sheetIn 380ms var(--ease);}
+  @keyframes sheetIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+  /* ---- 滚动进场：由 UI_JS 给元素加 .rv，进入视口后加 .rv-in ----
+     注意 .rv 只在 JS 里加：脚本不跑时页面完全没有这一类，内容照常可见。 */
+  .rv{opacity:0;transform:translateY(14px);
+    transition:opacity var(--t-enter) var(--ease-emph),transform var(--t-enter) var(--ease-emph);}
+  .rv-in{opacity:1;transform:none;}
+
+  /* ---- 数字滚动时的等宽对齐，避免计数时宽度跳动 ---- */
+  .stats b,.kpi b,.sum b{font-variant-numeric:tabular-nums;}
+
+  /* ---- 粒度条：滚到眼前时从左长出来，比直接给出一个长度更能表达"差多少" ---- */
+  .bar i{transform-origin:left center;}
+  /* 选择器有两种情形：条本身被加了 .rv（它是 .sheet 的直接子元素时会这样），
+     或者它在某个 .rv 块里面。两种都要写，只写后代选择器会漏掉前一种。 */
+  .rv-in .bar i,.rv-in.bar i{animation:growX 620ms var(--ease) both;}
+  /* 第 15 期新做的构成条（.sbar）漏了这一档：图例数字已经在了，条却一直是满的，
+     看不出"这几段是分出来的"。与粒度条同一条生长动画，同一套原点，按段错开 60ms。 */
+  .sbar i{transform-origin:left center;}
+  .rv-in .sbar i,.rv-in.sbar i{animation:growX 700ms var(--ease-emph) both;}
+  .rv-in .sbar i:nth-child(2),.rv-in.sbar i:nth-child(2){animation-delay:60ms;}
+  .rv-in .sbar i:nth-child(3),.rv-in.sbar i:nth-child(3){animation-delay:120ms;}
+  .rv-in .sbar i:nth-child(4),.rv-in.sbar i:nth-child(4){animation-delay:180ms;}
+  .rv-in .sbar i:nth-child(5),.rv-in.sbar i:nth-child(5){animation-delay:240ms;}
+  @keyframes growX{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+
+  /* ---- 触屏：没有 hover，就别留"按下去没反应"的悬停态 ---- */
+  @media (hover:none){
+    .kpi div:hover,.doc:hover,.legend:hover,.finds .fd:hover,.sum div:hover,
+    .ways a:hover,.fbar button:hover{transform:none;box-shadow:none;}
+  }
+
+  /* ---- 打印：动效全部归零，阴影去掉，否则 A4 上会出灰边 ---- */
+  @media print{
+    #sp{display:none!important;}
+    .sheet{animation:none!important;box-shadow:none!important;}
+    .rv{opacity:1!important;transform:none!important;transition:none!important;}
+    header{background:none!important;}
+    header::after{display:none!important;}
+    h2::before{background:var(--line)!important;}
+    .kpi div,.doc,.legend,.finds .fd,.sum div,.ways a{box-shadow:none!important;transform:none!important;}
+    .pmask{display:none!important;}
+  }
+
+  /* ---- 窄屏：纸张内边距由 --padx 统一，头部通栏才能和正文对齐 ---- */
+  @media (max-width:760px){
+    .sheet{--padx:18px;}
+    header{padding-top:2px;}
+    /* 表格自己已经有上下两根线，外面再套一个圆角框会有两重边框 */
+    .tbl-wrap{border:0;border-radius:0;padding-bottom:2px;}
+  }
+
+  /* ==========================================================================
+     第 15 期：构成条 · 章节跳转条 · 横向滚动提示
+     ========================================================================== */
+
+  /* ---- 段落构成条（.sbar）：给分段数据一条 10px 的条 + 一行读得懂的图例 ----
+     原先是一条 26px 高的实色横条、里面塞白字：段落一窄字就消失，只剩一块颜色，
+     而这块颜色比上面 28px 的数字更响——最不精确的东西占最大的视觉权重。
+     拆成两件：条只交代比例，数字交回文字。 */
+  /* ---- 数据图容器：与首页年历图同一套（白底、细框、说明在下方虚线之后）----
+     图本身是内联 SVG，由 tools/lib/figs.js 在构建期现算；这里只管容器。
+     窄屏不缩字：SVG 等比缩放会把 11.5px 压到 5px，改成保底宽度 + 横向滚动。 */
+  .figbox{margin:20px 0 8px;padding:18px 22px 15px;background:#fff;
+    border:1px solid var(--line);border-radius:10px;}
+  .figbox svg{display:block;width:100%;height:auto;}
+  .figbox .figin{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .figbox figcaption{margin:12px 0 0;padding-top:12px;border-top:1px dashed var(--line);
+    font-size:13px;line-height:1.85;color:var(--ink2);max-width:none;}
+  .figbox figcaption b{color:var(--ink);font-weight:600;}
+  @media (max-width:760px){
+    .figbox{padding:14px 12px 12px;}
+    .figbox .figin svg{min-width:560px;}
+    /* 手机上图是横着滚的，不说明白会被当成"右边被裁掉了"。提示写在说明开头，
+       不浮在图上——浮层会盖住最右边那一列数据。 */
+    .figbox figcaption::before{content:"图可左右滑动看全宽　·　";color:var(--ink3);}
+    /* .free：图自己会折行（学校页矩阵、深度阶梯），不横滚，也就没有这条提示 */
+    .figbox.free .figin svg{min-width:0;}
+    .figbox.free figcaption::before{content:none;}
+  }
+
+  .sbar{display:flex;height:10px;gap:2px;margin:16px 0 10px;border-radius:2px;overflow:hidden;background:var(--bg3);}
+  .sbar i{display:block;height:100%;transition:filter var(--t-fast) var(--ease);}
+  .sbar i:hover{filter:brightness(1.14) saturate(1.1);}
+  .sb1{background:var(--ok);}
+  .sb2{background:#3D7BD9;}
+  .sb3{background:var(--bad);}
+  .sb4{background:#b08a4a;}
+  .sb5{background:#c9c9c3;}
+  .sleg{display:flex;flex-wrap:wrap;gap:5px 20px;margin:0 0 8px;padding:0;list-style:none;
+    font-size:12px;color:var(--ink2);line-height:1.7;}
+  .sleg li{display:inline-flex;align-items:baseline;gap:7px;}
+  .sleg li i{width:8px;height:8px;border-radius:2px;flex:none;transform:translateY(-1px);}
+  .sleg b{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);}
+
+  /* ---- 章节跳转条：长页滚到中段就找不到「02」在哪 ----
+     宽屏下钉在导航下沿（导航 39px 高，留 39px 避免叠一像素）；
+     窄屏不钉——320—760px 上再钉一条会吃掉小半屏。 */
+  @media (min-width:981px){
+    .toc{position:sticky;top:39px;z-index:35;background:#fff;
+      margin:20px 0 0;padding:10px 0;box-shadow:0 1px 0 var(--line);}
+  }
+  /* 跳转条就贴在第一个标题上方时，标题自己那根分割线与它重复 */
+  .toc+h2{margin-top:8px;padding-top:10px;}
+  .toc+h2::before{display:none;}
+  /* 八节的页面上跳转条会折成两行，钉住就永久吃掉 110px 视口。
+     排不下两行以上时不钉，让它跟着正文走（由脚本量完高度加类）。 */
+  @media (min-width:981px){
+    .toc.toc-multi{position:static;box-shadow:none;margin:16px 0 0;padding:11px 0 0;}
+  }
+
+  /* ---- 横向滚动提示：窄屏下宽表会被裁掉一截，不说一声读者以为表就这些列 ---- */
+  .swipe{font-size:11.5px;color:var(--ink3);margin:0 0 6px;letter-spacing:.02em;}
+  /* 手机上不会去打印，留一个按钮在右下角只会挡内容 */
+  @media (max-width:760px){.fbar [data-act="print"]{display:none;}}
+
+  /* ---- 窄屏（≤560px）长表转卡片 ----
+     760px 断点仍给 table 设了 min-width:660px，长表在手机上只能横向拖。
+     这里让带 .cardify 的表竖排成卡片：表头隐藏，每个 td 用 data-th 当行内标签。
+     .matrix（跨校矩阵）不加 .cardify——矩阵横向比才有意义，保持滚动。 */
+  @media (max-width:560px){
+    .cardify{min-width:0!important;font-size:13px;display:block;}
+    .cardify thead{display:none;}
+    .cardify tbody{display:block;}
+    .cardify tr{display:block;border:1px solid var(--line);border-radius:9px;
+      margin:0 0 9px;padding:4px 13px;background:#fff;}
+    .cardify tbody tr:last-child td{border-bottom:0;}
+    .cardify td{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+      width:auto!important;border:0;border-bottom:1px solid #eee;padding:5px 0;text-align:left!important;}
+    .cardify td:last-child{border-bottom:0;}
+    .cardify td::before{content:attr(data-th);color:var(--ink3);font-size:12px;flex:none;font-weight:400;}
+    .cardify td.cname{font-size:15px;font-weight:600;border-bottom:1px solid var(--line);padding:2px 0 6px;}
+  }
+
+  /* ---- 赛事指纹：12 格，一项赛事在一年里什么时候推进 ----
+     横轴与年历图同一条学年轴（9 月—次年 8 月），判档复用 cal.rowOf，
+     一格只表达「该月最靠后的那一段」，不叠加。深浅取 --t1/--t2/--t3。
+     空格的底色比纸略深一档并带内描边，否则在白纸上等于没画。 */
+  .fpw{margin:16px 0 0;}
+  .fp{display:flex;gap:3px;}
+  .fp i{flex:1 1 0;height:26px;border-radius:2px;background:var(--bg3);
+    box-shadow:inset 0 0 0 1px var(--line);}
+  .fp i.l1{background:var(--t1);box-shadow:none;}
+  .fp i.l2{background:var(--t2);box-shadow:none;}
+  .fp i.l3{background:var(--t3);box-shadow:none;}
+  .fpax{display:flex;gap:3px;margin-top:4px;}
+  .fpax span{flex:1 1 0;text-align:center;font-size:11.5px;color:var(--ink3);
+    font-variant-numeric:tabular-nums;}
+  .fpw .fpn{margin:7px 0 0;font-size:11.5px;line-height:1.65;color:var(--ink3);}
+  /* 逐格生长：第二个结构级振幅（第一个是首页地形）。12 格 × 18ms ≈ 216ms，
+     只在这一块里跑，不挂在滚动进场后面，避免和 .rv 的延迟叠起来。 */
+  @media (prefers-reduced-motion:no-preference){
+    .fpw .fp i{animation:fpIn 300ms var(--ease) both;animation-delay:calc(var(--i) * 18ms);}
+  }
+  @keyframes fpIn{from{opacity:0;transform:scaleY(.25);}to{opacity:1;transform:none;}}
+
+  /* ---- 学校页矩阵：一行一项赛事 × 12 个月 ----
+     与赛事页指纹同源（figs.stageBand）：色阶、月份轴、空格的画法都一致。
+     桌面三列（档位 / 赛事 / 12 格），≤760px 折成两行：档位+赛事一行，12 格整行铺满。 */
+  .scf-hd{display:flex;align-items:baseline;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;margin:0 0 9px;}
+  .scf-hd b{font-size:13.5px;font-weight:600;color:var(--ink);}
+  .scf-hd span{font-size:11.5px;color:var(--ink3);}
+  .scm-lg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 11px;font-size:11.5px;color:var(--ink3);}
+  .scm-lg span{display:inline-flex;align-items:center;gap:5px;}
+  .scm-lg i{width:12px;height:12px;border-radius:2px;display:inline-block;}
+  .scm-lg i.l1{background:var(--t1);}
+  .scm-lg i.l2{background:var(--t2);}
+  .scm-lg i.l3{background:var(--t3);}
+  .scm-lg i.l0{background:var(--bg3);box-shadow:inset 0 0 0 1px var(--line);}
+  .scm{display:flex;flex-direction:column;gap:3px;}
+  .scm-h,.scm-r{display:grid;grid-template-columns:100px minmax(0,1fr) 300px;gap:10px;align-items:center;}
+  .scm.nolab .scm-h,.scm.nolab .scm-r{grid-template-columns:minmax(0,1fr) 300px;}
+  .scm-h{margin-bottom:3px;}
+  .scm-th{font-size:11.5px;color:var(--ink3);}
+  .scm-ax{display:flex;gap:3px;}
+  .scm-ax span{flex:1 1 0;text-align:center;font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums;}
+  .scm-r{text-decoration:none;color:inherit;border-radius:5px;padding:2px 4px;margin:0 -4px;
+    transition:background-color .12s var(--ease);}
+  .scm-r:hover{background:var(--bg2);}
+  .scm-r:focus-visible{outline:2px solid var(--link-ink);outline-offset:1px;}
+  .scm-tag{white-space:nowrap;justify-self:start;}
+  .scm-nm{font-size:13px;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .scm-nm i{font-style:normal;font-size:11.5px;color:var(--ink3);margin-right:6px;font-variant-numeric:tabular-nums;}
+  .scm-r:hover .scm-nm{color:var(--link-ink);}
+  .scm-s{display:flex;gap:3px;}
+  .scm-s i{flex:1 1 0;height:12px;border-radius:2px;background:var(--bg3);box-shadow:inset 0 0 0 1px var(--line);}
+  .scm-s i.l1{background:var(--t1);box-shadow:none;}
+  .scm-s i.l2{background:var(--t2);box-shadow:none;}
+  .scm-s i.l3{background:var(--t3);box-shadow:none;}
+  @media (prefers-reduced-motion:no-preference){
+    .scm-s i{animation:fpIn 280ms var(--ease) both;animation-delay:calc(var(--r) * 26ms + var(--i) * 8ms);}
+  }
+  @media (max-width:760px){
+    .scm-h,.scm-r{grid-template-columns:auto minmax(0,1fr);gap:5px 8px;}
+    .scm.nolab .scm-h,.scm.nolab .scm-r{grid-template-columns:minmax(0,1fr);}
+    .scm-h .scm-th{display:none;}
+    .scm-h .scm-ax,.scm-s{grid-column:1/-1;}
+    .scm-nm{white-space:normal;overflow:visible;}
+    .scm-s i{height:10px;}
+  }
+
+  /* ---- 证据深度阶梯：文件层 → 名单层 → 档位层，三级柱子逐级升高 ----
+     柱高固定（46/78/110），不编码数值大小；数值写在柱顶。
+     已到达填色（--t1/--t2/--t3），未到达只留虚线框。 */
+  .dph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:4px 2px 0;}
+  .dph-step{display:flex;flex-direction:column;min-width:0;}
+  .dph-v{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px;font-variant-numeric:tabular-nums;}
+  .dph-step.off .dph-v{color:var(--ink3);font-weight:400;}
+  .dph-tr{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:112px;border-bottom:1px solid var(--line);}
+  .dph-b{display:block;width:100%;border-radius:3px 3px 0 0;box-sizing:border-box;}
+  .dph-step.s1 .dph-b{background:var(--t1);}
+  .dph-step.s2 .dph-b{background:var(--t2);}
+  .dph-step.s3 .dph-b{background:var(--t3);}
+  .dph-step.off .dph-b{background:var(--bg3);border:1px dashed var(--line2);border-bottom:0;}
+  .dph-step b{display:block;margin-top:8px;font-size:13px;font-weight:600;color:var(--ink);}
+  .dph-step.off b{color:var(--ink2);}
+  .dph-n{display:inline-block;width:17px;height:17px;line-height:17px;text-align:center;border-radius:50%;
+    background:var(--bg3);color:var(--ink3);font-size:11px;margin-right:6px;font-weight:400;vertical-align:1px;}
+  .dph-step em{display:block;font-style:normal;font-size:11.5px;line-height:1.65;color:var(--ink3);margin-top:3px;}
+  @media (max-width:760px){
+    .dph{gap:10px;}
+    .dph-tr{height:84px;}
+    .dph-step b{font-size:12.5px;}
+    .dph-n{display:none;}
+  }
+
+  /* ---- 行悬停：103 页共用 ----
+     只提一档底灰，不动字色——动字色会被读成「这一行被选中了」。
+     画在 tr 上而不是 td 上：带自己底色的格子（跨校矩阵）不会被盖掉。 */
+  tbody tr{transition:background-color .12s var(--ease);}
+  tbody tr:hover{background:var(--bg2);}
+
+  /* ---- L 档标尺：本校的赛事级记录落在 L0—L3 哪一档 ----
+     四格等高。不做阶梯高度：L0 是置顶档，柱子更高会被读成「更值钱」。
+     每格底部一条轨道，填充比例＝该档占本校记录最多一档的份额。 */
+  .lvsc{margin:16px 0 0;}
+  .lvsc-h{display:flex;align-items:baseline;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;margin:0 0 9px;}
+  .lvsc-h b{font-size:13px;font-weight:600;color:var(--ink);}
+  .lvsc-h span{font-size:11.5px;color:var(--ink3);}
+  .lvsc-r{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+  .lvsc-c{border:1px solid var(--line);border-radius:8px;padding:10px 10px 9px;background:var(--bg2);}
+  .lvsc-c b{display:block;font-size:22px;font-weight:600;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .lvsc-c em{display:block;font-style:normal;font-size:11.5px;color:var(--ink2);margin-top:2px;font-variant-numeric:tabular-nums;}
+  .lvsc-c .trk{display:block;height:6px;border-radius:3px;background:var(--bg3);margin-top:8px;overflow:hidden;}
+  .lvsc-c .trk i{display:block;height:100%;border-radius:3px;background:var(--t2);}
+  .lvsc-c.s0 .trk i{background:var(--t3);}
+  .lvsc-c.s3 .trk i{background:var(--t1);}
+  .lvsc-c.zero b{color:var(--ink3);font-weight:400;}
+  .lvsc-c.zero .trk i{display:none;}
+  .lvsc-n{margin:8px 0 0;font-size:11.5px;line-height:1.65;color:var(--ink3);}
+  @media (max-width:760px){
+    .lvsc-r{gap:6px;}
+    .lvsc-c{padding:8px 7px 7px;}
+    .lvsc-c b{font-size:18px;}
+  }
+
+  /* ---- 减少动态：一次关掉全部，包括平滑滚动 ---- */
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto!important;}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+      transition-duration:.01ms!important;scroll-behavior:auto!important;}
+    .rv{opacity:1!important;transform:none!important;}
+    .sheet{animation:none!important;}
+  }

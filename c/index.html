@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18 项赛事 · 各校认定口径</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzFFNEZBOCIvPjxyZWN0IHg9IjciIHk9IjE4IiB3aWR0aD0iNSIgaGVpZ2h0PSI3IiByeD0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iMTMuNSIgeT0iMTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEyIiByeD0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjc4Ii8+PHJlY3QgeD0iMjAiIHk9IjciIHdpZHRoPSI1IiBoZWlnaHQ9IjE4IiByeD0iMSIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==">
+<meta name="theme-color" content="#1E4FA8">
+<meta name="color-scheme" content="light">
+<meta name="description" content="按赛事横着看：18 项竞赛各自在各校文件里被放在第几档，基准 L 档与最高档占比逐项列出。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="竞赛认定口径对照">
+<meta property="og:title" content="18 项赛事 · 各校认定口径">
+<meta property="og:description" content="按赛事横着看：18 项竞赛各自在各校文件里被放在第几档，基准 L 档与最高档占比逐项列出。">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"18 项赛事 · 各校认定口径","description":"按赛事横着看：18 项竞赛各自在各校文件里被放在第几档，基准 L 档与最高档占比逐项列出。","about":{"@type":"Dataset","name":"高校竞赛认定口径对照数据集","description":"多所高校将同一批竞赛认定为不同档位的口径对照，覆盖原始认定文件的逐条抽取与相对位置映射。","variableMeasured":["认定档位","专业对口度","最高档占比","通道记录"]}}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  /* 七维表跟正文表格同一套横线制：不要外框、不要圆角、不要左栏灰底。
+     原来它是一个独立的小盒子，跟下面的表格是两种语言。 */
+  .dim{margin:12px 0;}
+  .dim-r{display:flex;border-bottom:1px solid var(--line);}
+  .dim-r:first-child{border-top:1px solid #3a3a38;}
+  .dim-r:last-child{border-bottom:1px solid #3a3a38;}
+  .dim-k{width:132px;flex:none;padding:10px 13px 10px 0;font-size:12px;color:var(--ink3);
+    border-right:1px solid var(--line);line-height:1.6;}
+  .dim-k b{display:block;color:var(--ink2);font-weight:600;font-size:12.5px;}
+  .dim-v{flex:1;padding:10px 0 10px 16px;font-size:13px;color:var(--ink2);line-height:1.75;}
+  .dim-v strong{color:var(--ink);font-weight:600;font-size:13px;}
+  .dim-v .src{margin:2px 8px 0 0;}
+  .wait{display:inline-block;font-size:11px;color:var(--mid);background:var(--mid-bg);border:1px solid var(--mid-line);
+    border-radius:3px;padding:0 6px;margin-left:4px;}
+  .dbar{display:flex;height:9px;border-radius:4px;overflow:hidden;margin:7px 0 3px;max-width:320px;}
+  .dbar div{height:100%;}
+  .dbar .q1{background:#1E4FA8;} .dbar .q2{background:#3D7BD9;} .dbar .q3{background:#cfcfca;}
+  .chan{border:1px solid var(--mid-line);background:var(--mid-bg);border-radius:8px;padding:12px 15px;margin:10px 0;}
+  .chan-hd{font-size:13px;color:#6b4715;margin-bottom:4px;}
+  .chan-hd b{font-weight:600;color:#4a3110;}
+  .chan-hd .ct{font-size:11px;background:#fff;border:1px solid var(--mid-line);border-radius:3px;padding:0 6px;margin-left:6px;}
+  .chan p{font-size:12.5px;color:#6b4715;margin:4px 0;}
+  @media (max-width:760px){ .dim-k{width:104px;} .dim-r{flex-direction:column;} .dim-k{width:auto;border-right:0;border-bottom:1px solid var(--line);} }
+  /* 赛事索引页 · 专业对口度分面筛选（A1）：与首页 §03 同一套交互语言 */
+  .flt{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:12px 0 4px;}
+  .flt .fl{font-size:11.5px;color:var(--ink3);letter-spacing:.06em;margin-right:2px;}
+  .flt button{font-family:inherit;font-size:13px;color:var(--ink2);background:#fff;cursor:pointer;
+    border:1px solid var(--line);border-radius:999px;padding:5px 13px;transition:border-color .15s,color .15s,background .15s;}
+  .flt button:hover{border-color:var(--accent-line);color:var(--accent);}
+  .flt button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .flt .cnt{font-size:11.5px;color:var(--ink3);margin-left:4px;}
+  table tr.hide{display:none;}
+
+  .slink{text-decoration:none;}
+  td.num{width:82px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2);}
+  td.fit{width:64px;color:var(--ink3);font-size:11.5px;}
+  .lvbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
+  .lvbar span{font-size:12px;color:var(--ink2);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;}
+  .lvbar b{font-variant-numeric:tabular-nums;}
+  /* 落位构成图（赛事索引页） */
+  .evd{display:flex;flex-direction:column;gap:5px;}
+  .evd-r{display:grid;grid-template-columns:210px minmax(0,1fr) 50px;gap:10px;align-items:center;font-size:12px;}
+  .evd-n{color:var(--ink2);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .evd-n i{font-style:normal;color:var(--ink3);margin-right:6px;font-variant-numeric:tabular-nums;font-size:11.5px;}
+  .evd-n:hover{color:var(--accent);}
+  .evd-b{display:flex;height:10px;border-radius:2px;overflow:hidden;background:var(--bg3);}
+  .evd-b i{display:block;height:100%;}
+  .evd-v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink3);font-size:11.5px;}
+  @media (max-width:760px){ .evd-r{grid-template-columns:minmax(0,1fr) 44px;} .evd-b{grid-column:1/-1;} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="wrap"><div class="sheet">
+  <nav class="nav"><a href="../index.html">首页</a><span class="sp">/</span><a href="../explore.html">全部学校</a><span class="sp">/</span><span aria-current="page">赛事索引</span><span class="sp">/</span><a href="../compare.html">跨校对比</a><span class="sp">/</span><a href="../decide.html">决策工作表</a><span class="sp">/</span><a href="../method.html">方法</a><span class="sp">/</span><a href="../quality.html">数据质量</a><span class="sp">/</span><a href="../map.html">站点地图</a></nav><nav class="subnav" aria-label="证据与细节"><a href="../list84.html">84 名单</a><span class="sp">·</span><a href="../naming.html">命名法</a><span class="sp">·</span><a href="../labels.html">标签对照</a><span class="sp">·</span><a href="../pair.html">两校对照</a><span class="sp">·</span><a href="../schedule.html">赛程节奏</a><span class="sp">·</span><a href="../path.html">单赛道</a><span class="sp">·</span><a href="../about.html">关于</a><span class="secnow" id="secnow"></span></nav>
+  <header>
+    <div class="kicker">竞赛认定口径 · 赛事层</div>
+    <h1>18 项赛事，各校分别放在哪一档</h1>
+    <p class="sub">同一项赛事，在不同学校的认定文件里可能处在完全不同的位置。这一层按赛事横着看。</p>
+    <div class="meta">
+      <span class="chip">18 项赛事</span>
+      <span class="chip">82 格落位</span>
+      <span class="chip">15 条通道记录</span>
+      <span class="chip">数据截止 <b>2026-10-14 / 10-27</b></span>
+    </div>
+  </header>
+<main id="main">
+
+  <div class="lvbar">
+    <span>L0 <b>2</b> 项</span><span>L1 <b>8</b> 项</span><span>L2 <b>5</b> 项</span><span>L3 <b>2</b> 项</span><span>拒绝定档 <b>1</b> 项</span>
+  </div>
+
+  <figure class="figbox free">
+    <div class="figin">
+      <div class="scf-hd"><b>18 项赛事 × 落位构成</b><span>条长＝给出落位的学校数，右列＝最高档占比</span></div>
+      <div class="evd"><div class="evd-r">
+      <a class="evd-n" href="T01.html" title="中国国际大学生创新大赛（原「互联网+」）"><i>T01</i>中国国际大学生创新大赛（原「互联网+」）</a>
+      <div class="evd-b" title="中国国际大学生创新大赛（原「互联网+」）：8 校有落位，最高档 4 校"><i class="sb1" style="flex:4"></i><i class="sb4" style="flex:4"></i></div>
+      <span class="evd-v">50.0%</span>
+    </div><div class="evd-r">
+      <a class="evd-n" href="T02.html" title="「挑战杯」系列（课外学术科技作品竞赛 / 创业计划竞赛）"><i>T02</i>「挑战杯」系列（课外学术科技作品竞赛 / 创业计划竞赛）</a>
+      <div class="evd-b" title="「挑战杯」系列（课外学术科技作品竞赛 / 创业计划竞赛）：12 校有落位，最高档 6 校"><i class="sb1" style="flex:6"></i><i class="sb4" style="flex:5"></i><i class="sb5" style="flex:1"></i></div>
+      <span class="evd-v">50.0%</span>
+    </div><div class="evd-r">
+      <a class="evd-n" href="T03.html" title="全国大学生数学建模竞赛"><i>T03</i>全国大学生数学建模竞赛</a>
+      <div class="evd-b" title="全国大学生数学建模竞赛：8 校有落位，最高档 4 校"><i class="sb1" style="flex:4"></i><i class="sb2" style="flex:2"></i><i class="sb5" style="flex:2"></i></div>
+      <span class="evd-v">50.0%</span>
+    </div><div class="evd-r">
+      <a class="evd-n" href="T04.html" title="美国大学生数学建模竞赛（MCM/ICM）"><i>T04</i>美国大学生数学建模竞赛（MCM/ICM）</a>
+      <div class="evd-b" title="美国大学生数学建模竞赛（MCM/ICM）：2 校有落位，最高档 1 校"><i class="sb1" style="flex:1"></i><i class="sb4" style="flex:1"></i></div>
+      <span class="evd-v">50.0%</span>
+    </div><div class="evd-r">
+      <a class="evd-n" href="T05.html" title="全国大学生电子设计竞赛（NUEDC）"><i>T05</i>全国大学生电子设计竞赛（NUEDC）</a>
+      <div class="evd-b" title="全国大学生电子设计竞赛（NUEDC）：7 校有落位，最高档 3 校"><i class="sb1" style="flex:3"></i><i class="sb4" style="flex:3"></i><i class="sb5" style="flex:1"></i></div>
+      <span class="evd-v">42.9%</span>
+    </div><div class="evd-r">
+      <a class="evd-n" href="T06.html" title="全国大学生智能汽车竞赛"><i>T06</i>全国大学生智能汽车竞赛</a>
+      <div class="evd-b" title="全国大学生智能汽车竞赛：4 校有落位，最高档 1 校"><i class="sb1" style="flex:1"></i><i class="sb2" style="flex:2"></i><i class="sb4" style="flex:1"></i></div>
+      <span class="evd-v">25.0%</span>
+    </div><div class="evd-r">
+      <a class="evd-n" href="T07.html" title="ACM-ICPC / CCPC 系列程序设计竞赛"><i>T07</i>ACM-ICPC / CCPC 系列程序设计竞赛</a>
+      <div class="evd-b" title="ACM-ICPC / CCPC 系列程序设计竞赛：3 校有落位，最高档 1 校"><i class="sb1" style="flex:1"></i><i class="sb2" style="flex:1"></i><i class="sb5" style="flex:1"></i></div>
+      <span class="evd-v">33.3%</span>
+    </div><div class="evd-r">
+      <a class="evd-n" href="T08.html" title="蓝桥杯全国大学生软件和信息技术大赛"><i>T08</i>蓝桥杯全国大学生软件和信息技术大赛</a>
+      <div class="evd-b" title="蓝桥杯全国大学生软件和信息技术大赛：6 校有落位，最高档 0 校"><i class="sb2" style="flex:3"></i><i class="sb3" style="flex:1"></i><i class="sb5" style="flex:2"></i></div>
+      <span class="evd-v">0.0%</span>
+    </div><div class="evd-r">
+      <a class="evd-n" href="T09.html" title="全国大学生集成电路创新创业大赛"><i>T09</i>全国大学生集成电路创新创业大赛</a>
+      <div class="evd-b" title="全国大学生集成电路创新创业大赛：6 校有落位，最高档 0 校"><i class="sb2" style="flex:2"></i><i class="sb3" style="flex:1"></i><i class="sb5" style="flex:3"></i></div>
+      <span class="evd-v">0.0%</span>
+    </div><div class="evd-r">
+      <a class="evd-n" href="T10.html" title="全国大学生光电设计竞赛"><i>T10</i>全国大学生光电设计竞赛</a>
+      <div class="evd-b" title="全国大学生光电设计竞赛：5 校有落位，最高档 1 校"><i class="sb1" style="flex:1"></i><i class="sb2" style="flex:2"></i><i class="sb5" style="flex:2"></i></div>
+      <span class="evd-v">20.0%</span>
+    </div><div class="evd-r">
+      <a class="evd-n" href="T11.html" title="全国大学生信息安全竞赛"><i>T11</i>全国大学生信息安全竞赛</a>
+      <div class="evd-b" title="全国大学生信息安全竞赛：3 校有落位，最高档 1 校"><i class="sb1" style="flex:1"></i><i class="sb2" style="flex:1"></i><i class="sb5" style="flex:1"></i></div>
+      <span class="evd-v">33.3%</span>
+    </div><div class="evd-r">
+      <a class="evd-n" href="T12.html" title="国际遗传工程机器设计大赛（iGEM）"><i>T12</i>国际遗传工程机器设计大赛（iGEM）</a>
+      <div class="evd-b" title="国际遗传工程机器设计大赛（iGEM）：1 校有落位，最高档 1 校"><i class="sb1" style="flex:1"></i></div>
+      <span class="evd-v">100.0%</span>
+    </div><div class="evd-r">
+      <a class="evd-n" href="T13.html" title="中国大学生计算机设计大赛（4C）"><i>T13</i>中国大学生计算机设计大赛（4C）</a>
+      <div class="evd-b" title="中国大学生计算机设计大赛（4C）：3 校有落位，最高档 0 校"><i class="sb3" style="flex:1"></i><i class="sb5" style="flex:2"></i></div>
+      <span class="evd-v">0.0%</span>
+    </div><div class="evd-r">
+      <a class="evd-n" href="T14.html" title="全国大学生嵌入式芯片与系统设计竞赛"><i>T14</i>全国大学生嵌入式芯片与系统设计竞赛</a>
+      <div class="evd-b" title="全国大学生嵌入式芯片与系统设计竞赛：4 校有落位，最高档 0 校"><i class="sb2" style="flex:1"></i><i class="sb3" style="flex:1"></i><i class="sb5" style="flex:2"></i></div>
+      <span class="evd-v">0.0%</span>
+    </div><div class="evd-r">
+      <a class="evd-n" href="T15.html" title="大学生新一代信息通信科技大赛（原「大唐杯」）"><i>T15</i>大学生新一代信息通信科技大赛（原「大唐杯」）</a>
+      <div class="evd-b" title="大学生新一代信息通信科技大赛（原「大唐杯」）：3 校有落位，最高档 0 校"><i class="sb2" style="flex:1"></i><i class="sb3" style="flex:1"></i><i class="sb5" style="flex:1"></i></div>
+      <span class="evd-v">0.0%</span>
+    </div><div class="evd-r">
+      <a class="evd-n" href="T16.html" title="华为 ICT 大赛"><i>T16</i>华为 ICT 大赛</a>
+      <div class="evd-b" title="华为 ICT 大赛：1 校有落位，最高档 0 校"><i class="sb2" style="flex:1"></i></div>
+      <span class="evd-v">0.0%</span>
+    </div><div class="evd-r">
+      <a class="evd-n" href="T17.html" title="全国大学生机械创新设计大赛"><i>T17</i>全国大学生机械创新设计大赛</a>
+      <div class="evd-b" title="全国大学生机械创新设计大赛：3 校有落位，最高档 1 校"><i class="sb1" style="flex:1"></i><i class="sb2" style="flex:1"></i><i class="sb4" style="flex:1"></i></div>
+      <span class="evd-v">33.3%</span>
+    </div><div class="evd-r">
+      <a class="evd-n" href="T18.html" title="全国大学生机器人大赛（RoboMaster / RoboCon / RoboCup 系列）"><i>T18</i>全国大学生机器人大赛（RoboMaster / RoboCon / RoboCup 系列）</a>
+      <div class="evd-b" title="全国大学生机器人大赛（RoboMaster / RoboCon / RoboCup 系列）：3 校有落位，最高档 1 校"><i class="sb1" style="flex:1"></i><i class="sb2" style="flex:1"></i><i class="sb4" style="flex:1"></i></div>
+      <span class="evd-v">33.3%</span>
+    </div></div>
+      <ul class="sleg" style="margin-top:10px;">
+        <li><i class="sb1"></i>最高档</li>
+        <li><i class="sb2"></i>第二 / 三档</li>
+        <li><i class="sb3"></i>不在最高档</li>
+        <li><i class="sb4"></i>单列 / 提权</li>
+        <li><i class="sb5"></i>仅院级 / 未给档</li>
+      </ul>
+    </div>
+    <figcaption>每一行是一项赛事在各校文件里的落位构成。<b>条的总长度不同</b>，因为每项赛事给出落位的学校数不同（见右列百分比的分母）。段序与赛事页的构成条一致；这不是「赛事好坏」的排序。</figcaption>
+  </figure>
+
+  <h2 id="s01"><span class="n">01</span>全部赛事</h2>
+  <p class="lede">「最高档占比」= 把它放在最高档的学校数 ÷ 给了<button type="button" class="term" data-t="落位">落位</button>的学校数。这是 <b><button type="button" class="term" data-t="L 档">L 档</button>的原始依据</b>，不是含金量分数。下面是按专业对口度分面的一键筛选（电子信息工程视角）。</p>
+  <div class="flt" id="flt">
+    <span class="fl">专业对口度</span>
+    <button type="button" data-v="" aria-pressed="true">全部</button>
+    <button type="button" data-v="核心" aria-pressed="false">核心 · 6</button>
+    <button type="button" data-v="相关" aria-pressed="false">相关 · 7</button>
+    <button type="button" data-v="边缘" aria-pressed="false">边缘 · 5</button>
+    <span class="cnt" id="fcnt"></span>
+  </div>
+  <div class="tbl-wrap">
+  <table id="idxTable" class="cardify">
+    <thead><tr><th>编号</th><th>赛事</th><th>基准档</th><th>落位校数</th><th>最高档占比</th><th>通道</th><th>对口</th></tr></thead>
+    <tbody><tr data-fit="边缘">
+      <td class="cid" data-th="编号"><a href="T01.html">T01</a></td>
+      <td class="cname" data-th="赛事"><a href="T01.html" class="slink">中国国际大学生创新大赛（原「互联网+」）</a></td>
+      <td class="lv" data-th="基准档"><span class="lv-b l0">L0</span></td>
+      <td class="num" data-th="落位校数">8</td>
+      <td class="num" data-th="最高档占比">50.0%</td>
+      <td class="num" data-th="通道">4</td>
+      <td class="fit" data-th="对口">边缘</td>
+    </tr><tr data-fit="边缘">
+      <td class="cid" data-th="编号"><a href="T02.html">T02</a></td>
+      <td class="cname" data-th="赛事"><a href="T02.html" class="slink">「挑战杯」系列（课外学术科技作品竞赛 / 创业计划竞赛）</a></td>
+      <td class="lv" data-th="基准档"><span class="lv-b l0">L0</span></td>
+      <td class="num" data-th="落位校数">12</td>
+      <td class="num" data-th="最高档占比">50.0%</td>
+      <td class="num" data-th="通道">5</td>
+      <td class="fit" data-th="对口">边缘</td>
+    </tr><tr data-fit="相关">
+      <td class="cid" data-th="编号"><a href="T03.html">T03</a></td>
+      <td class="cname" data-th="赛事"><a href="T03.html" class="slink">全国大学生数学建模竞赛</a></td>
+      <td class="lv" data-th="基准档"><span class="lv-b l1">L1</span></td>
+      <td class="num" data-th="落位校数">8</td>
+      <td class="num" data-th="最高档占比">50.0%</td>
+      <td class="num" data-th="通道">—</td>
+      <td class="fit" data-th="对口">相关</td>
+    </tr><tr data-fit="边缘">
+      <td class="cid" data-th="编号"><a href="T04.html">T04</a></td>
+      <td class="cname" data-th="赛事"><a href="T04.html" class="slink">美国大学生数学建模竞赛（MCM/ICM）</a><span class="wait">低置信</span></td>
+      <td class="lv" data-th="基准档"><span class="lv-b l1">L1</span></td>
+      <td class="num" data-th="落位校数">2</td>
+      <td class="num" data-th="最高档占比">50.0%</td>
+      <td class="num" data-th="通道">—</td>
+      <td class="fit" data-th="对口">边缘</td>
+    </tr><tr data-fit="核心">
+      <td class="cid" data-th="编号"><a href="T05.html">T05</a></td>
+      <td class="cname" data-th="赛事"><a href="T05.html" class="slink">全国大学生电子设计竞赛（NUEDC）</a></td>
+      <td class="lv" data-th="基准档"><span class="lv-b l1">L1</span></td>
+      <td class="num" data-th="落位校数">7</td>
+      <td class="num" data-th="最高档占比">42.9%</td>
+      <td class="num" data-th="通道">3</td>
+      <td class="fit" data-th="对口">核心</td>
+    </tr><tr data-fit="核心">
+      <td class="cid" data-th="编号"><a href="T06.html">T06</a></td>
+      <td class="cname" data-th="赛事"><a href="T06.html" class="slink">全国大学生智能汽车竞赛</a></td>
+      <td class="lv" data-th="基准档"><span class="lv-b l2">L2</span></td>
+      <td class="num" data-th="落位校数">4</td>
+      <td class="num" data-th="最高档占比">25.0%</td>
+      <td class="num" data-th="通道">1</td>
+      <td class="fit" data-th="对口">核心</td>
+    </tr><tr data-fit="相关">
+      <td class="cid" data-th="编号"><a href="T07.html">T07</a></td>
+      <td class="cname" data-th="赛事"><a href="T07.html" class="slink">ACM-ICPC / CCPC 系列程序设计竞赛</a></td>
+      <td class="lv" data-th="基准档"><span class="lv-b l1">L1</span></td>
+      <td class="num" data-th="落位校数">3</td>
+      <td class="num" data-th="最高档占比">33.3%</td>
+      <td class="num" data-th="通道">—</td>
+      <td class="fit" data-th="对口">相关</td>
+    </tr><tr data-fit="核心">
+      <td class="cid" data-th="编号"><a href="T08.html">T08</a></td>
+      <td class="cname" data-th="赛事"><a href="T08.html" class="slink">蓝桥杯全国大学生软件和信息技术大赛</a></td>
+      <td class="lv" data-th="基准档"><span class="lv-b l2">L2</span></td>
+      <td class="num" data-th="落位校数">6</td>
+      <td class="num" data-th="最高档占比">0.0%</td>
+      <td class="num" data-th="通道">—</td>
+      <td class="fit" data-th="对口">核心</td>
+    </tr><tr data-fit="核心">
+      <td class="cid" data-th="编号"><a href="T09.html">T09</a></td>
+      <td class="cname" data-th="赛事"><a href="T09.html" class="slink">全国大学生集成电路创新创业大赛</a></td>
+      <td class="lv" data-th="基准档"><span class="lv-b l2">L2</span></td>
+      <td class="num" data-th="落位校数">6</td>
+      <td class="num" data-th="最高档占比">0.0%</td>
+      <td class="num" data-th="通道">—</td>
+      <td class="fit" data-th="对口">核心</td>
+    </tr><tr data-fit="相关">
+      <td class="cid" data-th="编号"><a href="T10.html">T10</a></td>
+      <td class="cname" data-th="赛事"><a href="T10.html" class="slink">全国大学生光电设计竞赛</a></td>
+      <td class="lv" data-th="基准档"><span class="lv-b l2">L2</span></td>
+      <td class="num" data-th="落位校数">5</td>
+      <td class="num" data-th="最高档占比">20.0%</td>
+      <td class="num" data-th="通道">—</td>
+      <td class="fit" data-th="对口">相关</td>
+    </tr><tr data-fit="相关">
+      <td class="cid" data-th="编号"><a href="T11.html">T11</a></td>
+      <td class="cname" data-th="赛事"><a href="T11.html" class="slink">全国大学生信息安全竞赛</a></td>
+      <td class="lv" data-th="基准档"><span class="lv-b l1">L1</span></td>
+      <td class="num" data-th="落位校数">3</td>
+      <td class="num" data-th="最高档占比">33.3%</td>
+      <td class="num" data-th="通道">—</td>
+      <td class="fit" data-th="对口">相关</td>
+    </tr><tr data-fit="边缘">
+      <td class="cid" data-th="编号"><a href="T12.html">T12</a></td>
+      <td class="cname" data-th="赛事"><a href="T12.html" class="slink">国际遗传工程机器设计大赛（iGEM）</a><span class="wait">低置信</span></td>
+      <td class="lv" data-th="基准档"><span class="lv-b l1">L1</span></td>
+      <td class="num" data-th="落位校数">1</td>
+      <td class="num" data-th="最高档占比">100.0%</td>
+      <td class="num" data-th="通道">—</td>
+      <td class="fit" data-th="对口">边缘</td>
+    </tr><tr data-fit="相关">
+      <td class="cid" data-th="编号"><a href="T13.html">T13</a></td>
+      <td class="cname" data-th="赛事"><a href="T13.html" class="slink">中国大学生计算机设计大赛（4C）</a></td>
+      <td class="lv" data-th="基准档"><span class="lv-b lx">拒绝定档</span></td>
+      <td class="num" data-th="落位校数">3</td>
+      <td class="num" data-th="最高档占比">0.0%</td>
+      <td class="num" data-th="通道">—</td>
+      <td class="fit" data-th="对口">相关</td>
+    </tr><tr data-fit="核心">
+      <td class="cid" data-th="编号"><a href="T14.html">T14</a></td>
+      <td class="cname" data-th="赛事"><a href="T14.html" class="slink">全国大学生嵌入式芯片与系统设计竞赛</a></td>
+      <td class="lv" data-th="基准档"><span class="lv-b l2">L2</span></td>
+      <td class="num" data-th="落位校数">4</td>
+      <td class="num" data-th="最高档占比">0.0%</td>
+      <td class="num" data-th="通道">—</td>
+      <td class="fit" data-th="对口">核心</td>
+    </tr><tr data-fit="核心">
+      <td class="cid" data-th="编号"><a href="T15.html">T15</a></td>
+      <td class="cname" data-th="赛事"><a href="T15.html" class="slink">大学生新一代信息通信科技大赛（原「大唐杯」）</a></td>
+      <td class="lv" data-th="基准档"><span class="lv-b l3">L3</span></td>
+      <td class="num" data-th="落位校数">3</td>
+      <td class="num" data-th="最高档占比">0.0%</td>
+      <td class="num" data-th="通道">—</td>
+      <td class="fit" data-th="对口">核心</td>
+    </tr><tr data-fit="相关">
+      <td class="cid" data-th="编号"><a href="T16.html">T16</a></td>
+      <td class="cname" data-th="赛事"><a href="T16.html" class="slink">华为 ICT 大赛</a><span class="wait">低置信</span></td>
+      <td class="lv" data-th="基准档"><span class="lv-b l3">L3</span></td>
+      <td class="num" data-th="落位校数">1</td>
+      <td class="num" data-th="最高档占比">0.0%</td>
+      <td class="num" data-th="通道">—</td>
+      <td class="fit" data-th="对口">相关</td>
+    </tr><tr data-fit="边缘">
+      <td class="cid" data-th="编号"><a href="T17.html">T17</a></td>
+      <td class="cname" data-th="赛事"><a href="T17.html" class="slink">全国大学生机械创新设计大赛</a></td>
+      <td class="lv" data-th="基准档"><span class="lv-b l1">L1</span></td>
+      <td class="num" data-th="落位校数">3</td>
+      <td class="num" data-th="最高档占比">33.3%</td>
+      <td class="num" data-th="通道">1</td>
+      <td class="fit" data-th="对口">边缘</td>
+    </tr><tr data-fit="相关">
+      <td class="cid" data-th="编号"><a href="T18.html">T18</a></td>
+      <td class="cname" data-th="赛事"><a href="T18.html" class="slink">全国大学生机器人大赛（RoboMaster / RoboCon / RoboCup 系列）</a></td>
+      <td class="lv" data-th="基准档"><span class="lv-b l1">L1</span></td>
+      <td class="num" data-th="落位校数">3</td>
+      <td class="num" data-th="最高档占比">33.3%</td>
+      <td class="num" data-th="通道">1</td>
+      <td class="fit" data-th="对口">相关</td>
+    </tr></tbody>
+  </table>
+  </div>
+
+  <div class="box blue">
+    <b>L 档怎么来的：</b>把该赛放在最高档的学校数 ÷ 给出明确档位的学校数，<b>≥50% 记 L1 及以上</b>；L0 是两项综合性顶级赛事（互联网+、挑战杯），按预定规则直接置顶。
+    <b>拒绝定档</b>指只有反证、没有任何正向落位的情况——这时给 L1 或 L2 都是编的。
+  </div>
+
+  <h2 id="s02"><span class="n">02</span>三项提醒</h2>
+  <ul class="tight">
+    <li><b>落位校数少不等于赛事弱。</b>它只说明本次采集在这些学校里读到了原文。样本是 37 所，不是全国。</li>
+    <li><b>「对口」是专业对口度</b>（核心 / 相关 / 边缘），由本站按电子信息工程培养方案判，是唯一带专业判断的维度。</li>
+    <li><b>低置信</b>标记的赛事证据校数不足 3 所，档位是推的，不是统计出来的。</li>
+  </ul>
+
+  </main>
+  <footer>
+    共 18 项赛事 · 数据截止 2026-10-14 / 10-27（两轮采集：第一轮 37 校、第二轮 32 校） · 赛程与官网补录 2026-10-31 · 来源核验 2026-11-01
+  </footer>
+</div></div>
+<script>window.__TERMS={"L 档":{"d":"跨校比对用的抽象层，把「这项赛事在本校属于第几档」落到 L0—L3。判据：把该赛放在最高档的校数 ÷ 给出明确档位的校数 ≥ 50% 记 L1；T01 互联网+、T02 挑战杯预定 L0。低证据项照样标档，但打「低置信」。","s":"方法页 §03"},"落位":{"d":"某校文件里这项赛事被放在第几档。记的是相对位置，不是分数，也不是含金量。19 所学校共 82 格。","s":"方法页 §02"}};</script>
+<script src="../assets/ui.js"></script>
+<script>
+/* 赛事索引页 · 专业对口度分面筛选（A1）。纯客户端，无网络。 */
+(function(){
+  var flt=document.getElementById('flt'); if(!flt) return;
+  var tb=document.getElementById('idxTable'); if(!tb) return;
+  var btns=flt.querySelectorAll('button'); var cnt=document.getElementById('fcnt');
+  function apply(v){ var n=0; tb.querySelectorAll('tbody tr').forEach(function(tr){
+    var show=!v||tr.getAttribute('data-fit')===v; tr.classList.toggle('hide',!show); if(show)n++; });
+    if(cnt) cnt.textContent='显示 '+n+' 项'; }
+  btns.forEach(function(b){ b.addEventListener('click',function(){
+    btns.forEach(function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed','true'); apply(b.getAttribute('data-v')); }); });
+  apply('');
+})();
+</script>
+</body>
+</html>
